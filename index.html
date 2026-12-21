@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric conversions</title>
+<meta name="claude:search" content="A learning app for converting metric units of length (mm, cm, m, km), weight (mg, g, kg) and capacity (mL, L), one step at a time. It has three parts: Learn, with the multiply and divide rules, unit ladders, worked examples and a try-it converter; Practice, one multiple-choice question at a time with instant feedback and hints; and a 50-question Quiz with a score. Bright yellow school-worksheet look with a ruler edge and colour-coded cards. Works on older iPads.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Conversions">
+<meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
+:root{--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cL:#2f5fd0;--cW:#c85f00;--cC:#08848f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cL:#86a6ff;--cW:#ffa64d;--cC:#4fd3df}}
+:root[data-theme=dark]{--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cL:#86a6ff;--cW:#ffa64d;--cC:#4fd3df}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.ask,.big,.score b{font-family:"Baloo 2",Nunito,-apple-system,sans-serif;line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;border:0;border-radius:12px;min-height:48px;padding:12px 22px;font-weight:800;font-size:17px;line-height:24px;background:var(--ink);color:var(--bg);text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);padding:20px 0 6px}
+.hero h1{font-size:36px;margin:0;font-weight:800}
+.hero p{margin:4px 0 0;font-size:17px;max-width:62ch}
+@media (min-width:700px){.hero h1{font-size:48px}.hero{padding-top:28px}}
+.nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--sun);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;padding-top:10px;padding-bottom:8px}
+.tab{display:block;min-height:50px;padding:7px 6px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;text-align:center;font-weight:800;font-size:18px;line-height:1.2}
+.tab small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tab[aria-current=page] small{color:inherit;opacity:.8}
+@media (max-width:599px){.tab{min-height:44px;padding:10px 4px}.tab small{display:none}}
+.qbar{padding-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;gap:6px}
+.chip{display:block;width:100%;min-height:48px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-align:center}
+.chip svg{color:var(--c);margin-right:4px}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.chip[aria-current=true]{background:var(--c);color:var(--bg)}
+.chip[aria-current=true] svg,.chip[aria-current=true] small{color:inherit}
+.stat{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px}
+#count{font-weight:800;white-space:nowrap;margin-right:12px}
+.track{-webkit-flex:1 1 0;flex:1 1 0;height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin-right:12px}
+#fill{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .25s}
+.stat.done #fill{background:var(--ok)}
+#jump{min-height:44px;padding:10px 16px;font-size:15px;line-height:20px;white-space:nowrap}
+@media (min-width:760px){
+.qbar{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-gap:14px;gap:14px;-webkit-align-items:center;align-items:center}
+.stat{margin-top:0}
+}
+.ruler{height:16px;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 2px,transparent 2px,transparent 100px) 0 100%/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1.5px,transparent 1.5px,transparent 50px) 0 100%/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 10px) 0 100%/100% 6px no-repeat}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Metric conversions</h1>
+    <p>Learn, practise and test converting <b>length</b>, <b>weight</b> and <b>capacity</b>, one step at a time.</p>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap tabs">
+    <a class="tab" href="#learn" data-v="learn">Learn<small>Rules and examples</small></a>
+    <a class="tab" href="#practice" data-v="practice">Practice<small>One at a time</small></a>
+    <a class="tab" href="#quiz" data-v="quiz">Quiz<small>50 questions</small></a>
+  </div>
+  <div class="wrap qbar" id="qbar" hidden>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-cat="L" style="--c:var(--cL)"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Length<small>mm, cm, m, km</small></button>
+      <button class="chip" type="button" data-cat="W" style="--c:var(--cW)"><svg class="i" viewBox="0 0 24 24"><path d="M9 7a3 3 0 0 1 6 0"/><path d="M5.5 8h13l2 12h-17z"/></svg>Weight<small>mg, g, kg</small></button>
+      <button class="chip" type="button" data-cat="C" style="--c:var(--cC)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14M7 3v15a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3M7 12h10"/></svg>Capacity<small>mL, L</small></button>
+    </div>
+    <div class="stat" id="stat">
+      <span id="count" aria-live="polite">Answered 0 / 50</span>
+      <span class="track" aria-hidden="true"><i id="fill"></i></span>
+      <button class="btn" id="jump" type="button">Submit ↓</button>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</nav>
+
+<main>
+
+<style>
+.lgrid{display:grid;grid-gap:16px;gap:16px;padding-top:22px}
+@media (min-width:860px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lgrid h2{font-size:28px;margin:0 0 12px}
+.rule{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:12px 0}
+.sym{-webkit-flex:0 0 56px;flex:0 0 56px;height:56px;margin-right:14px;border-radius:14px;background:var(--ink);color:var(--sun);font:800 36px/56px "Baloo 2",sans-serif;text-align:center}
+.rule p{margin:0;font-size:19px;line-height:1.35}
+.rule p span{display:block;color:var(--mute);font-size:15px;font-weight:600}
+.dot{background:var(--soft);border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px}
+.dot b{display:block}
+.try label{display:block;font-weight:800;margin-bottom:6px}
+#cv{display:block;width:100%;height:58px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:26px;font-weight:800;-webkit-appearance:none}
+.cvrow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:10px}
+.cvrow select{-webkit-flex:1 1 0;flex:1 1 0;width:0;height:52px;padding:0 34px 0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235a5f70' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:17px;font-weight:700;-webkit-appearance:none;appearance:none}
+#swap{-webkit-flex:0 0 48px;flex:0 0 48px;height:48px;margin:0 8px;border:0;border-radius:12px;background:var(--soft);font-size:22px;font-weight:800}
+.cout{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accbg)}
+.cout .big{margin:0 0 6px;font-size:32px;font-weight:800;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
+.cout p{margin:4px 0 0}
+.cout .tip{color:var(--mute);font-weight:600}
+.cout .err{font-weight:700;color:var(--bad)}
+.topic{margin-top:30px}
+.topic h2{font-size:32px;margin:0 0 12px;color:var(--c)}
+.topic h2 svg{margin-right:6px}
+.topic h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}
+.tgrid{display:grid;grid-gap:16px;gap:16px}
+@media (min-width:860px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic h3{font-size:22px;margin:0 0 12px}
+.topic h3+h3,.card .ex+h3{margin-top:18px}
+.ladder{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.u{-webkit-flex:0 0 72px;flex:0 0 72px;height:72px;border-radius:16px;background:var(--c);color:var(--bg);text-align:center;padding-top:10px}
+.u b{display:block;font:800 28px/1 "Baloo 2",sans-serif}
+.u small{display:block;font-size:11px;font-weight:700;margin-top:4px}
+.step{-webkit-flex:1 1 0;flex:1 1 0;padding:0 4px;text-align:center;font-size:14px;font-weight:800;line-height:1.4}
+.step i{display:block;font-style:normal;white-space:nowrap}
+.step .m{color:var(--c)}
+.step .d{color:var(--mute)}
+.av{display:none}
+@media (max-width:559px){
+.ladder{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;align-items:stretch}
+.u{-webkit-flex:none;flex:none;width:100%;height:auto;padding:8px 14px;text-align:left}
+.u b{display:inline;font-size:24px}
+.u small{display:inline;font-size:14px;margin-left:8px}
+.step{-webkit-flex:none;flex:none;padding:6px 0}
+.step i{display:inline-block;margin:0 10px}
+.ah{display:none}.av{display:inline}
+}
+.facts{list-style:none;padding:0;margin:16px 0 0}
+.facts li{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:800;font-size:18px}
+.ex{border-left:5px solid var(--c);padding:2px 0 2px 12px;margin:0 0 14px}
+.ex .eq{font:700 24px/1.2 "Baloo 2",sans-serif;margin:0 0 4px}
+.ex p{margin:2px 0}
+.ex .ans{font-weight:800}
+.feel{margin:0;padding-left:20px}
+.feel li{margin:4px 0}
+.next{text-align:center;padding-top:30px;padding-bottom:48px}
+</style>
+<section class="view" id="v-learn">
+  <div class="wrap lgrid">
+    <div class="card rules">
+      <h2>Two rules to remember</h2>
+      <div class="rule"><span class="sym">×</span><p><b>Big unit → small unit: multiply</b><span>3 m into cm: 3 × 100 = 300 cm</span></p></div>
+      <div class="rule"><span class="sym">÷</span><p><b>Small unit → big unit: divide</b><span>300 cm into m: 300 ÷ 100 = 3 m</span></p></div>
+      <p class="dot"><b>Decimal point trick</b>× 10 moves the decimal point 1 place right, × 100 moves it 2 places and × 1,000 moves it 3 places. Dividing moves it left by the same number of places. Example: 4.75 × 100 = 475.</p>
+    </div>
+    <div class="card try">
+      <h2>Try it yourself</h2>
+      <label for="cv">Type a number</label>
+      <input id="cv" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="16" value="3.52">
+      <div class="cvrow">
+        <select id="cf" aria-label="From unit"></select>
+        <button id="swap" type="button" aria-label="Swap units">⇄</button>
+        <select id="ct" aria-label="To unit"></select>
+      </div>
+      <div class="cout" id="co" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="wrap" id="topics"></div>
+  <div class="wrap next"><a class="btn" href="#practice">Start practising →</a></div>
+</section>
+
+<style>
+.pwrap{max-width:780px;padding-top:22px;padding-bottom:48px}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:6px;gap:6px}
+.pk button{min-height:52px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--card);font-weight:800;font-size:15px;line-height:1.2}
+.pk button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.pk button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.pk button[aria-pressed=true] small{color:inherit}
+.pscore{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:14px 0}
+.pscore span{margin-right:16px;font-weight:700;color:var(--mute)}
+.pscore span b{color:var(--ink);font-size:20px}
+#preset{margin-left:auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:var(--soft);font-size:14px;font-weight:700}
+.pq{border-top:8px solid var(--c);padding:16px 18px 20px}
+.lbl{margin:0;font-weight:700;color:var(--mute)}
+.pq .ask{margin:6px 0 18px;font-size:40px;font-weight:800}
+.ask i{font-style:normal;color:var(--c)}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;gap:10px}
+.po{min-height:66px;padding:6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:22px;line-height:1.2}
+.po.sm{font-size:18px}
+.pq.done .po{cursor:default}
+.pq.done .po.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.pq.done .po.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.pq.done .po.ok::before{content:"✓ "}
+.pq.done .po.bad::before{content:"✗ "}
+.pq.done .po.dim{opacity:.45}
+.pfb{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.45}
+.pfb.right{background:var(--okbg)}
+.pfb.wrong{background:var(--badbg)}
+.pfb.hint{background:var(--soft)}
+.pfb b.g{color:var(--ok)}
+.pfb b.r{color:var(--bad)}
+.pacts{margin-top:16px;text-align:right}
+.pacts .btn{margin-left:8px;margin-top:6px}
+@media (max-width:599px){.pk button{font-size:14px}.pk button small{font-size:11px}.pq .ask{font-size:32px}.po{font-size:19px}.po.sm{font-size:16px}}
+</style>
+<section class="view" id="v-practice" hidden>
+  <div class="wrap pwrap">
+    <div class="pk" id="pk">
+      <button type="button" data-k="A" style="--c:var(--ink)">All<small>mixed</small></button>
+      <button type="button" data-k="L" style="--c:var(--cL)">Length<small>mm, cm, m, km</small></button>
+      <button type="button" data-k="W" style="--c:var(--cW)">Weight<small>mg, g, kg</small></button>
+      <button type="button" data-k="C" style="--c:var(--cC)">Capacity<small>mL, L</small></button>
+    </div>
+    <div class="pscore">
+      <span>Correct <b id="pr">0</b> of <b id="pt">0</b></span>
+      <span>Streak <b id="pst">0</b></span>
+      <span>Best streak <b id="pb">0</b></span>
+      <button id="preset" type="button">Reset score</button>
+    </div>
+    <div id="pc"></div>
+  </div>
+</section>
+
+<style>
+.qintro{padding-top:20px}
+.qintro p{margin:0;font-size:17px;max-width:70ch}
+.qintro #best{font-weight:800}
+#result{background:var(--accbg);padding:24px 0 28px;margin-top:18px}
+#result.good{background:var(--okbg)}
+.res{display:grid;grid-gap:24px;gap:24px;-webkit-align-items:start;align-items:start}
+@media (min-width:860px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.score b{font-size:84px;font-weight:800;margin-right:8px}
+.score span{font-size:26px;font-weight:700;color:var(--mute)}
+#msg{font-size:19px;font-weight:700;margin:4px 0 16px}
+.brk div{display:grid;grid-template-columns:6em minmax(0,1fr) 3.2em;grid-gap:10px;gap:10px;-webkit-align-items:center;align-items:center;margin:8px 0;font-weight:700}
+.brk .t{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.brk .t i{display:block;height:100%;background:var(--c)}
+.brk em{font-style:normal;text-align:right}
+.acts .btn{margin:16px 10px 0 0}
+.chart h3{margin:0 0 12px;font-size:22px}
+.chart dl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:8px 14px;gap:8px 14px;margin:0 0 14px}
+.chart dt{font-weight:800;color:var(--c)}
+.chart dd{margin:0}
+.chart p{margin:6px 0 0;font-size:15px}
+.chart .rl{font-weight:800;font-size:16px}
+.cat{margin-top:28px}
+.cat h2{font-size:30px;margin:0 0 14px;color:var(--c)}
+.cat h2 svg{margin-right:6px}
+.cat h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px}
+.grid{display:grid;grid-gap:14px;gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q{margin:0;padding:12px 16px 16px;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:16px}
+.q legend{float:left;width:100%;padding:0;font-size:14px;font-weight:700;color:var(--mute)}
+.q legend b{display:inline-block;min-width:30px;height:30px;padding:0 6px;margin-right:8px;border-radius:99px;background:var(--c);color:var(--bg);font-size:15px;line-height:30px;text-align:center}
+.q .ask{clear:both;font-size:27px;font-weight:700;margin:0;padding:12px 0}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:block;min-height:50px;padding:12px 8px;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:22px;transition:background .15s,border-color .15s}
+.opt span.sm{font-size:15px}
+.opt input:checked+span{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.q.miss{border-color:var(--warn);border-style:dashed;border-top-style:solid;border-top-color:var(--warn)}
+.done .q.right{border-color:var(--ok)}
+.done .q.wrong{border-color:var(--bad)}
+.done .q.skip{border-color:var(--warn)}
+.done .opt input{cursor:default}
+.done .opt span{opacity:.5}
+.done .opt.ok span{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.done .opt.bad span{opacity:1;border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.done .opt.ok span::before{content:"✓ "}
+.done .opt.bad span::before{content:"✗ "}
+.fb{margin:12px 0 0;font-size:15px;font-weight:600}
+.fb .g{color:var(--ok)}
+.fb .r{color:var(--bad)}
+.q.skip .fb .r{color:var(--warn)}
+.fb .why{color:var(--mute)}
+.finish{padding-top:16px;padding-bottom:56px;text-align:center}
+.warn{max-width:640px;margin:0 auto 16px;padding:14px 16px;background:var(--card);border:2px dashed var(--warn);border-radius:14px;font-weight:600}
+.warn .btn{margin-top:10px;min-height:44px;font-size:15px}
+#submit{width:100%;max-width:340px;min-height:58px;font-size:19px}
+.finish .acts{text-align:center}
+.finish .acts .btn{margin:10px 5px 0}
+</style>
+<section class="view" id="v-quiz" hidden>
+  <div class="wrap qintro"><p>24 length, 16 weight and 10 capacity questions. Tap one answer for each, then press <b>Submit answers</b> at the bottom. <span id="best"></span></p></div>
+  <section id="result" hidden>
+    <div class="wrap res">
+      <div>
+        <div class="score" aria-live="polite"><b id="sc">0</b><span>/ 50</span></div>
+        <p id="msg"></p>
+        <div class="brk" id="brk"></div>
+        <div class="acts">
+          <button class="btn" id="again" type="button">Try again</button>
+          <button class="btn alt" id="fresh" type="button">New questions</button>
+        </div>
+      </div>
+      <div class="card chart">
+        <h3>Conversion chart</h3>
+        <dl>
+          <dt style="--c:var(--cL)">Length</dt><dd>1 cm = 10 mm · 1 m = 100 cm · 1 km = 1,000 m</dd>
+          <dt style="--c:var(--cW)">Weight</dt><dd>1 g = 1,000 mg · 1 kg = 1,000 g</dd>
+          <dt style="--c:var(--cC)">Capacity</dt><dd>1 L = 1,000 mL</dd>
+        </dl>
+        <p class="rl">Big unit → small unit: multiply. Small unit → big unit: divide.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap" id="quiz"></div>
+  <div class="wrap finish" id="finish">
+    <div class="warn" id="warn" hidden></div>
+    <button class="btn" id="submit" type="button">Submit answers</button>
+    <div class="acts" id="after" hidden>
+      <button class="btn" id="again2" type="button">Try again</button>
+      <button class="btn alt" id="fresh2" type="button">New questions</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Plain ES5 on purpose: this page must run in Safari 12 (iOS 12.5.8).
+
+  // Unit: [name, power of ten relative to the smallest unit of its kind, kind]
+  var U = {
+    mm: ['millimetres', 0, 'L'], cm: ['centimetres', 1, 'L'], m: ['metres', 3, 'L'], km: ['kilometres', 6, 'L'],
+    mg: ['milligrams', 0, 'W'], g: ['grams', 3, 'W'], kg: ['kilograms', 6, 'W'],
+    mL: ['millilitres', 0, 'C'], L: ['litres', 3, 'C']
+  };
+  var ICON = {
+    L: '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/>',
+    W: '<path d="M9 7a3 3 0 0 1 6 0"/><path d="M5.5 8h13l2 12h-17z"/>',
+    C: '<path d="M5 3h14M7 3v15a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3M7 12h10"/>'
+  };
+  // plan: [from, to, how many quiz questions]; 24 + 16 + 10 = 50, one step between neighbouring units only
+  var KINDS = [
+    { id: 'L', name: 'Length', units: 'mm, cm, m, km', ladder: ['km', 'm', 'cm', 'mm'],
+      plan: [['mm', 'cm', 4], ['cm', 'mm', 4], ['cm', 'm', 4], ['m', 'cm', 4], ['m', 'km', 4], ['km', 'm', 4]],
+      ex: [['m', 'cm', '3.52'], ['m', 'km', '4500'], ['cm', 'mm', '7.5']],
+      feel: ['<b>1 mm</b>: about the thickness of a bank card', '<b>1 cm</b>: about the width of your little fingernail', '<b>1 m</b>: about one big step for a grown-up', '<b>1 km</b>: about 12 to 15 minutes of walking'] },
+    { id: 'W', name: 'Weight', units: 'mg, g, kg', ladder: ['kg', 'g', 'mg'],
+      plan: [['mg', 'g', 4], ['g', 'mg', 4], ['g', 'kg', 4], ['kg', 'g', 4]],
+      ex: [['kg', 'g', '2.5'], ['mg', 'g', '750'], ['g', 'kg', '1250']],
+      feel: ['<b>1 mg</b>: about one grain of sugar', '<b>1 g</b>: about one paper clip', '<b>1 kg</b>: a 1 kg packet of salt or sugar'] },
+    { id: 'C', name: 'Capacity', units: 'mL, L', ladder: ['L', 'mL'],
+      plan: [['mL', 'L', 5], ['L', 'mL', 5]],
+      ex: [['L', 'mL', '1.25'], ['mL', 'L', '600']],
+      feel: ['<b>1 mL</b>: about 20 drops from a dropper', '<b>5 mL</b>: one teaspoon', '<b>1 L</b>: a big water bottle'] }
+  ];
+  var KBY = {};
+  KINDS.forEach(function (k) { KBY[k.id] = k; });
+  // Starting values for each power-of-ten shift, chosen so every answer comes out tidy
+  var POOL = {
+    '1': ['2', '3', '4', '5', '6', '7', '8', '9', '12', '15', '18', '25', '1.5', '2.5', '3.5', '4.2', '6.5', '0.5', '0.8', '10.5'],
+    '2': ['2', '3', '4', '5', '6', '8', '12', '1.5', '2.5', '1.25', '0.5', '0.75', '0.6', '3.4', '1.8', '0.05'],
+    '3': ['2', '3', '4', '5', '6', '7', '8', '9', '10', '12', '1.5', '2.5', '3.2', '4.75', '0.5', '0.25', '0.75', '0.6', '0.4', '0.08', '1.25', '0.005'],
+    '-1': ['5', '8', '20', '30', '40', '50', '70', '90', '35', '45', '65', '120', '150', '250', '300', '105'],
+    '-2': ['5', '40', '60', '75', '125', '150', '200', '250', '300', '350', '420', '500', '800', '1000'],
+    '-3': ['5', '80', '250', '500', '600', '750', '1250', '1500', '2000', '2500', '3000', '3500', '4250', '5000', '7000', '10000', '12000']
+  };
+  var VIEWS = ['learn', 'practice', 'quiz'];
+  var KEY = 'metric-conversions-v1';
+
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function zeros(n) { var s = ''; while (n-- > 0) s += '0'; return s; }
+
+  // Exact multiply by 10^k on a decimal string, so 3.52 x 100 is 352, never 351.99999
+  function shift(s, k) {
+    var parts = s.split('.'), i = parts[0], f = parts.length > 1 ? parts[1] : '';
+    var d = i + f, p = i.length + k;
+    if (p <= 0) { d = zeros(1 - p) + d; p = 1; }
+    if (p > d.length) d += zeros(p - d.length);
+    var ip = d.slice(0, p).replace(/^0+(?=\d)/, ''), fp = d.slice(p).replace(/0+$/, '');
+    return fp ? ip + '.' + fp : ip;
+  }
+  // Indian digit grouping: 1,00,000
+  function fmt(s) {
+    var parts = s.split('.'), i = parts[0], f = parts[1];
+    if (i.length > 3) i = i.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + i.slice(-3);
+    return f ? i + '.' + f : i;
+  }
+  function tidy(s) { var p = s.split('.'); return p[0].length <= 8 && (p[1] || '').length <= 7; }
+  function rng(seed) {
+    var s = seed | 0;
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function mix(a, r) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function newSeed() { return (Math.floor(Math.random() * 4294967296) >>> 0) || 1; }
+  function svg(id) { return '<svg class="i" viewBox="0 0 24 24">' + ICON[id] + '</svg>'; }
+
+  // One question: convert v from unit a to neighbouring unit b, with three likely mistakes as wrong options
+  function make(a, b, v, r) {
+    var k = U[a][1] - U[b][1], ans = shift(v, k), seen = {}, wrong = [];
+    seen[ans] = 1;
+    // Wrong direction, off by 10, 100 or 1,000, or the number unchanged
+    var ds = [-k].concat(mix([k - 1, k + 1], r), mix([k - 2, k + 2, k - 3, k + 3], r), [0]);
+    for (var x = 0; x < ds.length && wrong.length < 3; x++) {
+      if (ds[x] === k) continue;
+      var y = shift(v, ds[x]);
+      if (tidy(y) && !seen[y]) { seen[y] = 1; wrong.push(y); }
+    }
+    var opts = mix([ans].concat(wrong), r);
+    return { a: a, b: b, v: v, k: k, c: U[a][2], opts: opts, ans: opts.indexOf(ans) };
+  }
+  function rel(a, b) {
+    var k = U[a][1] - U[b][1], n = Math.abs(k);
+    return { k: k, n: n, mul: k > 0, f: fmt(shift('1', n)), big: k > 0 ? a : b, small: k > 0 ? b : a };
+  }
+  function places(n) { return n + (n === 1 ? ' place' : ' places'); }
+  function why(a, b, v) {
+    var r = rel(a, b), ans = shift(v, r.k);
+    return '1 ' + r.big + ' = ' + r.f + ' ' + r.small + '. ' +
+      (r.mul ? 'Big unit → small unit, so multiply: ' + fmt(v) + ' × ' : 'Small unit → big unit, so divide: ' + fmt(v) + ' ÷ ') +
+      r.f + ' = ' + fmt(ans) + ' ' + b + '. The decimal point moves ' + places(r.n) + (r.mul ? ' right.' : ' left.');
+  }
+  function hint(a, b) {
+    var r = rel(a, b);
+    return '1 ' + r.big + ' = ' + r.f + ' ' + r.small + '. You are going from ' +
+      (r.mul ? 'a big unit (' + a + ') to a small unit (' + b + ').' : 'a small unit (' + a + ') to a big unit (' + b + ').') +
+      ' Multiply or divide?';
+  }
+  function gen(seed) {
+    var r = rng(seed), out = [];
+    KINDS.forEach(function (c) {
+      var qs = [];
+      c.plan.forEach(function (p) {
+        var k = U[p[0]][1] - U[p[1]][1];
+        mix(POOL[k], r).slice(0, p[2]).forEach(function (v) { qs.push(make(p[0], p[1], v, r)); });
+      });
+      out = out.concat(mix(qs, r));
+    });
+    return out;
+  }
+
+  // ---------- State ----------
+  var view = 'learn';
+  var C = { v: '3.52', from: 'm', to: 'cm' };
+  var P = { kind: 'A', right: 0, total: 0, streak: 0, best: 0, q: null, pick: -1, hint: false };
+  var S = null, Q = [], BEST = -1, PQ = null;
+
+  function state() {
+    return { v: 1, tab: view, conv: C, prac: P, quiz: { seed: S.seed, ans: S.ans, done: S.done }, best: BEST };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state())); } catch (e) { /* private mode or blocked: carry on */ }
+  }
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; }
+  }
+
+  // ---------- Scrolling under the sticky bar (Safari 12 has no scroll-padding or smooth options) ----------
+  function navH() { return $('nav').offsetHeight; }
+  function scrollToEl(el, center) {
+    var top = el.getBoundingClientRect().top + window.pageYOffset, h = navH(), y;
+    if (center) y = top - h - Math.max(12, (window.innerHeight - h - el.offsetHeight) / 2);
+    else y = top - h - 12;
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+
+  // ---------- Learn ----------
+  function ladderHTML(kind) {
+    var lad = kind.ladder, h = '';
+    lad.forEach(function (u, i) {
+      h += '<span class="u"><b>' + u + '</b><small>' + U[u][0] + '</small></span>';
+      if (i < lad.length - 1) {
+        var r = rel(u, lad[i + 1]);
+        h += '<span class="step"><i class="m">× ' + r.f + ' <span class="ah">→</span><span class="av">↓</span></i>' +
+          '<i class="d"><span class="ah">←</span><span class="av">↑</span> ÷ ' + r.f + '</i></span>';
+      }
+    });
+    return '<div class="ladder">' + h + '</div>';
+  }
+  function drawLearn() {
+    $('topics').innerHTML = KINDS.map(function (k) {
+      var facts = '', lad = k.ladder;
+      for (var i = 0; i < lad.length - 1; i++) facts += '<li>1 ' + lad[i] + ' = ' + rel(lad[i], lad[i + 1]).f + ' ' + lad[i + 1] + '</li>';
+      var ex = k.ex.map(function (e) {
+        var r = rel(e[0], e[1]), ans = shift(e[2], r.k);
+        return '<div class="ex"><p class="eq">' + fmt(e[2]) + ' ' + e[0] + ' = ? ' + e[1] + '</p>' +
+          '<p>1 ' + r.big + ' = ' + r.f + ' ' + r.small + '. ' + (r.mul ? 'Big → small, so multiply.' : 'Small → big, so divide.') + '</p>' +
+          '<p class="ans">' + fmt(e[2]) + (r.mul ? ' × ' : ' ÷ ') + r.f + ' = ' + fmt(ans) + ' ' + e[1] + '</p></div>';
+      }).join('');
+      return '<section class="topic" style="--c:var(--c' + k.id + ')"><h2>' + svg(k.id) + k.name + '<small>' + k.units + '</small></h2>' +
+        '<div class="tgrid"><div class="card"><h3>Unit ladder</h3>' + ladderHTML(k) + '<ul class="facts">' + facts + '</ul></div>' +
+        '<div class="card"><h3>Worked examples</h3>' + ex + '<h3>Feel the size</h3><ul class="feel"><li>' + k.feel.join('</li><li>') + '</li></ul></div></div></section>';
+    }).join('');
+  }
+
+  // Converter: any two units of the same kind, with the steps through the ladder
+  function fillTo() {
+    var lad = KBY[U[C.from][2]].ladder, h = '';
+    if (C.to === C.from || U[C.to][2] !== U[C.from][2]) {
+      var i = lad.indexOf(C.from);
+      C.to = lad[i + 1] || lad[i - 1];
+    }
+    lad.forEach(function (u) { if (u !== C.from) h += '<option value="' + u + '"' + (u === C.to ? ' selected' : '') + '>' + u + ' (' + U[u][0] + ')</option>'; });
+    $('ct').innerHTML = h;
+  }
+  function fillFrom() {
+    $('cf').innerHTML = KINDS.map(function (k) {
+      return '<optgroup label="' + k.name + '">' + k.ladder.map(function (u) {
+        return '<option value="' + u + '"' + (u === C.from ? ' selected' : '') + '>' + u + ' (' + U[u][0] + ')</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    fillTo();
+  }
+  function chain(a, b) {
+    var lad = KBY[U[a][2]].ladder, i = lad.indexOf(a), j = lad.indexOf(b), s = i < j ? 1 : -1, out = [];
+    for (var x = i; x !== j + s; x += s) out.push(lad[x]);
+    return out;
+  }
+  function drawConv() {
+    var raw = C.v.replace(/[,\s]/g, ''), o = $('co');
+    if (raw === '') { o.innerHTML = '<p class="err">Type a number above, like 3.52.</p>'; return; }
+    if (!/^(\d{1,9}(\.\d{0,6})?|\.\d{1,6})$/.test(raw)) { o.innerHTML = '<p class="err">Use only digits and one decimal point, like 3.52.</p>'; return; }
+    var v = shift(raw.charAt(0) === '.' ? '0' + raw : raw, 0), a = C.from, b = C.to, r = rel(a, b), ans = shift(v, r.k), path = chain(a, b), h;
+    h = '<p class="big">' + fmt(v) + ' ' + a + ' = ' + fmt(ans) + ' ' + b + '</p>';
+    if (path.length === 2) {
+      h += '<p>1 ' + r.big + ' = ' + r.f + ' ' + r.small + '. ' + (r.mul ? 'Big unit → small unit, so multiply: ' : 'Small unit → big unit, so divide: ') +
+        fmt(v) + (r.mul ? ' × ' : ' ÷ ') + r.f + ' = ' + fmt(ans) + '.</p>';
+    } else {
+      var steps = [];
+      for (var i = 0; i < path.length - 1; i++) steps.push((r.mul ? '× ' : '÷ ') + rel(path[i], path[i + 1]).f);
+      h += '<p>' + path.join(' → ') + ': ' + steps.join(', then ') + '. That is ' + (r.mul ? '× ' : '÷ ') + r.f + ' in all.</p>' +
+        '<p>' + fmt(v) + (r.mul ? ' × ' : ' ÷ ') + r.f + ' = ' + fmt(ans) + '.</p>';
+    }
+    h += '<p class="tip">The decimal point moves ' + places(r.n) + (r.mul ? ' to the right.' : ' to the left.') + '</p>';
+    o.innerHTML = h;
+  }
+
+  // ---------- Practice ----------
+  function pairsOf(id) { return KBY[id].plan.map(function (p) { return [p[0], p[1]]; }); }
+  function newPractice() {
+    var prev = P.q, q;
+    for (var tries = 0; tries < 12; tries++) {
+      var id = P.kind === 'A' ? KINDS[Math.floor(Math.random() * 3)].id : P.kind;
+      var pairs = pairsOf(id), pr = pairs[Math.floor(Math.random() * pairs.length)];
+      var pool = POOL[U[pr[0]][1] - U[pr[1]][1]];
+      q = { a: pr[0], b: pr[1], v: pool[Math.floor(Math.random() * pool.length)], s: newSeed() };
+      if (!prev || q.a !== prev.a || q.b !== prev.b || q.v !== prev.v) break;
+    }
+    P.q = q; P.pick = -1; P.hint = false;
+    PQ = make(q.a, q.b, q.v, rng(q.s));
+  }
+  function drawPractice() {
+    each($('pk').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === P.kind ? 'true' : 'false'); });
+    $('pr').textContent = P.right; $('pt').textContent = P.total; $('pst').textContent = P.streak; $('pb').textContent = P.best;
+    var q = PQ, done = P.pick >= 0, h;
+    h = '<div class="card pq' + (done ? ' done' : '') + '" style="--c:var(--c' + q.c + ')">' +
+      '<p class="lbl">' + U[q.a][0] + ' → ' + U[q.b][0] + '</p>' +
+      '<p class="ask">' + fmt(q.v) + ' ' + q.a + ' = <i>?</i> ' + q.b + '</p><div class="popts">';
+    q.opts.forEach(function (o, j) {
+      var t = fmt(o) + ' ' + q.b, cls = 'po' + (t.length > 10 ? ' sm' : '');
+      if (done) cls += j === q.ans ? ' ok' : j === P.pick ? ' bad' : ' dim';
+      h += '<button type="button" class="' + cls + '" data-j="' + j + '"' + (done ? ' aria-disabled="true"' : '') + '>' + t + '</button>';
+    });
+    h += '</div>';
+    if (done) {
+      h += P.pick === q.ans
+        ? '<p class="pfb right"><b class="g">✓ Correct!</b> ' + why(q.a, q.b, q.v) + '</p>'
+        : '<p class="pfb wrong"><b class="r">✗ Not quite.</b> The answer is <b>' + fmt(q.opts[q.ans]) + ' ' + q.b + '</b>. ' + why(q.a, q.b, q.v) + '</p>';
+      h += '<div class="pacts"><button class="btn" id="pnext" type="button">Next question →</button></div>';
+    } else {
+      if (P.hint) h += '<p class="pfb hint"><b>Hint:</b> ' + hint(q.a, q.b) + '</p>';
+      h += '<div class="pacts">' + (P.hint ? '' : '<button class="btn alt" id="phint" type="button">Show hint</button>') +
+        '<button class="btn alt" id="pskip" type="button">Skip</button></div>';
+    }
+    $('pc').innerHTML = h + '</div>';
+  }
+  function answerPractice(j) {
+    if (P.pick >= 0) return;
+    P.pick = j; P.total++;
+    if (j === PQ.ans) { P.right++; P.streak++; if (P.streak > P.best) P.best = P.streak; } else P.streak = 0;
+    drawPractice(); save();
+  }
+
+  // ---------- Quiz ----------
+  function missing() { var m = []; for (var i = 0; i < Q.length; i++) if (!(i in S.ans)) m.push(i); return m; }
+  function score() { var n = 0; for (var i = 0; i < Q.length; i++) if (S.ans[i] === Q[i].ans) n++; return n; }
+  function card(q, i) {
+    var h = '<fieldset class="q" id="q' + i + '" style="--c:var(--c' + q.c + ')"><legend><b>' + (i + 1) + '</b>' + U[q.a][0] + ' → ' + U[q.b][0] + '</legend>' +
+      '<p class="ask">' + fmt(q.v) + ' ' + q.a + ' = <i>?</i> ' + q.b + '</p><div class="opts">';
+    q.opts.forEach(function (o, j) {
+      var t = fmt(o);
+      h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"' + (S.ans[i] === j ? ' checked' : '') + '><span' + (t.length > 8 ? ' class="sm"' : '') + '>' + t + ' ' + q.b + '</span></label>';
+    });
+    return h + '</div><p class="fb" id="f' + i + '" hidden></p></fieldset>';
+  }
+  function drawQuiz() {
+    $('quiz').innerHTML = KINDS.map(function (c) {
+      var idx = [];
+      Q.forEach(function (q, i) { if (q.c === c.id) idx.push(i); });
+      return '<section class="cat" id="cat-' + c.id + '" style="--c:var(--c' + c.id + ')"><h2>' + svg(c.id) + c.name + '<small>' + c.units +
+        ' · questions ' + (idx[0] + 1) + '–' + (idx[idx.length - 1] + 1) + '</small></h2><div class="grid">' +
+        idx.map(function (i) { return card(Q[i], i); }).join('') + '</div></section>';
+    }).join('');
+    $('v-quiz').className = 'view' + (S.done ? ' done' : '');
+    $('result').hidden = !S.done;
+    $('submit').hidden = S.done;
+    $('after').hidden = !S.done;
+    if (S.done) mark();
+    showWarn();
+    progress();
+    $('best').textContent = BEST >= 0 ? 'Best score so far: ' + BEST + ' / 50.' : '';
+  }
+  function progress() {
+    var n = S.done ? score() : Object.keys(S.ans).length;
+    $('count').textContent = (S.done ? 'Score ' : 'Answered ') + n + ' / ' + Q.length;
+    $('fill').style.width = (n / Q.length * 100) + '%';
+    $('stat').className = 'stat' + (S.done ? ' done' : '');
+    $('jump').textContent = S.done ? 'Results ↑' : 'Submit ↓';
+  }
+  function clearMiss() { each(document.querySelectorAll('.q.miss'), function (x) { x.className = x.className.replace(' miss', ''); }); }
+  function showWarn() {
+    var miss = S.done ? [] : missing(), w = $('warn');
+    clearMiss();
+    if (!S.warn || !miss.length) {
+      S.warn = false; w.hidden = true; $('submit').textContent = 'Submit answers';
+      return;
+    }
+    var list = miss.slice(0, 8).map(function (i) { return 'Q' + (i + 1); }).join(', ') + (miss.length > 8 ? ' and ' + (miss.length - 8) + ' more' : '');
+    w.innerHTML = '<b>' + miss.length + ' question' + (miss.length > 1 ? 's are' : ' is') + ' not answered</b> (' + list + '). Unanswered questions will be marked wrong.<br>' +
+      '<button class="btn alt" id="goto" type="button" data-i="' + miss[0] + '">Go to Q' + (miss[0] + 1) + '</button>';
+    w.hidden = false;
+    $('submit').textContent = 'Submit anyway';
+    miss.forEach(function (i) { $('q' + i).className += ' miss'; });
+  }
+  function mark() {
+    var by = {}, right = 0;
+    Q.forEach(function (q, i) {
+      var sel = S.ans[i], st = sel === undefined ? 'skip' : sel === q.ans ? 'right' : 'wrong';
+      by[q.c] = by[q.c] || [0, 0];
+      by[q.c][1]++;
+      if (st === 'right') { right++; by[q.c][0]++; }
+      var el = $('q' + i);
+      el.className = 'q ' + st;
+      each(el.querySelectorAll('.opt'), function (l, j) {
+        l.className = 'opt' + (j === q.ans ? ' ok' : '') + (st === 'wrong' && j === sel ? ' bad' : '');
+        l.querySelector('input').disabled = true;
+      });
+      var f = $('f' + i);
+      f.innerHTML = st === 'right' ? '<span class="g">✓ Correct!</span>'
+        : '<span class="r">' + (st === 'skip' ? 'Not answered' : '✗ Wrong') + '</span> · Correct answer: <span class="g">' + fmt(q.opts[q.ans]) + ' ' + q.b + '</span><br><span class="why">' + why(q.a, q.b, q.v) + '</span>';
+      f.hidden = false;
+    });
+    var pct = Math.round(right / Q.length * 100);
+    $('sc').textContent = right;
+    $('msg').textContent = pct >= 90 ? 'Excellent! ' + pct + '% correct.'
+      : pct >= 75 ? 'Great work: ' + pct + '% correct.'
+      : pct >= 50 ? 'Good try: ' + pct + '% correct. Check the red cards below.'
+      : pct + '% correct. Look over the Learn page, then try again.';
+    $('brk').innerHTML = KINDS.map(function (c) {
+      var a = by[c.id][0], t = by[c.id][1];
+      return '<div style="--c:var(--c' + c.id + ')"><span>' + c.name + '</span><span class="t"><i style="width:' + (a / t * 100) + '%"></i></span><em>' + a + '/' + t + '</em></div>';
+    }).join('');
+    $('result').className = pct >= 75 ? 'good' : '';
+  }
+  function submit() {
+    if (S.done) return;
+    if (missing().length && !S.warn) { S.warn = true; showWarn(); scrollToEl($('warn'), true); return; }
+    S.done = true; S.warn = false;
+    var sc = score();
+    if (sc > BEST) BEST = sc;
+    drawQuiz(); save();
+    scrollToEl($('result'), false);
+  }
+  function resetQuiz(fresh) {
+    S = { seed: fresh ? newSeed() : S.seed, ans: {}, done: false, warn: false };
+    if (fresh) Q = gen(S.seed);
+    drawQuiz(); save();
+    scrollToEl($('v-quiz'), false);
+  }
+
+  // ---------- Views ----------
+  function show(v, keepScroll) {
+    view = v;
+    VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    each(document.querySelectorAll('.tab'), function (t) {
+      if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    $('qbar').hidden = v !== 'quiz';
+    if (!keepScroll) window.scrollTo(0, 0);
+    onScroll();
+    save();
+  }
+  var cur = null;
+  function onScroll() {
+    var now = '';
+    if (view === 'quiz') {
+      var edge = $('nav').getBoundingClientRect().bottom + 40;
+      each(document.querySelectorAll('.cat'), function (s) { if (s.getBoundingClientRect().top <= edge) now = s.id.slice(4); });
+    }
+    if (now !== cur) {
+      cur = now;
+      each(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-current', c.getAttribute('data-cat') === now ? 'true' : 'false'); });
+    }
+  }
+
+  // ---------- Events ----------
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || setTimeout)(function () { ticking = false; onScroll(); });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (VIEWS.indexOf(h) >= 0 && h !== view) show(h);
+  });
+  $('cv').addEventListener('input', function () { C.v = this.value; drawConv(); save(); });
+  $('cf').addEventListener('change', function () { C.from = this.value; fillTo(); drawConv(); save(); });
+  $('ct').addEventListener('change', function () { C.to = this.value; drawConv(); save(); });
+  $('swap').addEventListener('click', function () { var t = C.from; C.from = C.to; C.to = t; fillFrom(); drawConv(); save(); });
+  $('pk').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.getAttribute('data-k') === P.kind) return;
+    P.kind = b.getAttribute('data-k'); newPractice(); drawPractice(); save();
+  });
+  $('preset').addEventListener('click', function () { P.right = 0; P.total = 0; P.streak = 0; P.best = 0; drawPractice(); save(); });
+  $('pc').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'pnext' || b.id === 'pskip') {
+      newPractice(); drawPractice(); save();
+      var t = $('pc').getBoundingClientRect().top;
+      if (t < navH() || t > window.innerHeight * 0.6) scrollToEl($('pk'), false);
+    }
+    else if (b.id === 'phint') { P.hint = true; drawPractice(); save(); }
+    else if (b.hasAttribute('data-j')) answerPractice(+b.getAttribute('data-j'));
+  });
+  $('quiz').addEventListener('change', function (e) {
+    var t = e.target;
+    if (S.done || t.type !== 'radio') return;
+    var i = +t.name.slice(1);
+    S.ans[i] = +t.value;
+    var q = $('q' + i);
+    q.className = q.className.replace(' miss', '');
+    progress();
+    if (S.warn) showWarn();
+    save();
+  });
+  $('submit').addEventListener('click', submit);
+  $('warn').addEventListener('click', function (e) {
+    var b = e.target.closest('#goto');
+    if (b) scrollToEl($('q' + b.getAttribute('data-i')), true);
+  });
+  $('jump').addEventListener('click', function () { if (S.done) scrollToEl($('result'), false); else scrollToEl($('finish'), true); });
+  $('chips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) scrollToEl($('cat-' + c.getAttribute('data-cat')), false);
+  });
+  [['again', false], ['again2', false], ['fresh', true], ['fresh2', true]].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { resetQuiz(p[1]); });
+  });
+
+  // ---------- Start: restore what was saved (Home Screen apps on iOS 12 reload when reopened) ----------
+  function num(x, lo, hi, d) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi ? x : d; }
+  function start(d) {
+    if (!d || typeof d !== 'object' || d.v !== 1) d = load();
+    if (!d || d.v !== 1) d = {};
+    var c = d.conv || {}, p = d.prac || {}, z = d.quiz || {};
+    if (typeof c.v === 'string' && c.v.length <= 16) C.v = c.v;
+    if (U[c.from]) C.from = c.from;
+    if (U[c.to]) C.to = c.to;
+    if (['A', 'L', 'W', 'C'].indexOf(p.kind) >= 0) P.kind = p.kind;
+    P.total = num(p.total, 0, 1e6, 0); P.right = num(p.right, 0, P.total, 0);
+    P.streak = num(p.streak, 0, P.total, 0); P.best = num(p.best, P.streak, P.total, P.streak);
+    var pq = p.q;
+    if (pq && U[pq.a] && U[pq.b] && U[pq.a][2] === U[pq.b][2] && Math.abs(KBY[U[pq.a][2]].ladder.indexOf(pq.a) - KBY[U[pq.a][2]].ladder.indexOf(pq.b)) === 1 &&
+        typeof pq.v === 'string' && /^\d{1,6}(\.\d{1,4})?$/.test(pq.v) && (P.kind === 'A' || P.kind === U[pq.a][2])) {
+      P.q = { a: pq.a, b: pq.b, v: pq.v, s: num(pq.s, 1, 4294967295, 1) };
+      P.pick = num(p.pick, -1, 3, -1); P.hint = p.hint === true;
+      PQ = make(P.q.a, P.q.b, P.q.v, rng(P.q.s));
+    } else newPractice();
+    BEST = num(d.best, -1, 50, -1);
+    var ans = {};
+    if (z.ans && typeof z.ans === 'object') Object.keys(z.ans).forEach(function (k) { var v = z.ans[k]; if (/^\d+$/.test(k) && +k < 50 && [0, 1, 2, 3].indexOf(v) >= 0) ans[k] = v; });
+    S = { seed: num(z.seed, 1, 4294967295, 0) || newSeed(), ans: ans, done: z.done === true, warn: false };
+    Q = gen(S.seed);
+
+    drawLearn(); fillFrom(); $('cv').value = C.v; drawConv();
+    drawPractice(); drawQuiz();
+    var h = location.hash.slice(1);
+    show(VIEWS.indexOf(h) >= 0 ? h : (VIEWS.indexOf(d.tab) >= 0 ? d.tab : 'learn'), true);
+    var hot = window.claude && window.claude.hot;
+    if (hot && hot.snapshot) hot.snapshot(state);
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+})();
+</script>
+</body>
+</html>
