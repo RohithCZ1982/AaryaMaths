@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Money">
+<meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
+:root{--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cO:#2f5fd0;--cP:#c85f00;--cS:#08848f;--cU:#7a3fc4;--cB:#b8326e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cO:#86a6ff;--cP:#ffa64d;--cS:#4fd3df;--cU:#c09bff;--cB:#ff8fbd}}
+:root[data-theme=dark]{--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cO:#86a6ff;--cP:#ffa64d;--cS:#4fd3df;--cU:#c09bff;--cB:#ff8fbd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.ask,.big,.score b{font-family:"Baloo 2",Nunito,-apple-system,sans-serif;line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;border:0;border-radius:12px;min-height:48px;padding:12px 22px;font-weight:800;font-size:17px;line-height:24px;background:var(--ink);color:var(--bg);text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);padding:20px 0 6px}
+.hero h1{font-size:36px;margin:0;font-weight:800}
+.home{display:inline-block;min-height:44px;padding:10px 0;color:var(--ink);font-weight:800;line-height:24px}
+.hero p{margin:4px 0 0;font-size:17px;max-width:62ch}
+@media (min-width:700px){.hero h1{font-size:48px}.hero{padding-top:28px}}
+.nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--sun);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;padding-top:10px;padding-bottom:8px}
+.tab{display:block;min-height:50px;padding:7px 6px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;text-align:center;font-weight:800;font-size:18px;line-height:1.2}
+.tab small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tab[aria-current=page] small{color:inherit;opacity:.8}
+@media (max-width:599px){.tab{min-height:44px;padding:10px 4px}.tab small{display:none}}
+.qbar{padding-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:6px;gap:6px}
+.chip{display:block;width:100%;min-height:48px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-align:center}
+.chip svg{color:var(--c);margin-right:4px}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.chip[aria-current=true]{background:var(--c);color:var(--bg)}
+.chip[aria-current=true] svg,.chip[aria-current=true] small{color:inherit}
+@media (max-width:899px){.chip{padding:4px 1px;font-size:14px}.chip svg{display:block;margin:0 auto 2px}}
+@media (max-width:599px){.chip{font-size:12px}}
+.stat{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px}
+#count{font-weight:800;white-space:nowrap;margin-right:12px}
+.track{-webkit-flex:1 1 0;flex:1 1 0;height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin-right:12px}
+#fill{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .25s}
+.stat.done #fill{background:var(--ok)}
+#jump{min-height:44px;padding:10px 16px;font-size:15px;line-height:20px;white-space:nowrap}
+@media (min-width:760px){
+.qbar{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-gap:14px;gap:14px;-webkit-align-items:center;align-items:center}
+.stat{margin-top:0}
+}
+.ruler{height:16px;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 2px,transparent 2px,transparent 100px) 0 100%/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1.5px,transparent 1.5px,transparent 50px) 0 100%/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 10px) 0 100%/100% 6px no-repeat}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <a class="home" href="index.html">← All topics</a>
+    <h1>Money</h1>
+    <p>Learn, practise and test <b>rupees and paise</b>, <b>profit and loss</b>, the <b>unitary method</b> and <b>bills</b>. For Class 5.</p>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap tabs">
+    <a class="tab" href="#learn" data-v="learn">Learn<small>Pictures and examples</small></a>
+    <a class="tab" href="#practice" data-v="practice">Practice<small>One at a time</small></a>
+    <a class="tab" href="#quiz" data-v="quiz">Quiz<small>50 questions</small></a>
+  </div>
+  <div class="wrap qbar" id="qbar" hidden>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-cat="O" style="--c:var(--cO)"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h11M7 9h11M7 4c10 0 10 10 0 10l8 7"/></svg>Sums</button>
+      <button class="chip" type="button" data-cat="P" style="--c:var(--cP)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Profit</button>
+      <button class="chip" type="button" data-cat="S" style="--c:var(--cS)"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>SP, CP</button>
+      <button class="chip" type="button" data-cat="U" style="--c:var(--cU)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="9" width="6" height="6"/><path d="M12 12h3"/><path d="M17 4h4v4h-4zM17 10h4v4h-4zM17 16h4v4h-4z"/></svg>Unitary</button>
+      <button class="chip" type="button" data-cat="B" style="--c:var(--cB)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg>Bills</button>
+    </div>
+    <div class="stat" id="stat">
+      <span id="count" aria-live="polite">Answered 0 / 50</span>
+      <span class="track" aria-hidden="true"><i id="fill"></i></span>
+      <button class="btn" id="jump" type="button">Submit ↓</button>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</nav>
+
+<main>
+
+<style>
+.lgrid{display:grid;grid-gap:16px;gap:16px;padding-top:22px}
+@media (min-width:860px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lgrid h2{font-size:28px;margin:0 0 12px}
+.try label{display:block;font-weight:800;margin-bottom:6px}
+.cout{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accbg)}
+.cout .big{margin:0 0 6px;font-size:32px;font-weight:800;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
+.cout p{margin:4px 0 0}
+.cout .tip{color:var(--mute);font-weight:600}
+.topic{margin-top:30px}
+.topic h2{font-size:32px;margin:0 0 12px;color:var(--c)}
+.topic h2 svg{margin-right:6px}
+.topic h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}
+.tgrid{display:grid;grid-gap:16px;gap:16px}
+@media (min-width:860px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic h3{font-size:22px;margin:0 0 12px}
+.topic h3+h3,.card .ex+h3{margin-top:18px}
+.facts{list-style:none;padding:0;margin:16px 0 0}
+.facts li{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:800;font-size:18px}
+.ex{border-left:5px solid var(--c);padding:2px 0 2px 12px;margin:0 0 14px}
+.ex .eq{font:700 24px/1.2 "Baloo 2",sans-serif;margin:0 0 4px}
+.ex p{margin:2px 0}
+.ex .ans{font-weight:800}
+.feel{margin:0;padding-left:20px}
+.feel li{margin:4px 0}
+.topic h3.gap{margin-top:18px}
+.lead{margin:0 0 12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));grid-gap:10px;gap:10px;margin:0 0 16px}
+.gal figure{margin:0;padding:10px 8px;background:var(--soft);border-radius:12px;text-align:center}
+.gal .fig{height:78px;margin-bottom:6px}
+.gal figcaption{font-size:13px;line-height:1.3;color:var(--mute)}
+.gal b{display:block;font-size:15px;color:var(--ink)}
+.try .fig{height:190px}
+.try input{display:block;width:100%;height:44px;margin:0 0 6px}
+.fig{display:block;width:100%;height:120px;margin:0 auto 12px}
+.fig.wide{height:60px}
+.pq .fig{height:170px}
+.pq .fig.wide{height:80px}
+.fig path,.fig polygon,.fig circle,.fig ellipse,.fig rect{stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.fig .s{fill:var(--accbg)}
+.fig .fat{stroke-width:5}
+.fig .arc,.fig .fold{stroke:var(--ink);stroke-width:2}
+.fig .fold{stroke-dasharray:6 5}
+.fig .h{stroke-width:1.5;stroke-dasharray:4 4}
+.fig .g0{stroke:var(--line);stroke-width:1}
+.fig .dot-p{fill:var(--c);stroke:none}
+.fig text{fill:var(--ink);font:700 12px Nunito,-apple-system,sans-serif;text-anchor:middle}
+.fig.tall{height:190px}
+.pq .fig.tall,.try .fig.tall{height:230px}
+.fig .tick{stroke:var(--ink);stroke-width:1}
+.fig .full{fill:var(--bad);stroke:none}
+.bill{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;line-height:1.3}
+.bill th,.bill td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+.bill th:first-child,.bill td:first-child{text-align:left}
+.bill th{font-size:13px;color:var(--mute)}
+.bill tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--c)}
+.gap2{height:14px}
+.next{text-align:center;padding-top:30px;padding-bottom:48px}
+</style>
+<section class="view" id="v-learn">
+  <div class="wrap lgrid">
+    <div class="card try" style="--c:var(--cP)">
+      <h2>Profit or loss?</h2>
+      <div id="f1"></div>
+      <label for="s1">Cost price (CP): <span id="v1"></span></label>
+      <input id="s1" type="range" min="10" max="500" step="10" value="300">
+      <label for="s2">Selling price (SP): <span id="v2"></span></label>
+      <input id="s2" type="range" min="10" max="500" step="10" value="380">
+      <div class="cout" id="o1" aria-live="polite"></div>
+    </div>
+    <div class="card try" style="--c:var(--cU)">
+      <h2>Unitary method</h2>
+      <p class="lead"><b><span id="v3"></span> pens cost <span id="v4"></span>. What do <span id="v5"></span> cost?</b></p>
+      <label for="s3">Pens you know about</label>
+      <input id="s3" type="range" min="2" max="10" step="1" value="5">
+      <label for="s4">Price of each pen</label>
+      <input id="s4" type="range" min="5" max="50" step="1" value="12">
+      <label for="s5">Pens you want</label>
+      <input id="s5" type="range" min="1" max="15" step="1" value="8">
+      <div class="cout" id="o2" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="wrap" id="topics"></div>
+  <div class="wrap next"><a class="btn" href="#practice">Start practising →</a></div>
+</section>
+
+<style>
+.pwrap{max-width:780px;padding-top:22px;padding-bottom:48px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;gap:6px}
+.pk button{min-height:52px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--card);font-weight:800;font-size:15px;line-height:1.2}
+.pk button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.pk button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.pk button[aria-pressed=true] small{color:inherit}
+.pscore{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:14px 0}
+.pscore span{margin-right:16px;font-weight:700;color:var(--mute)}
+.pscore span b{color:var(--ink);font-size:20px}
+#preset{margin-left:auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:var(--soft);font-size:14px;font-weight:700}
+.pq{border-top:8px solid var(--c);padding:16px 18px 20px}
+.lbl{margin:0;font-weight:700;color:var(--mute)}
+.pq .ask{margin:6px 0 18px;font-size:28px;font-weight:800;line-height:1.2}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;gap:10px}
+.po{min-height:66px;padding:6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:22px;line-height:1.2}
+.po.sm{font-size:18px}
+.pq.done .po{cursor:default}
+.pq.done .po.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.pq.done .po.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.pq.done .po.ok::before{content:"✓ "}
+.pq.done .po.bad::before{content:"✗ "}
+.pq.done .po.dim{opacity:.45}
+.pfb{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.45}
+.pfb.right{background:var(--okbg)}
+.pfb.wrong{background:var(--badbg)}
+.pfb.hint{background:var(--soft)}
+.pfb b.g{color:var(--ok)}
+.pfb b.r{color:var(--bad)}
+.pacts{margin-top:16px;text-align:right}
+.pacts .btn{margin-left:8px;margin-top:6px}
+@media (max-width:599px){.pk button{font-size:14px}.pk button small{font-size:11px}.pq .ask{font-size:24px}.po{font-size:19px}.po.sm{font-size:16px}}
+</style>
+<section class="view" id="v-practice" hidden>
+  <div class="wrap pwrap">
+    <div class="pk" id="pk">
+      <button type="button" data-k="ALL" style="--c:var(--ink)">All<small>mixed</small></button>
+      <button type="button" data-k="O" style="--c:var(--cO)">Operations<small>+ − × ÷</small></button>
+      <button type="button" data-k="P" style="--c:var(--cP)">Profit and loss<small>which, how much</small></button>
+      <button type="button" data-k="S" style="--c:var(--cS)">SP and CP<small>find the price</small></button>
+      <button type="button" data-k="U" style="--c:var(--cU)">Unitary method<small>one, then many</small></button>
+      <button type="button" data-k="B" style="--c:var(--cB)">Bills<small>totals, change</small></button>
+    </div>
+    <div class="pscore">
+      <span>Correct <b id="pr">0</b> of <b id="pt">0</b></span>
+      <span>Streak <b id="pst">0</b></span>
+      <span>Best streak <b id="pb">0</b></span>
+      <button id="preset" type="button">Reset score</button>
+    </div>
+    <div id="pc"></div>
+  </div>
+</section>
+
+<style>
+.qintro{padding-top:20px}
+.qintro p{margin:0;font-size:17px;max-width:70ch}
+.qintro #best{font-weight:800}
+#result{background:var(--accbg);padding:24px 0 28px;margin-top:18px}
+#result.good{background:var(--okbg)}
+.res{display:grid;grid-gap:24px;gap:24px;-webkit-align-items:start;align-items:start}
+@media (min-width:860px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.score b{font-size:84px;font-weight:800;margin-right:8px}
+.score span{font-size:26px;font-weight:700;color:var(--mute)}
+#msg{font-size:19px;font-weight:700;margin:4px 0 16px}
+.brk div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;grid-gap:10px;gap:10px;-webkit-align-items:center;align-items:center;margin:8px 0;font-weight:700}
+.brk .t{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.brk .t i{display:block;height:100%;background:var(--c)}
+.brk em{font-style:normal;text-align:right}
+.acts .btn{margin:16px 10px 0 0}
+.chart h3{margin:0 0 12px;font-size:22px}
+.chart dl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:8px 14px;gap:8px 14px;margin:0 0 14px}
+.chart dt{font-weight:800;color:var(--c)}
+.chart dd{margin:0}
+.chart p{margin:6px 0 0;font-size:15px}
+.cat{margin-top:28px}
+.cat h2{font-size:30px;margin:0 0 14px;color:var(--c)}
+.cat h2 svg{margin-right:6px}
+.cat h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px}
+.grid{display:grid;grid-gap:14px;gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q{margin:0;padding:12px 16px 16px;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:16px}
+.q legend{float:left;width:100%;padding:0;font-size:14px;font-weight:700;color:var(--mute)}
+.q legend b{display:inline-block;min-width:30px;height:30px;padding:0 6px;margin-right:8px;border-radius:99px;background:var(--c);color:var(--bg);font-size:15px;line-height:30px;text-align:center}
+.q .ask{clear:both;font-size:20px;line-height:1.25;font-weight:700;margin:0;padding:12px 0}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:block;min-height:50px;padding:12px 8px;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:22px;transition:background .15s,border-color .15s}
+.opt span.sm{font-size:15px}
+.opt input:checked+span{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.q.miss{border-color:var(--warn);border-style:dashed;border-top-style:solid;border-top-color:var(--warn)}
+.done .q.right{border-color:var(--ok)}
+.done .q.wrong{border-color:var(--bad)}
+.done .q.skip{border-color:var(--warn)}
+.done .opt input{cursor:default}
+.done .opt span{opacity:.5}
+.done .opt.ok span{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.done .opt.bad span{opacity:1;border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.done .opt.ok span::before{content:"✓ "}
+.done .opt.bad span::before{content:"✗ "}
+.fb{margin:12px 0 0;font-size:15px;font-weight:600}
+.fb .g{color:var(--ok)}
+.fb .r{color:var(--bad)}
+.q.skip .fb .r{color:var(--warn)}
+.fb .why{color:var(--mute)}
+.finish{padding-top:16px;padding-bottom:56px;text-align:center}
+.warn{max-width:640px;margin:0 auto 16px;padding:14px 16px;background:var(--card);border:2px dashed var(--warn);border-radius:14px;font-weight:600}
+.warn .btn{margin-top:10px;min-height:44px;font-size:15px}
+#submit{width:100%;max-width:340px;min-height:58px;font-size:19px}
+.finish .acts{text-align:center}
+.finish .acts .btn{margin:10px 5px 0}
+</style>
+<section class="view" id="v-quiz" hidden>
+  <div class="wrap qintro"><p>10 questions on each of the 5 topics. Tap one answer for each, then press <b>Submit answers</b> at the bottom. <span id="best"></span></p></div>
+  <section id="result" hidden>
+    <div class="wrap res">
+      <div>
+        <div class="score" aria-live="polite"><b id="sc">0</b><span>/ 50</span></div>
+        <p id="msg"></p>
+        <div class="brk" id="brk"></div>
+        <div class="acts">
+          <button class="btn" id="again" type="button">Try again</button>
+          <button class="btn alt" id="fresh" type="button">New questions</button>
+        </div>
+      </div>
+      <div class="card chart">
+        <h3>Quick facts</h3>
+        <dl>
+          <dt style="--c:var(--cO)">Rupees</dt><dd>₹1 = 100 paise</dd>
+          <dt style="--c:var(--cP)">Profit, loss</dt><dd>Profit = SP − CP · loss = CP − SP</dd>
+          <dt style="--c:var(--cS)">Prices</dt><dd>SP = CP + profit · SP = CP − loss</dd>
+          <dt style="--c:var(--cU)">Unitary</dt><dd>Find one (÷), then many (×)</dd>
+          <dt style="--c:var(--cB)">Bills</dt><dd>Amount = quantity × rate</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <div class="wrap" id="quiz"></div>
+  <div class="wrap finish" id="finish">
+    <div class="warn" id="warn" hidden></div>
+    <button class="btn" id="submit" type="button">Submit answers</button>
+    <div class="acts" id="after" hidden>
+      <button class="btn" id="again2" type="button">Try again</button>
+      <button class="btn alt" id="fresh2" type="button">New questions</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Plain ES5 on purpose: this page must run in Safari 12 (iOS 12.5.8).
+
+  var ICON = {
+    O: '<path d="M7 4h11M7 9h11M7 4c10 0 10 10 0 10l8 7"/>',
+    P: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+    S: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    U: '<rect x="3" y="9" width="6" height="6"/><path d="M12 12h3"/><path d="M17 4h4v4h-4zM17 10h4v4h-4zM17 16h4v4h-4z"/>',
+    B: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/>'
+  };
+  var KEY = 'money-class5-v1';
+  var VIEWS = ['learn', 'practice', 'quiz'];
+  var NAMES = ['Meera', 'Arjun', 'Priya', 'Kabir', 'Ananya'];
+
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function rng(seed) {
+    var s = seed | 0;
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function mix(a, r) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pick(a, r) { return a[Math.floor(r() * a.length)]; }
+  function between(lo, hi, r) { return lo + Math.floor(r() * (hi - lo + 1)); }
+  function newSeed() { return (Math.floor(Math.random() * 4294967296) >>> 0) || 1; }
+  function icon(id) { return '<svg class="i" viewBox="0 0 24 24">' + ICON[id] + '</svg>'; }
+  function unit(u, one) { return function (n) { return n + ' ' + (one && n === 1 ? u.replace(/(x|o)es$/, '$1').replace(/s$/, '') : u); }; }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  // ---------- Pictures ----------
+  function svg(w, h, inner, label) {
+    return '<svg class="fig" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '">' + inner + '</svg>';
+  }
+  function n1(x) { return Math.round(x * 100) / 100; }
+  function line(a, b, c, d, cls) { return '<path class="' + (cls || 'l') + '" d="M' + n1(a) + ' ' + n1(b) + 'L' + n1(c) + ' ' + n1(d) + '"/>'; }
+  function text(x, y, t) { return '<text x="' + x + '" y="' + y + '">' + t + '</text>'; }
+  function polar(cx, cy, len, deg) { var t = deg * Math.PI / 180; return [cx + len * Math.cos(t), cy - len * Math.sin(t)]; }
+  function path(d, cls) { return '<path class="' + (cls || 's') + '" d="' + d + '"/>'; }
+
+  // ---------- Money is kept in whole paise, so sums are always exact ----------
+  function group(n) { // Indian digit grouping: 1,00,000
+    var s = '' + n;
+    return s.length > 3 ? s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3) : s;
+  }
+  function rs(p) { var c = p % 100; return '₹' + group((p - c) / 100) + (c ? '.' + (c < 10 ? '0' : '') + c : ''); }
+  function R(n) { return rs(n * 100); }
+  function paise(p) { return group(p) + ' paise'; }
+
+  function billHTML(rows, foot, hide) {
+    return '<table class="bill"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>' + rows.map(function (x, i) {
+      return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + R(x[2]) + '</td><td>' + (hide === 'all' || hide === i ? '?' : R(x[1] * x[2])) + '</td></tr>';
+    }).join('') + '</tbody>' + (foot ? '<tfoot><tr><td colspan="3">Total</td><td>' + foot + '</td></tr></tfoot>' : '') + '</table>';
+  }
+  function barsFig(cp, sp, max) {
+    var a = n1(cp / max * 150), b = n1(sp / max * 150);
+    return svg(200, 84, '<rect class="s" x="34" y="8" width="' + a + '" height="26"/><rect class="s" x="34" y="48" width="' + b + '" height="26"/>' + text(16, 25, 'CP') + text(16, 65, 'SP') +
+      (a === b ? '' : line(34 + Math.min(a, b), 4, 34 + Math.min(a, b), 80, 'fold') + line(34 + Math.max(a, b), 4, 34 + Math.max(a, b), 80, 'fold')), 'Bars comparing cost price ' + R(cp) + ' and selling price ' + R(sp));
+  }
+
+  // ---------- Questions ----------
+  function stop(s) { return s.replace(/([ap]\.m\.)\./g, '$1'); } // no double full stop after a.m. or p.m.
+  // Each maker returns { k: label, ask, fig, opts, ans, why, hint }
+  function Q1(k, ask, fig, right, wrong, why, hint, r, keep) {
+    var opts = [right].concat(wrong);
+    if (!keep) opts = mix(opts, r);
+    return { k: k, ask: stop(ask), fig: fig, opts: opts, ans: opts.indexOf(right), why: stop(why), hint: hint };
+  }
+  // Three different wrong numbers: likely mistakes first, then near misses
+  function near(ans, tries, min) {
+    var out = [], all = tries.concat([ans + 1, ans + 2, ans - 1, ans + 3, ans + 4]);
+    for (var i = 0; i < all.length && out.length < 3; i++) if (all[i] !== ans && all[i] >= min && out.indexOf(all[i]) < 0) out.push(all[i]);
+    return out;
+  }
+  // Like Q1, for values that need formatting; min is the smallest value allowed as a choice
+  function valQ(k, ask, fig, ans, tries, show, why, hint, r, min) {
+    return Q1(k, ask, fig, show(ans), near(ans, tries, min === undefined ? 1 : min).map(show), why, hint, r);
+  }
+
+  function price(lo, hi, r) { return between(lo, hi, r) * 100 + pick([0, 25, 50, 75, 50], r); }
+  var THINGS = [['toy car', 'toy cars'], ['cricket bat', 'cricket bats'], ['school bag', 'school bags'], ['table lamp', 'table lamps'], ['wall clock', 'wall clocks'], ['water bottle', 'water bottles']];
+  var SMALL = [['pen', 'pens'], ['notebook', 'notebooks'], ['mango', 'mangoes'], ['ladoo', 'ladoos'], ['colour box', 'colour boxes'], ['kite', 'kites']];
+  var STOCK = [['Notebook', 25, 60], ['Pen', 8, 20], ['Pencil box', 60, 120], ['Eraser', 5, 10], ['Glue stick', 20, 45], ['Colour box', 70, 150], ['Ruler', 10, 25], ['Drawing book', 40, 90]];
+  function bill(n, r) { return mix(STOCK, r).slice(0, n).map(function (x) { return [x[0], between(2, 6, r), between(x[1], x[2], r)]; }); }
+  function sum(rows) { return rows.reduce(function (t, x) { return t + x[1] * x[2]; }, 0); }
+  function sumWhy(rows) { return rows.map(function (x) { return x[1] + ' × ' + R(x[2]) + ' = ' + R(x[1] * x[2]); }).join(', ') + '. The total is ' + R(sum(rows)) + '.'; }
+  // Profit or loss, with the right size but wrong word, and wrong sizes, as the other choices
+  function plQ(k, ask, cp, sp, more, why, hint, r) {
+    var up = sp > cp, d = Math.abs(sp - cp), w = up ? 'Profit of ' : 'Loss of ', o = up ? 'Loss of ' : 'Profit of ', e = near(d, more.concat([d + 10]), 1)[0];
+    return Q1(k, ask, '', w + R(d), [o + R(d), w + R(e), o + R(e)], why, hint, r);
+  }
+  function plWhy(cp, sp) {
+    return sp > cp ? 'SP is more than CP, so it is a profit: ' + R(sp) + ' − ' + R(cp) + ' = ' + R(sp - cp) + '.' : 'SP is less than CP, so it is a loss: ' + R(cp) + ' − ' + R(sp) + ' = ' + R(cp - sp) + '.';
+  }
+  var PLHINT = 'Is the selling price more than the cost price, or less? Then find the difference.';
+  var FORMULA = [['SP = CP + profit', 'How do you find the selling price when there is a profit?', 'With a profit, you sell for more than you paid.'], ['SP = CP − loss', 'How do you find the selling price when there is a loss?', 'With a loss, you sell for less than you paid.'],
+    ['CP = SP − profit', 'How do you find the cost price when there is a profit?', 'The profit is on top of the cost price, so take it away from SP.'], ['CP = SP + loss', 'How do you find the cost price when there is a loss?', 'The loss was lost from the cost price, so add it back to SP.']];
+  var RATES = [['A car travels', 'km', 'hours', 40, 70], ['A machine makes', 'toys', 'hours', 12, 45], ['A tap fills', 'litres', 'minutes', 6, 18], ['Riya reads', 'pages', 'days', 8, 25]];
+
+  var KINDS = [
+    { id: 'O', name: 'Operations on money', units: 'rupees and paise', make: [
+      function (r) {
+        var a = price(45, 480, r), b = price(25, 390, r), t = a + b;
+        return valQ('Add', rs(a) + ' + ' + rs(b) + ' = ?', '', t, [t - 100, t + 100, t + 1000, t - 1000], rs, 'Line up the decimal points and add: ' + rs(a) + ' + ' + rs(b) + ' = ' + rs(t) + '.', 'Add the paise first. 100 paise make 1 rupee.', r);
+      },
+      function (r) {
+        var a = price(260, 900, r), b = price(35, 240, r), t = a - b;
+        return valQ('Subtract', rs(a) + ' − ' + rs(b) + ' = ?', '', t, [t + 100, t - 100, t + 1000, t + 50], rs, 'Line up the decimal points and take away: ' + rs(a) + ' − ' + rs(b) + ' = ' + rs(t) + '.', 'If there are not enough paise, change 1 rupee into 100 paise.', r);
+      },
+      function (r) {
+        var a = price(12, 95, r), n = between(3, 9, r), t = a * n, w = pick(SMALL, r);
+        return valQ('Multiply', 'One ' + w[0] + ' costs ' + rs(a) + '. What do ' + n + ' ' + w[1] + ' cost?', '', t, [t - a, t + a, t + 1000, t + 100], rs, rs(a) + ' × ' + n + ' = ' + rs(t) + '.', 'Same price each time, so multiply.', r);
+      },
+      function (r) {
+        var a = price(15, 95, r), n = between(3, 8, r);
+        return valQ('Divide', n + ' friends share ' + rs(a * n) + ' equally. How much does each one get?', '', a, [a + 100, a - 100, a + 1000, a + 50], rs, rs(a * n) + ' ÷ ' + n + ' = ' + rs(a) + '.', 'Sharing equally means divide.', r);
+      },
+      function (r) {
+        var a = 5 * between(41, 499, r);
+        if (r() < 0.5) return valQ('Rupees and paise', 'Change ' + rs(a) + ' into paise.', '', a, [a * 10, a + 100, a + 10, a - 100], paise, '₹1 = 100 paise, so multiply by 100: ' + paise(a) + '.', '₹1 = 100 paise', r);
+        return valQ('Rupees and paise', 'Change ' + paise(a) + ' into rupees.', '', a, [a * 10, a * 100, a + 100, a + 10], rs, '100 paise = ₹1, so divide by 100: ' + rs(a) + '.', '100 paise = ₹1', r);
+      }],
+      plan: [2, 2, 2, 2, 2] },
+    { id: 'P', name: 'Profit and loss', units: 'which one, how much', make: [
+      function (r) {
+        var cp = 10 * between(12, 90, r), d = 5 * between(2, 20, r), sp = r() < 0.5 ? cp + d : cp - d;
+        return plQ('Profit or loss', 'A shopkeeper buys a ' + pick(THINGS, r)[0] + ' for ' + R(cp) + ' and sells it for ' + R(sp) + '. What is the profit or loss?', cp, sp, [], plWhy(cp, sp), PLHINT, r);
+      },
+      function (r) {
+        var cp = 10 * between(10, 90, r), t = between(0, 2, r), sp = cp + [1, -1, 0][t] * 5 * between(1, 12, r), o = ['Profit', 'Loss', 'No profit, no loss'];
+        return { k: 'Which one?', ask: 'Cost price is ' + R(cp) + '. Selling price is ' + R(sp) + '. Is it a profit or a loss?', fig: '', opts: o, ans: t, why: t === 2 ? 'SP and CP are the same, so there is no profit and no loss.' : plWhy(cp, sp), hint: PLHINT };
+      },
+      function (r) {
+        var a = 50 * between(12, 50, r), e = 50 * between(2, 8, r), d = 50 * between(1, 9, r), sp = a + e + (r() < 0.6 ? d : -d), w = pick([['cycle', 'repairs'], ['sofa', 'transport'], ['fan', 'repairs'], ['cupboard', 'painting']], r);
+        return plQ('Extra costs', pick(NAMES, r) + ' buys an old ' + w[0] + ' for ' + R(a) + ', spends ' + R(e) + ' on ' + w[1] + ' and sells it for ' + R(sp) + '. What is the profit or loss?', a + e, sp, [Math.abs(sp - a)], 'Total cost = ' + R(a) + ' + ' + R(e) + ' = ' + R(a + e) + '. ' + plWhy(a + e, sp), 'Add the extra cost to the cost price first.', r);
+      },
+      function (r) {
+        var n = between(5, 12, r), a = between(8, 30, r), d = between(1, 6, r), sp = r() < 0.6 ? a + d : a - d, w = pick(SMALL, r);
+        return plQ('Selling many', 'A shopkeeper buys ' + n + ' ' + w[1] + ' for ' + R(n * a) + ' in all and sells each one for ' + R(sp) + '. What is the total profit or loss?', n * a, n * sp, [d], 'Total SP = ' + n + ' × ' + R(sp) + ' = ' + R(n * sp) + '. ' + plWhy(n * a, n * sp), 'Find the total selling price first.', r);
+      }],
+      plan: [3, 2, 2, 3] },
+    { id: 'S', name: 'Selling and cost price', units: 'find SP or CP', make: [0, 1, 2, 3].map(function (t) {
+      return function (r) {
+        var cp = 10 * between(15, 95, r), d = 5 * between(2, 22, r), up = t % 2 === 0, sp = up ? cp + d : cp - d, x = t < 2 ? sp : cp, word = up ? 'profit' : 'loss', f = FORMULA[t][0], w = pick(THINGS, r)[0];
+        var ask = t < 2 ? 'A ' + w + ' costs a shopkeeper ' + R(cp) + '. It is sold at a ' + word + ' of ' + R(d) + '. What is the selling price?' : 'A ' + w + ' is sold for ' + R(sp) + ' at a ' + word + ' of ' + R(d) + '. What was the cost price?';
+        var from = t < 2 ? cp : sp, plus = x > from;
+        return valQ(t < 2 ? 'Find the selling price' : 'Find the cost price', ask, '', x, [plus ? from - d : from + d, x + 10, x - 10, from], R, f + ' = ' + R(from) + (plus ? ' + ' : ' − ') + R(d) + ' = ' + R(x) + '.', up ? 'Profit means SP is more than CP.' : 'Loss means SP is less than CP.', r);
+      };
+    }).concat([function (r) {
+      var f = pick(FORMULA, r);
+      return Q1('Know the rule', f[1], '', f[0], FORMULA.filter(function (x) { return x !== f; }).map(function (x) { return x[0]; }), f[2] + ' ' + f[0] + '.', 'SP is the selling price and CP is the cost price. Try it with easy numbers.', r);
+    }]),
+      plan: [2, 2, 3, 2, 1] },
+    { id: 'U', name: 'Unitary method', units: 'find one, then many', make: [
+      function (r) {
+        var n = between(3, 12, r), a = between(8, 45, r), w = pick(SMALL, r);
+        return valQ('Find one', n + ' ' + w[1] + ' cost ' + R(n * a) + '. What does 1 ' + w[0] + ' cost?', '', a, [a + 1, a - 1, a + 10, a + 2], R, R(n * a) + ' ÷ ' + n + ' = ' + R(a) + '.', 'Many to one: divide.', r);
+      },
+      function (r) {
+        var n = between(3, 9, r), a = between(8, 40, r), m = n + between(1, 6, r), w = pick(SMALL, r);
+        return valQ('Find many', n + ' ' + w[1] + ' cost ' + R(n * a) + '. What do ' + m + ' ' + w[1] + ' cost?', '', m * a, [m * a - a, m * a + a, n * a + m, m * a + 10], R, 'One costs ' + R(n * a) + ' ÷ ' + n + ' = ' + R(a) + '. So ' + m + ' cost ' + m + ' × ' + R(a) + ' = ' + R(m * a) + '.', 'Find the cost of one first.', r);
+      },
+      function (r) {
+        var w = pick(RATES, r), n = between(2, 6, r), a = between(w[3], w[4], r), m = n + between(1, 5, r);
+        return valQ('Not only money', w[0] + ' ' + n * a + ' ' + w[1] + ' in ' + n + ' ' + w[2] + '. At the same rate, how many ' + w[1] + ' in ' + m + ' ' + w[2] + '?', '', m * a, [m * a - a, m * a + a, m * a + 10, m * a - 10], unit(w[1]), 'In 1 ' + w[2].slice(0, -1) + ': ' + n * a + ' ÷ ' + n + ' = ' + a + ' ' + w[1] + '. In ' + m + ' ' + w[2] + ': ' + a + ' × ' + m + ' = ' + m * a + ' ' + w[1] + '.', 'Find how many in 1 ' + w[2].slice(0, -1) + ' first.', r);
+      },
+      function (r) {
+        var n = between(3, 8, r), a = between(8, 35, r), m = n + between(1, 7, r), w = pick(SMALL, r);
+        return valQ('How many can you buy?', n + ' ' + w[1] + ' cost ' + R(n * a) + '. How many ' + w[1] + ' can you buy for ' + R(m * a) + '?', '', m, [m + 1, m - 1, m + 2, m + 3], unit(w[1], 1), 'One costs ' + R(n * a) + ' ÷ ' + n + ' = ' + R(a) + '. Then ' + R(m * a) + ' ÷ ' + R(a) + ' = ' + m + '.', 'Find the cost of one, then see how many times it fits.', r);
+      }],
+      plan: [3, 3, 2, 2] },
+    { id: 'B', name: 'Bills', units: 'totals and change', make: [
+      function (r) {
+        var b = bill(3, r), t = sum(b);
+        return valQ('Find the total', 'What is the total of this bill?', billHTML(b, '?'), t, [t - 10, t + 10, t + 100, b[0][2] + b[1][2] + b[2][2]], R, 'Add the amounts: ' + b.map(function (x) { return R(x[1] * x[2]); }).join(' + ') + ' = ' + R(t) + '.', 'Add up the Amount column.', r);
+      },
+      function (r) {
+        var b = bill(3, r), i = between(0, 2, r), a = b[i][1] * b[i][2];
+        return valQ('Find the missing amount', 'What is the missing amount in this bill?', billHTML(b, '', i), a, [b[i][1] + b[i][2], a - b[i][2], a + b[i][2], a + 10], R, 'Amount = quantity × rate = ' + b[i][1] + ' × ' + R(b[i][2]) + ' = ' + R(a) + '.', 'Amount = quantity × rate', r);
+      },
+      function (r) {
+        var b = bill(2, r), t = sum(b), give = t < 200 ? 200 : t < 500 ? 500 : t < 1000 ? 1000 : 2000, c = give - t;
+        return valQ('Find the change', pick(NAMES, r) + ' pays this bill with ' + R(give) + '. How much change is due?', billHTML(b, '?'), c, [c + 10, c - 10, c + 100, t], R, 'Total = ' + b.map(function (x) { return R(x[1] * x[2]); }).join(' + ') + ' = ' + R(t) + '. Change = ' + R(give) + ' − ' + R(t) + ' = ' + R(c) + '.', 'Find the total first, then take it away from the money paid.', r);
+      },
+      function (r) {
+        var b = bill(3, r), t = sum(b);
+        return valQ('Make the bill', 'Work out each amount. What is the total?', billHTML(b, '?', 'all'), t, [t - b[0][2], t + b[1][2], t + 10, b[0][2] + b[1][2] + b[2][2]], R, sumWhy(b), 'Multiply quantity by rate for each item, then add.', r);
+      }],
+      plan: [3, 2, 3, 2] }
+  ];
+  var KBY = {};
+  KINDS.forEach(function (k) { KBY[k.id] = k; });
+
+  function make(id, t, seed) { var q = KBY[id].make[t](rng(seed)); q.c = id; return q; }
+  function same(a, b) { return a.ask === b.ask && a.fig === b.fig && a.opts[a.ans] === b.opts[b.ans]; }
+  // 50 questions, 10 from each topic, with no repeats
+  function gen(seed) {
+    var r = rng(seed), out = [];
+    KINDS.forEach(function (c) {
+      var qs = [];
+      c.plan.forEach(function (n, t) {
+        while (n > 0) {
+          var q = make(c.id, t, Math.floor(r() * 4294967296)), dup = false;
+          for (var i = 0; i < qs.length; i++) if (same(qs[i], q)) dup = true;
+          if (!dup) { qs.push(q); n--; }
+        }
+      });
+      out = out.concat(mix(qs, r));
+    });
+    return out;
+  }
+
+  // ---------- State ----------
+  var view = 'learn';
+  var X = {};
+  var P = { kind: 'ALL', right: 0, total: 0, streak: 0, best: 0, q: null, pick: -1, hint: false };
+  var S = null, Q = [], BEST = -1, PQ = null;
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, tab: view, x: X, prac: P, quiz: { seed: S.seed, ans: S.ans, done: S.done }, best: BEST })); } catch (e) { /* private mode or blocked: carry on */ }
+  }
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' && d.v === 1 ? d : {}; } catch (e) { return {}; }
+  }
+
+  // ---------- Scrolling under the sticky bar (Safari 12 has no scroll-padding or smooth options) ----------
+  function navH() { return $('nav').offsetHeight; }
+  function scrollToEl(el, center) {
+    var top = el.getBoundingClientRect().top + window.pageYOffset, h = navH(), y;
+    if (center) y = top - h - Math.max(12, (window.innerHeight - h - el.offsetHeight) / 2);
+    else y = top - h - 12;
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+
+  // ---------- Learn ----------
+  function gal(items) {
+    return '<div class="gal">' + items.map(function (i) { return '<figure>' + i[0] + '<figcaption><b>' + i[1] + '</b>' + i[2] + '</figcaption></figure>'; }).join('') + '</div>';
+  }
+  function facts(a) { return '<ul class="facts"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  function ex(ask, how, ans) { return '<div class="ex"><p class="eq">' + ask + '</p><p>' + how + '</p><p class="ans">' + ans + '</p></div>'; }
+  function lst(a) { return '<ul class="feel"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  function lessons() {
+    var b = [['Notebook', 3, 40], ['Pen', 5, 12], ['Pencil box', 2, 85]];
+    return {
+      O: ['<h3>Rupees and paise</h3>' + facts(['₹1 = 100 paise', 'Rupees to paise: multiply by 100', 'Paise to rupees: divide by 100']) + '<h3 class="gap">Which sum do I need?</h3>' + lst(['<b>Add</b>: altogether, total', '<b>Subtract</b>: change, how much more, how much left', '<b>Multiply</b>: many things at the same price', '<b>Divide</b>: share equally, price of one']),
+        '<h3>Worked examples</h3>' + ex('₹125.50 + ₹74.75', 'Line up the decimal points. 50 + 75 = 125 paise, which is ₹1 and 25 paise.', '₹200.25') + ex('₹200 − ₹63.50', 'Write ₹200 as ₹200.00, then take away.', '₹136.50') + ex('₹24.50 × 6', '2450 paise × 6 = 14,700 paise', '₹147') + ex('₹91 shared by 4', '9100 paise ÷ 4 = 2275 paise', '₹22.75')],
+      P: ['<h3>Know the words</h3>' + lst(['<b>Cost price (CP)</b>: what the shopkeeper pays', '<b>Selling price (SP)</b>: what the customer pays', '<b>Profit</b>: SP is more than CP', '<b>Loss</b>: SP is less than CP']) + '<div class="gap2"></div>' + facts(['Profit = SP − CP', 'Loss = CP − SP']),
+        '<h3>Worked examples</h3>' + ex('CP ₹450, SP ₹520', 'SP is more, so it is a profit: 520 − 450.', 'Profit of ₹70') + ex('CP ₹300, SP ₹265', 'SP is less, so it is a loss: 300 − 265.', 'Loss of ₹35') + ex('Old cycle ₹1,200, repairs ₹300, sold for ₹1,800', 'Total cost = 1,200 + 300 = ₹1,500. Then 1,800 − 1,500.', 'Profit of ₹300')],
+      S: ['<h3>Four rules</h3>' + facts(FORMULA.map(function (f) { return f[0]; })) + '<h3 class="gap">Easy way to remember</h3>' + lst(['With a <b>profit</b>, SP is the bigger number', 'With a <b>loss</b>, CP is the bigger number']),
+        '<h3>Worked examples</h3>' + ex('CP ₹350, profit ₹45. Find SP.', 'SP = CP + profit = 350 + 45', '₹395') + ex('CP ₹600, loss ₹80. Find SP.', 'SP = CP − loss = 600 − 80', '₹520') + ex('SP ₹480, profit ₹60. Find CP.', 'CP = SP − profit = 480 − 60', '₹420') + ex('SP ₹240, loss ₹35. Find CP.', 'CP = SP + loss = 240 + 35', '₹275')],
+      U: ['<h3>Two steps</h3>' + facts(['Step 1: find the value of ONE (divide)', 'Step 2: find the value of MANY (multiply)']) + '<h3 class="gap">Where we use it</h3>' + lst(['<b>Shopping</b>: the cost of a different number of things', '<b>Travel</b>: the distance in more hours', '<b>Cooking</b>: food for more people']),
+        '<h3>Worked examples</h3>' + ex('5 pens cost ₹60. What do 8 pens cost?', '1 pen costs 60 ÷ 5 = ₹12. So 8 pens cost 8 × 12.', '₹96') + ex('A car goes 180 km in 3 hours. How far in 5 hours?', 'In 1 hour: 180 ÷ 3 = 60 km. In 5 hours: 5 × 60.', '300 km') + ex('4 notebooks cost ₹120. How many for ₹210?', '1 notebook costs 120 ÷ 4 = ₹30. Then 210 ÷ 30.', '7 notebooks')],
+      B: ['<h3>Read a bill</h3>' + billHTML(b, R(sum(b))) + facts(['Amount = quantity × rate', 'Total = all the amounts added', 'Change = money paid − total']),
+        '<h3>Worked example</h3>' + ex('Find each amount', '3 × ₹40 = ₹120, 5 × ₹12 = ₹60, 2 × ₹85 = ₹170', '₹120, ₹60 and ₹170') + ex('Find the total', '120 + 60 + 170', '₹350') + ex('Paid with ₹500. Find the change.', '500 − 350', '₹150')]
+    };
+  }
+  // Sliders on the Learn page: id: [lowest, highest, start]
+  var SLIDE = { s1: [10, 500, 300], s2: [10, 500, 380], s3: [2, 10, 5], s4: [5, 50, 12], s5: [1, 15, 8] };
+  function drawTry() {
+    var cp = X.s1, sp = X.s2, n = X.s3, a = X.s4, m = X.s5;
+    $('v1').textContent = R(cp); $('v2').textContent = R(sp); $('v3').textContent = n; $('v4').textContent = R(n * a); $('v5').textContent = m;
+    $('f1').innerHTML = barsFig(cp, sp, 500);
+    $('o1').innerHTML = '<p class="big">' + (sp === cp ? 'No profit, no loss' : (sp > cp ? 'Profit of ' : 'Loss of ') + R(Math.abs(sp - cp))) + '</p><p>' + (sp === cp ? 'SP and CP are the same.' : plWhy(cp, sp)) + '</p>';
+    $('o2').innerHTML = '<p><b>Step 1:</b> 1 pen costs ' + R(n * a) + ' ÷ ' + n + ' = <b>' + R(a) + '</b></p><p><b>Step 2:</b> ' + plural(m, 'pen') + (m === 1 ? ' costs ' : ' cost ') + m + ' × ' + R(a) + ' = <b>' + R(m * a) + '</b></p>';
+  }
+  function drawLearn() {
+    var L = lessons();
+    $('topics').innerHTML = KINDS.map(function (k) {
+      return '<section class="topic" style="--c:var(--c' + k.id + ')"><h2>' + icon(k.id) + k.name + '<small>' + k.units + '</small></h2>' +
+        '<div class="tgrid"><div class="card">' + L[k.id][0] + '</div><div class="card">' + L[k.id][1] + '</div></div></section>';
+    }).join('');
+  }
+  // ---------- Practice ----------
+  function newPractice() {
+    var old = PQ;
+    for (var tries = 0; tries < 12; tries++) {
+      var id = P.kind === 'ALL' ? pick(KINDS, Math.random).id : P.kind;
+      P.q = { c: id, t: Math.floor(Math.random() * KBY[id].make.length), s: newSeed() };
+      PQ = make(id, P.q.t, P.q.s);
+      if (!old || !same(old, PQ)) break;
+    }
+    P.pick = -1; P.hint = false;
+  }
+  function drawPractice() {
+    each($('pk').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === P.kind ? 'true' : 'false'); });
+    $('pr').textContent = P.right; $('pt').textContent = P.total; $('pst').textContent = P.streak; $('pb').textContent = P.best;
+    var q = PQ, done = P.pick >= 0, h;
+    h = '<div class="card pq' + (done ? ' done' : '') + '" style="--c:var(--c' + q.c + ')"><p class="lbl">' + q.k + '</p><p class="ask">' + q.ask + '</p>' + q.fig + '<div class="popts">';
+    q.opts.forEach(function (o, j) {
+      var cls = 'po' + (o.length > 10 ? ' sm' : '');
+      if (done) cls += j === q.ans ? ' ok' : j === P.pick ? ' bad' : ' dim';
+      h += '<button type="button" class="' + cls + '" data-j="' + j + '"' + (done ? ' aria-disabled="true"' : '') + '>' + o + '</button>';
+    });
+    h += '</div>';
+    if (done) {
+      h += P.pick === q.ans
+        ? '<p class="pfb right"><b class="g">✓ Correct!</b> ' + q.why + '</p>'
+        : '<p class="pfb wrong"><b class="r">✗ Not quite.</b> The answer is <b>' + q.opts[q.ans] + '</b>. ' + q.why + '</p>';
+      h += '<div class="pacts"><button class="btn" id="pnext" type="button">Next question →</button></div>';
+    } else {
+      if (P.hint) h += '<p class="pfb hint"><b>Hint:</b> ' + q.hint + '</p>';
+      h += '<div class="pacts">' + (P.hint ? '' : '<button class="btn alt" id="phint" type="button">Show hint</button>') +
+        '<button class="btn alt" id="pskip" type="button">Skip</button></div>';
+    }
+    $('pc').innerHTML = h + '</div>';
+  }
+  function answerPractice(j) {
+    if (P.pick >= 0) return;
+    P.pick = j; P.total++;
+    if (j === PQ.ans) { P.right++; P.streak++; if (P.streak > P.best) P.best = P.streak; } else P.streak = 0;
+    drawPractice(); save();
+  }
+
+  // ---------- Quiz ----------
+  function missing() { var m = []; for (var i = 0; i < Q.length; i++) if (!(i in S.ans)) m.push(i); return m; }
+  function score() { var n = 0; for (var i = 0; i < Q.length; i++) if (S.ans[i] === Q[i].ans) n++; return n; }
+  function card(q, i) {
+    var h = '<fieldset class="q" id="q' + i + '" style="--c:var(--c' + q.c + ')"><legend><b>' + (i + 1) + '</b>' + q.k + '</legend><p class="ask">' + q.ask + '</p>' + q.fig + '<div class="opts">';
+    q.opts.forEach(function (o, j) {
+      h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"' + (S.ans[i] === j ? ' checked' : '') + '><span' + (o.length > 11 ? ' class="sm"' : '') + '>' + o + '</span></label>';
+    });
+    return h + '</div><p class="fb" id="f' + i + '" hidden></p></fieldset>';
+  }
+  function drawQuiz() {
+    $('quiz').innerHTML = KINDS.map(function (c) {
+      var idx = [];
+      Q.forEach(function (q, i) { if (q.c === c.id) idx.push(i); });
+      return '<section class="cat" id="cat-' + c.id + '" style="--c:var(--c' + c.id + ')"><h2>' + icon(c.id) + c.name + '<small>' + c.units +
+        ' · questions ' + (idx[0] + 1) + '–' + (idx[idx.length - 1] + 1) + '</small></h2><div class="grid">' +
+        idx.map(function (i) { return card(Q[i], i); }).join('') + '</div></section>';
+    }).join('');
+    $('v-quiz').className = 'view' + (S.done ? ' done' : '');
+    $('result').hidden = !S.done;
+    $('submit').hidden = S.done;
+    $('after').hidden = !S.done;
+    if (S.done) mark();
+    showWarn();
+    progress();
+    $('best').textContent = BEST >= 0 ? 'Best score so far: ' + BEST + ' / 50.' : '';
+  }
+  function progress() {
+    var n = S.done ? score() : Object.keys(S.ans).length;
+    $('count').textContent = (S.done ? 'Score ' : 'Answered ') + n + ' / ' + Q.length;
+    $('fill').style.width = (n / Q.length * 100) + '%';
+    $('stat').className = 'stat' + (S.done ? ' done' : '');
+    $('jump').textContent = S.done ? 'Results ↑' : 'Submit ↓';
+  }
+  function clearMiss() { each(document.querySelectorAll('.q.miss'), function (x) { x.className = x.className.replace(' miss', ''); }); }
+  function showWarn() {
+    var miss = S.done ? [] : missing(), w = $('warn');
+    clearMiss();
+    if (!S.warn || !miss.length) {
+      S.warn = false; w.hidden = true; $('submit').textContent = 'Submit answers';
+      return;
+    }
+    var list = miss.slice(0, 8).map(function (i) { return 'Q' + (i + 1); }).join(', ') + (miss.length > 8 ? ' and ' + (miss.length - 8) + ' more' : '');
+    w.innerHTML = '<b>' + miss.length + ' question' + (miss.length > 1 ? 's are' : ' is') + ' not answered</b> (' + list + '). Unanswered questions will be marked wrong.<br>' +
+      '<button class="btn alt" id="goto" type="button" data-i="' + miss[0] + '">Go to Q' + (miss[0] + 1) + '</button>';
+    w.hidden = false;
+    $('submit').textContent = 'Submit anyway';
+    miss.forEach(function (i) { $('q' + i).className += ' miss'; });
+  }
+  function mark() {
+    var by = {}, right = 0;
+    Q.forEach(function (q, i) {
+      var sel = S.ans[i], st = sel === undefined ? 'skip' : sel === q.ans ? 'right' : 'wrong';
+      by[q.c] = by[q.c] || [0, 0];
+      by[q.c][1]++;
+      if (st === 'right') { right++; by[q.c][0]++; }
+      var el = $('q' + i);
+      el.className = 'q ' + st;
+      each(el.querySelectorAll('.opt'), function (l, j) {
+        l.className = 'opt' + (j === q.ans ? ' ok' : '') + (st === 'wrong' && j === sel ? ' bad' : '');
+        l.querySelector('input').disabled = true;
+      });
+      var f = $('f' + i);
+      f.innerHTML = st === 'right' ? '<span class="g">✓ Correct!</span>'
+        : '<span class="r">' + (st === 'skip' ? 'Not answered' : '✗ Wrong') + '</span> · Correct answer: <span class="g">' + q.opts[q.ans] + '</span><br><span class="why">' + q.why + '</span>';
+      f.hidden = false;
+    });
+    var pct = Math.round(right / Q.length * 100);
+    $('sc').textContent = right;
+    $('msg').textContent = pct >= 90 ? 'Excellent! ' + pct + '% correct.'
+      : pct >= 75 ? 'Great work: ' + pct + '% correct.'
+      : pct >= 50 ? 'Good try: ' + pct + '% correct. Check the red cards below.'
+      : pct + '% correct. Look over the Learn page, then try again.';
+    $('brk').innerHTML = KINDS.map(function (c) {
+      var a = by[c.id][0], t = by[c.id][1];
+      return '<div style="--c:var(--c' + c.id + ')"><span>' + c.name + '</span><span class="t"><i style="width:' + (a / t * 100) + '%"></i></span><em>' + a + '/' + t + '</em></div>';
+    }).join('');
+    $('result').className = pct >= 75 ? 'good' : '';
+  }
+  function submit() {
+    if (S.done) return;
+    if (missing().length && !S.warn) { S.warn = true; showWarn(); scrollToEl($('warn'), true); return; }
+    S.done = true; S.warn = false;
+    var sc = score();
+    if (sc > BEST) BEST = sc;
+    drawQuiz(); save();
+    scrollToEl($('result'), false);
+  }
+  function resetQuiz(fresh) {
+    S = { seed: fresh ? newSeed() : S.seed, ans: {}, done: false, warn: false };
+    if (fresh) Q = gen(S.seed);
+    drawQuiz(); save();
+    scrollToEl($('v-quiz'), false);
+  }
+
+  // ---------- Views ----------
+  function show(v, keepScroll) {
+    view = v;
+    VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    each(document.querySelectorAll('.tab'), function (t) {
+      if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    $('qbar').hidden = v !== 'quiz';
+    if (!keepScroll) window.scrollTo(0, 0);
+    onScroll();
+    save();
+  }
+  var cur = null;
+  function onScroll() {
+    var now = '';
+    if (view === 'quiz') {
+      var edge = $('nav').getBoundingClientRect().bottom + 40;
+      each(document.querySelectorAll('.cat'), function (s) { if (s.getBoundingClientRect().top <= edge) now = s.id.slice(4); });
+    }
+    if (now !== cur) {
+      cur = now;
+      each(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-current', c.getAttribute('data-cat') === now ? 'true' : 'false'); });
+    }
+  }
+
+  // ---------- Events ----------
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || setTimeout)(function () { ticking = false; onScroll(); });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (VIEWS.indexOf(h) >= 0 && h !== view) show(h);
+  });
+  Object.keys(SLIDE).forEach(function (id) {
+    $(id).addEventListener('input', function () { X[id] = +this.value; drawTry(); save(); });
+  });
+  $('pk').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.getAttribute('data-k') === P.kind) return;
+    P.kind = b.getAttribute('data-k'); newPractice(); drawPractice(); save();
+  });
+  $('preset').addEventListener('click', function () { P.right = 0; P.total = 0; P.streak = 0; P.best = 0; drawPractice(); save(); });
+  $('pc').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'pnext' || b.id === 'pskip') {
+      newPractice(); drawPractice(); save();
+      var t = $('pc').getBoundingClientRect().top;
+      if (t < navH() || t > window.innerHeight * 0.6) scrollToEl($('pk'), false);
+    }
+    else if (b.id === 'phint') { P.hint = true; drawPractice(); save(); }
+    else if (b.hasAttribute('data-j')) answerPractice(+b.getAttribute('data-j'));
+  });
+  $('quiz').addEventListener('change', function (e) {
+    var t = e.target;
+    if (S.done || t.type !== 'radio') return;
+    var i = +t.name.slice(1);
+    S.ans[i] = +t.value;
+    var q = $('q' + i);
+    q.className = q.className.replace(' miss', '');
+    progress();
+    if (S.warn) showWarn();
+    save();
+  });
+  $('submit').addEventListener('click', submit);
+  $('warn').addEventListener('click', function (e) {
+    var b = e.target.closest('#goto');
+    if (b) scrollToEl($('q' + b.getAttribute('data-i')), true);
+  });
+  $('jump').addEventListener('click', function () { if (S.done) scrollToEl($('result'), false); else scrollToEl($('finish'), true); });
+  $('chips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) scrollToEl($('cat-' + c.getAttribute('data-cat')), false);
+  });
+  [['again', false], ['again2', false], ['fresh', true], ['fresh2', true]].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { resetQuiz(p[1]); });
+  });
+
+  // ---------- Start: restore what was saved (Home Screen apps on iOS 12 reload when reopened) ----------
+  function num(x, lo, hi, d) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi ? x : d; }
+  function start() {
+    var d = load(), x = d.x || {}, p = d.prac || {}, z = d.quiz || {}, pq = p.q || {};
+    Object.keys(SLIDE).forEach(function (id) { X[id] = num(x[id], SLIDE[id][0], SLIDE[id][1], SLIDE[id][2]); $(id).value = X[id]; });
+    if (typeof p.kind === 'string' && KBY.hasOwnProperty(p.kind)) P.kind = p.kind;
+    P.total = num(p.total, 0, 1e6, 0); P.right = num(p.right, 0, P.total, 0);
+    P.streak = num(p.streak, 0, P.total, 0); P.best = num(p.best, P.streak, P.total, P.streak);
+    if (KBY.hasOwnProperty(pq.c) && num(pq.t, 0, KBY[pq.c].make.length - 1, -1) >= 0 && num(pq.s, 1, 4294967295, 0) && (P.kind === 'ALL' || P.kind === pq.c)) {
+      P.q = { c: pq.c, t: pq.t, s: pq.s };
+      PQ = make(pq.c, pq.t, pq.s);
+      P.pick = num(p.pick, 0, PQ.opts.length - 1, -1); P.hint = p.hint === true;
+    } else newPractice();
+    BEST = num(d.best, 0, 50, -1);
+    var ans = {}, seed = num(z.seed, 1, 4294967295, 0) || newSeed();
+    Q = gen(seed);
+    if (z.ans && typeof z.ans === 'object') Q.forEach(function (q, i) { var v = num(z.ans[i], 0, q.opts.length - 1, -1); if (v >= 0) ans[i] = v; });
+    S = { seed: seed, ans: ans, done: z.done === true, warn: false };
+
+    drawLearn(); drawTry(); drawPractice(); drawQuiz();
+    var h = location.hash.slice(1);
+    show(VIEWS.indexOf(h) >= 0 ? h : (VIEWS.indexOf(d.tab) >= 0 ? d.tab : 'learn'), true);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

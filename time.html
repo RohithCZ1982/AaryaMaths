@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time and temperature</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Time and temperature">
+<meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
+:root{--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cK:#2f5fd0;--cU:#c85f00;--cS:#08848f;--cD:#7a3fc4;--cE:#b8326e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cK:#86a6ff;--cU:#ffa64d;--cS:#4fd3df;--cD:#c09bff;--cE:#ff8fbd}}
+:root[data-theme=dark]{--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cK:#86a6ff;--cU:#ffa64d;--cS:#4fd3df;--cD:#c09bff;--cE:#ff8fbd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.ask,.big,.score b{font-family:"Baloo 2",Nunito,-apple-system,sans-serif;line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;border:0;border-radius:12px;min-height:48px;padding:12px 22px;font-weight:800;font-size:17px;line-height:24px;background:var(--ink);color:var(--bg);text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);padding:20px 0 6px}
+.hero h1{font-size:36px;margin:0;font-weight:800}
+.home{display:inline-block;min-height:44px;padding:10px 0;color:var(--ink);font-weight:800;line-height:24px}
+.hero p{margin:4px 0 0;font-size:17px;max-width:62ch}
+@media (min-width:700px){.hero h1{font-size:48px}.hero{padding-top:28px}}
+.nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--sun);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;padding-top:10px;padding-bottom:8px}
+.tab{display:block;min-height:50px;padding:7px 6px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;text-align:center;font-weight:800;font-size:18px;line-height:1.2}
+.tab small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tab[aria-current=page] small{color:inherit;opacity:.8}
+@media (max-width:599px){.tab{min-height:44px;padding:10px 4px}.tab small{display:none}}
+.qbar{padding-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:6px;gap:6px}
+.chip{display:block;width:100%;min-height:48px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-align:center}
+.chip svg{color:var(--c);margin-right:4px}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.chip[aria-current=true]{background:var(--c);color:var(--bg)}
+.chip[aria-current=true] svg,.chip[aria-current=true] small{color:inherit}
+@media (max-width:899px){.chip{padding:4px 1px;font-size:14px}.chip svg{display:block;margin:0 auto 2px}}
+@media (max-width:599px){.chip{font-size:12px}}
+.stat{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px}
+#count{font-weight:800;white-space:nowrap;margin-right:12px}
+.track{-webkit-flex:1 1 0;flex:1 1 0;height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin-right:12px}
+#fill{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .25s}
+.stat.done #fill{background:var(--ok)}
+#jump{min-height:44px;padding:10px 16px;font-size:15px;line-height:20px;white-space:nowrap}
+@media (min-width:760px){
+.qbar{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-gap:14px;gap:14px;-webkit-align-items:center;align-items:center}
+.stat{margin-top:0}
+}
+.ruler{height:16px;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 2px,transparent 2px,transparent 100px) 0 100%/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1.5px,transparent 1.5px,transparent 50px) 0 100%/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 10px) 0 100%/100% 6px no-repeat}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <a class="home" href="index.html">← All topics</a>
+    <h1>Time and temperature</h1>
+    <p>Learn, practise and test <b>clock time</b>, <b>adding and subtracting time</b>, <b>duration</b> and <b>temperature</b>. For Class 5.</p>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap tabs">
+    <a class="tab" href="#learn" data-v="learn">Learn<small>Pictures and examples</small></a>
+    <a class="tab" href="#practice" data-v="practice">Practice<small>One at a time</small></a>
+    <a class="tab" href="#quiz" data-v="quiz">Quiz<small>50 questions</small></a>
+  </div>
+  <div class="wrap qbar" id="qbar" hidden>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-cat="K" style="--c:var(--cK)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Clock</button>
+      <button class="chip" type="button" data-cat="U" style="--c:var(--cU)"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 13 10 18M17 3c0 5-10 13-10 18"/></svg>Units</button>
+      <button class="chip" type="button" data-cat="S" style="--c:var(--cS)"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v8M3 8h8M13 17h8M19 5L5 20"/></svg>+ and −</button>
+      <button class="chip" type="button" data-cat="D" style="--c:var(--cD)"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M3 8v8M21 8v8M16 8l4 4-4 4"/></svg>Duration</button>
+      <button class="chip" type="button" data-cat="E" style="--c:var(--cE)"><svg class="i" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/></svg>Temp</button>
+    </div>
+    <div class="stat" id="stat">
+      <span id="count" aria-live="polite">Answered 0 / 50</span>
+      <span class="track" aria-hidden="true"><i id="fill"></i></span>
+      <button class="btn" id="jump" type="button">Submit ↓</button>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</nav>
+
+<main>
+
+<style>
+.lgrid{display:grid;grid-gap:16px;gap:16px;padding-top:22px}
+@media (min-width:860px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lgrid h2{font-size:28px;margin:0 0 12px}
+.try label{display:block;font-weight:800;margin-bottom:6px}
+.cout{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accbg)}
+.cout .big{margin:0 0 6px;font-size:32px;font-weight:800;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
+.cout p{margin:4px 0 0}
+.cout .tip{color:var(--mute);font-weight:600}
+.topic{margin-top:30px}
+.topic h2{font-size:32px;margin:0 0 12px;color:var(--c)}
+.topic h2 svg{margin-right:6px}
+.topic h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}
+.tgrid{display:grid;grid-gap:16px;gap:16px}
+@media (min-width:860px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic h3{font-size:22px;margin:0 0 12px}
+.topic h3+h3,.card .ex+h3{margin-top:18px}
+.facts{list-style:none;padding:0;margin:16px 0 0}
+.facts li{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:800;font-size:18px}
+.ex{border-left:5px solid var(--c);padding:2px 0 2px 12px;margin:0 0 14px}
+.ex .eq{font:700 24px/1.2 "Baloo 2",sans-serif;margin:0 0 4px}
+.ex p{margin:2px 0}
+.ex .ans{font-weight:800}
+.feel{margin:0;padding-left:20px}
+.feel li{margin:4px 0}
+.topic h3.gap{margin-top:18px}
+.lead{margin:0 0 12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));grid-gap:10px;gap:10px;margin:0 0 16px}
+.gal figure{margin:0;padding:10px 8px;background:var(--soft);border-radius:12px;text-align:center}
+.gal .fig{height:78px;margin-bottom:6px}
+.gal figcaption{font-size:13px;line-height:1.3;color:var(--mute)}
+.gal b{display:block;font-size:15px;color:var(--ink)}
+.try .fig{height:190px}
+.try input{display:block;width:100%;height:44px;margin:0 0 6px}
+.fig{display:block;width:100%;height:120px;margin:0 auto 12px}
+.fig.wide{height:60px}
+.pq .fig{height:170px}
+.pq .fig.wide{height:80px}
+.fig path,.fig polygon,.fig circle,.fig ellipse,.fig rect{stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.fig .s{fill:var(--accbg)}
+.fig .fat{stroke-width:5}
+.fig .arc,.fig .fold{stroke:var(--ink);stroke-width:2}
+.fig .fold{stroke-dasharray:6 5}
+.fig .h{stroke-width:1.5;stroke-dasharray:4 4}
+.fig .g0{stroke:var(--line);stroke-width:1}
+.fig .dot-p{fill:var(--c);stroke:none}
+.fig text{fill:var(--ink);font:700 12px Nunito,-apple-system,sans-serif;text-anchor:middle}
+.fig.tall{height:190px}
+.pq .fig.tall,.try .fig.tall{height:230px}
+.fig .tick{stroke:var(--ink);stroke-width:1}
+.fig .full{fill:var(--bad);stroke:none}
+.bill{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;line-height:1.3}
+.bill th,.bill td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+.bill th:first-child,.bill td:first-child{text-align:left}
+.bill th{font-size:13px;color:var(--mute)}
+.bill tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--c)}
+.gap2{height:14px}
+.next{text-align:center;padding-top:30px;padding-bottom:48px}
+</style>
+<section class="view" id="v-learn">
+  <div class="wrap lgrid">
+    <div class="card try" style="--c:var(--cK)">
+      <h2>Clock maker</h2>
+      <div id="f1"></div>
+      <label for="s1">Slide to move the hands</label>
+      <input id="s1" type="range" min="0" max="1435" step="5" value="1005">
+      <div class="cout" id="o1" aria-live="polite"></div>
+    </div>
+    <div class="card try" style="--c:var(--cE)">
+      <h2>Thermometer</h2>
+      <div id="f2"></div>
+      <label for="s2">Slide to change the temperature</label>
+      <input id="s2" type="range" min="0" max="100" step="5" value="30">
+      <div class="cout" id="o2" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="wrap" id="topics"></div>
+  <div class="wrap next"><a class="btn" href="#practice">Start practising →</a></div>
+</section>
+
+<style>
+.pwrap{max-width:780px;padding-top:22px;padding-bottom:48px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;gap:6px}
+.pk button{min-height:52px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--card);font-weight:800;font-size:15px;line-height:1.2}
+.pk button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.pk button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.pk button[aria-pressed=true] small{color:inherit}
+.pscore{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:14px 0}
+.pscore span{margin-right:16px;font-weight:700;color:var(--mute)}
+.pscore span b{color:var(--ink);font-size:20px}
+#preset{margin-left:auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:var(--soft);font-size:14px;font-weight:700}
+.pq{border-top:8px solid var(--c);padding:16px 18px 20px}
+.lbl{margin:0;font-weight:700;color:var(--mute)}
+.pq .ask{margin:6px 0 18px;font-size:28px;font-weight:800;line-height:1.2}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;gap:10px}
+.po{min-height:66px;padding:6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:22px;line-height:1.2}
+.po.sm{font-size:18px}
+.pq.done .po{cursor:default}
+.pq.done .po.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.pq.done .po.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.pq.done .po.ok::before{content:"✓ "}
+.pq.done .po.bad::before{content:"✗ "}
+.pq.done .po.dim{opacity:.45}
+.pfb{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.45}
+.pfb.right{background:var(--okbg)}
+.pfb.wrong{background:var(--badbg)}
+.pfb.hint{background:var(--soft)}
+.pfb b.g{color:var(--ok)}
+.pfb b.r{color:var(--bad)}
+.pacts{margin-top:16px;text-align:right}
+.pacts .btn{margin-left:8px;margin-top:6px}
+@media (max-width:599px){.pk button{font-size:14px}.pk button small{font-size:11px}.pq .ask{font-size:24px}.po{font-size:19px}.po.sm{font-size:16px}}
+</style>
+<section class="view" id="v-practice" hidden>
+  <div class="wrap pwrap">
+    <div class="pk" id="pk">
+      <button type="button" data-k="ALL" style="--c:var(--ink)">All<small>mixed</small></button>
+      <button type="button" data-k="K" style="--c:var(--cK)">Clock time<small>12 and 24-hour</small></button>
+      <button type="button" data-k="U" style="--c:var(--cU)">Units of time<small>seconds to years</small></button>
+      <button type="button" data-k="S" style="--c:var(--cS)">Add, subtract<small>carry, borrow</small></button>
+      <button type="button" data-k="D" style="--c:var(--cD)">Duration<small>start, end</small></button>
+      <button type="button" data-k="E" style="--c:var(--cE)">Temperature<small>°C and °F</small></button>
+    </div>
+    <div class="pscore">
+      <span>Correct <b id="pr">0</b> of <b id="pt">0</b></span>
+      <span>Streak <b id="pst">0</b></span>
+      <span>Best streak <b id="pb">0</b></span>
+      <button id="preset" type="button">Reset score</button>
+    </div>
+    <div id="pc"></div>
+  </div>
+</section>
+
+<style>
+.qintro{padding-top:20px}
+.qintro p{margin:0;font-size:17px;max-width:70ch}
+.qintro #best{font-weight:800}
+#result{background:var(--accbg);padding:24px 0 28px;margin-top:18px}
+#result.good{background:var(--okbg)}
+.res{display:grid;grid-gap:24px;gap:24px;-webkit-align-items:start;align-items:start}
+@media (min-width:860px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.score b{font-size:84px;font-weight:800;margin-right:8px}
+.score span{font-size:26px;font-weight:700;color:var(--mute)}
+#msg{font-size:19px;font-weight:700;margin:4px 0 16px}
+.brk div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;grid-gap:10px;gap:10px;-webkit-align-items:center;align-items:center;margin:8px 0;font-weight:700}
+.brk .t{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.brk .t i{display:block;height:100%;background:var(--c)}
+.brk em{font-style:normal;text-align:right}
+.acts .btn{margin:16px 10px 0 0}
+.chart h3{margin:0 0 12px;font-size:22px}
+.chart dl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:8px 14px;gap:8px 14px;margin:0 0 14px}
+.chart dt{font-weight:800;color:var(--c)}
+.chart dd{margin:0}
+.chart p{margin:6px 0 0;font-size:15px}
+.cat{margin-top:28px}
+.cat h2{font-size:30px;margin:0 0 14px;color:var(--c)}
+.cat h2 svg{margin-right:6px}
+.cat h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px}
+.grid{display:grid;grid-gap:14px;gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q{margin:0;padding:12px 16px 16px;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:16px}
+.q legend{float:left;width:100%;padding:0;font-size:14px;font-weight:700;color:var(--mute)}
+.q legend b{display:inline-block;min-width:30px;height:30px;padding:0 6px;margin-right:8px;border-radius:99px;background:var(--c);color:var(--bg);font-size:15px;line-height:30px;text-align:center}
+.q .ask{clear:both;font-size:20px;line-height:1.25;font-weight:700;margin:0;padding:12px 0}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:block;min-height:50px;padding:12px 8px;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:22px;transition:background .15s,border-color .15s}
+.opt span.sm{font-size:15px}
+.opt input:checked+span{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.q.miss{border-color:var(--warn);border-style:dashed;border-top-style:solid;border-top-color:var(--warn)}
+.done .q.right{border-color:var(--ok)}
+.done .q.wrong{border-color:var(--bad)}
+.done .q.skip{border-color:var(--warn)}
+.done .opt input{cursor:default}
+.done .opt span{opacity:.5}
+.done .opt.ok span{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.done .opt.bad span{opacity:1;border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.done .opt.ok span::before{content:"✓ "}
+.done .opt.bad span::before{content:"✗ "}
+.fb{margin:12px 0 0;font-size:15px;font-weight:600}
+.fb .g{color:var(--ok)}
+.fb .r{color:var(--bad)}
+.q.skip .fb .r{color:var(--warn)}
+.fb .why{color:var(--mute)}
+.finish{padding-top:16px;padding-bottom:56px;text-align:center}
+.warn{max-width:640px;margin:0 auto 16px;padding:14px 16px;background:var(--card);border:2px dashed var(--warn);border-radius:14px;font-weight:600}
+.warn .btn{margin-top:10px;min-height:44px;font-size:15px}
+#submit{width:100%;max-width:340px;min-height:58px;font-size:19px}
+.finish .acts{text-align:center}
+.finish .acts .btn{margin:10px 5px 0}
+</style>
+<section class="view" id="v-quiz" hidden>
+  <div class="wrap qintro"><p>10 questions on each of the 5 topics. Tap one answer for each, then press <b>Submit answers</b> at the bottom. <span id="best"></span></p></div>
+  <section id="result" hidden>
+    <div class="wrap res">
+      <div>
+        <div class="score" aria-live="polite"><b id="sc">0</b><span>/ 50</span></div>
+        <p id="msg"></p>
+        <div class="brk" id="brk"></div>
+        <div class="acts">
+          <button class="btn" id="again" type="button">Try again</button>
+          <button class="btn alt" id="fresh" type="button">New questions</button>
+        </div>
+      </div>
+      <div class="card chart">
+        <h3>Quick facts</h3>
+        <dl>
+          <dt style="--c:var(--cK)">24-hour time</dt><dd>From 1:00 p.m., add 12 to the hour</dd>
+          <dt style="--c:var(--cU)">Units</dt><dd>1 h = 60 min · 1 min = 60 s · 1 day = 24 h</dd>
+          <dt style="--c:var(--cS)">Add, subtract</dt><dd>Carry or borrow 60, not 100</dd>
+          <dt style="--c:var(--cD)">Duration</dt><dd>Count to the next full hour, then the rest</dd>
+          <dt style="--c:var(--cE)">Temperature</dt><dd>°F = (°C × 9 ÷ 5) + 32 · °C = (°F − 32) × 5 ÷ 9</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <div class="wrap" id="quiz"></div>
+  <div class="wrap finish" id="finish">
+    <div class="warn" id="warn" hidden></div>
+    <button class="btn" id="submit" type="button">Submit answers</button>
+    <div class="acts" id="after" hidden>
+      <button class="btn" id="again2" type="button">Try again</button>
+      <button class="btn alt" id="fresh2" type="button">New questions</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Plain ES5 on purpose: this page must run in Safari 12 (iOS 12.5.8).
+
+  var ICON = {
+    K: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    U: '<path d="M6 3h12M6 21h12M7 3c0 5 10 13 10 18M17 3c0 5-10 13-10 18"/>',
+    S: '<path d="M7 4v8M3 8h8M13 17h8M19 5L5 20"/>',
+    D: '<path d="M3 12h18M3 8v8M21 8v8M16 8l4 4-4 4"/>',
+    E: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/>'
+  };
+  var KEY = 'time-class5-v1';
+  var VIEWS = ['learn', 'practice', 'quiz'];
+  var NAMES = ['Meera', 'Arjun', 'Priya', 'Kabir', 'Ananya'];
+
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function rng(seed) {
+    var s = seed | 0;
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function mix(a, r) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pick(a, r) { return a[Math.floor(r() * a.length)]; }
+  function between(lo, hi, r) { return lo + Math.floor(r() * (hi - lo + 1)); }
+  function newSeed() { return (Math.floor(Math.random() * 4294967296) >>> 0) || 1; }
+  function icon(id) { return '<svg class="i" viewBox="0 0 24 24">' + ICON[id] + '</svg>'; }
+  function unit(u, one) { return function (n) { return n + ' ' + (one && n === 1 ? u.replace(/(x|o)es$/, '$1').replace(/s$/, '') : u); }; }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  // ---------- Pictures ----------
+  function svg(w, h, inner, label) {
+    return '<svg class="fig" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '">' + inner + '</svg>';
+  }
+  function n1(x) { return Math.round(x * 100) / 100; }
+  function line(a, b, c, d, cls) { return '<path class="' + (cls || 'l') + '" d="M' + n1(a) + ' ' + n1(b) + 'L' + n1(c) + ' ' + n1(d) + '"/>'; }
+  function text(x, y, t) { return '<text x="' + x + '" y="' + y + '">' + t + '</text>'; }
+  function polar(cx, cy, len, deg) { var t = deg * Math.PI / 180; return [cx + len * Math.cos(t), cy - len * Math.sin(t)]; }
+  function path(d, cls) { return '<path class="' + (cls || 's') + '" d="' + d + '"/>'; }
+
+  // ---------- Time as minutes after midnight ----------
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function day(m) { return (m % 1440 + 1440) % 1440; }
+  function t24(m) { m = day(m); return two(Math.floor(m / 60)) + ':' + two(m % 60); }
+  function face(m) { m = day(m); return (Math.floor(m / 60) % 12 || 12) + ':' + two(m % 60); }
+  function t12(m) { m = day(m); return m === 0 ? '12:00 midnight' : m === 720 ? '12:00 noon' : face(m) + (m < 720 ? ' a.m.' : ' p.m.'); }
+  function parts(n, big, small) { var a = Math.floor(n / 60), b = n % 60; return (a ? a + ' ' + big : '') + (a && b ? ' ' : '') + (b || !a ? b + ' ' + small : ''); }
+  function hm(n) { return parts(n, 'h', 'min'); }
+  function ms(n) { return parts(n, 'min', 's'); }
+  function toF(c) { return c * 9 / 5 + 32; }
+
+  function clockFig(m, label) {
+    var s = '<circle class="s" cx="60" cy="60" r="56"/>', i, p, q;
+    for (i = 0; i < 60; i++) { p = polar(60, 60, 55, i * 6); q = polar(60, 60, i % 5 ? 52.5 : 50, i * 6); s += line(p[0], p[1], q[0], q[1], 'tick'); }
+    for (i = 1; i <= 12; i++) { p = polar(60, 60, 43, 90 - i * 30); s += text(n1(p[0]), n1(p[1] + 4), i); }
+    p = polar(60, 60, 35, 90 - (m % 60) * 6); q = polar(60, 60, 26, 90 - m / 2);
+    return svg(120, 120, s + line(60, 60, p[0], p[1]) + line(60, 60, q[0], q[1], 'l fat') + '<circle class="dot-p" cx="60" cy="60" r="3.5"/>', label || 'Clock face with two hands');
+  }
+  // Celsius on the left; Fahrenheit on the right when both is true
+  function thermFig(c, top, both, label) {
+    var s = '', y = function (v) { return n1(128 - v * 112 / top); }, step = both ? 20 : 10, small = both ? 10 : 2;
+    for (var v = 0; v <= top; v += small) {
+      var big = v % step === 0;
+      s += line(big ? 40 : 44, y(v), 50, y(v), 'tick') + (both ? line(70, y(v), big ? 80 : 76, y(v), 'tick') : '');
+      if (big) s += '<text x="36" y="' + n1(y(v) + 4) + '" style="text-anchor:end">' + v + '</text>' + (both ? '<text x="84" y="' + n1(y(v) + 4) + '" style="text-anchor:start">' + toF(v) + '</text>' : '');
+    }
+    s += '<text x="26" y="152">°C</text>' + (both ? '<text x="96" y="152">°F</text>' : '');
+    s += path('M53 132V14a7 7 0 0 1 14 0v118a13 13 0 1 1-14 0z') + '<circle class="full" cx="60" cy="143" r="8"/><rect class="full" x="57" y="' + y(c) + '" width="6" height="' + n1(143 - y(c)) + '"/>';
+    return svg(120, 160, s, label || 'Thermometer').replace('"fig"', '"fig tall"');
+  }
+
+  // ---------- Questions ----------
+  function stop(s) { return s.replace(/([ap]\.m\.)\./g, '$1'); } // no double full stop after a.m. or p.m.
+  // Each maker returns { k: label, ask, fig, opts, ans, why, hint }
+  function Q1(k, ask, fig, right, wrong, why, hint, r, keep) {
+    var opts = [right].concat(wrong);
+    if (!keep) opts = mix(opts, r);
+    return { k: k, ask: stop(ask), fig: fig, opts: opts, ans: opts.indexOf(right), why: stop(why), hint: hint };
+  }
+  // Three different wrong numbers: likely mistakes first, then near misses
+  function near(ans, tries, min) {
+    var out = [], all = tries.concat([ans + 1, ans + 2, ans - 1, ans + 3, ans + 4]);
+    for (var i = 0; i < all.length && out.length < 3; i++) if (all[i] !== ans && all[i] >= min && out.indexOf(all[i]) < 0) out.push(all[i]);
+    return out;
+  }
+  // Like Q1, for values that need formatting; min is the smallest value allowed as a choice
+  function valQ(k, ask, fig, ans, tries, show, why, hint, r, min) {
+    return Q1(k, ask, fig, show(ans), near(ans, tries, min === undefined ? 1 : min).map(show), why, hint, r);
+  }
+
+  function tenish(lo, hi, r) { return 5 * between(lo / 5, hi / 5, r); }
+  var WHEN = [['Sunrise is at 6:15', 0], ['Breakfast is at 8:00', 0], ['Morning assembly is at 7:45', 0], ['Dinner is at 8:30', 1], ['Sunset is at 6:20', 1], ['Evening cricket starts at 5:00', 1], ['Lunch is at 1:15', 1]];
+  var WHOLE = [['weeks', 'days', 7], ['days', 'hours', 24], ['years', 'months', 12], ['decades', 'years', 10], ['centuries', 'years', 100]];
+  var MONTHS = [['January', 31], ['February', 28], ['March', 31], ['April', 30], ['May', 31], ['June', 30], ['July', 31], ['August', 31], ['September', 30], ['October', 31], ['November', 30], ['December', 31]];
+  var FACTS = [['At what temperature does water boil?', '100 °C', ['0 °C', '37 °C', '50 °C'], 'Water boils at 100 °C, which is 212 °F.'],
+    ['At what temperature does water freeze?', '0 °C', ['100 °C', '32 °C', '10 °C'], 'Water freezes at 0 °C, which is 32 °F.'],
+    ['What is normal human body temperature?', '37 °C', ['27 °C', '47 °C', '100 °C'], 'It is about 37 °C, which is 98.6 °F.'],
+    ['At what temperature does water boil on the Fahrenheit scale?', '212 °F', ['100 °F', '32 °F', '180 °F'], 'Water boils at 212 °F, which is 100 °C.'],
+    ['At what temperature does water freeze on the Fahrenheit scale?', '32 °F', ['0 °F', '212 °F', '100 °F'], 'Water freezes at 32 °F, which is 0 °C.'],
+    ['What do we use to measure temperature?', 'Thermometer', ['Ruler', 'Weighing scale', 'Stopwatch'], 'A thermometer measures temperature in °C or °F.']];
+  var WORD = { h: 'hours', min: 'minutes', s: 'seconds' };
+  function addWhy(a, b, f, big, small) {
+    var x = a % 60 + b % 60, h = Math.floor(a / 60) + Math.floor(b / 60);
+    return 'Add the ' + WORD[small] + ': ' + a % 60 + ' + ' + b % 60 + ' = ' + x + '. ' + (x >= 60 ? x + ' ' + small + ' = ' + parts(x, big, small) + ', so carry 1 ' + big + '. ' : '') + 'The total is ' + f(a + b) + '.';
+  }
+  function subWhy(a, b, f, big, small) {
+    var lend = a % 60 < b % 60;
+    return (lend ? 'You cannot take ' + b % 60 + ' from ' + a % 60 + ', so borrow 1 ' + big + ' = 60 ' + small + ': ' + (a % 60 + 60) + ' − ' + b % 60 + ' = ' + (a % 60 + 60 - b % 60) + ' ' + small + '. ' : 'Take away the ' + WORD[small] + ', then the ' + WORD[big] + '. ') + 'The answer is ' + f(a - b) + '.';
+  }
+  function steps(a, b) { // count up through the next full hour
+    var up = (60 - a % 60) % 60, n = a + up;
+    if (!up || n >= b) return 'Count on from ' + t12(a) + ' to ' + t12(b) + ': ' + hm(b - a) + '.';
+    return t12(a) + ' to ' + t12(n) + ' is ' + hm(up) + '. ' + t12(n) + ' to ' + t12(b) + ' is ' + hm(b - n) + '. Together: ' + hm(b - a) + '.';
+  }
+  var HMHINT = '60 minutes make 1 hour, so carry or borrow 60, not 100.';
+  var KINDS = [
+    { id: 'K', name: 'Clock time', units: '12-hour and 24-hour', make: [
+      function (r) {
+        var m = tenish(60, 715, r), h = Math.floor(m / 60), n = m % 60;
+        return valQ('Read the clock', 'What time does this clock show?', clockFig(m), m, [(Math.floor(n / 5) || 12) * 60 + h % 12 * 5, m + 60, m - 60, m + 5], face,
+          'The short hand shows the hour: ' + h + '. The long hand is on ' + (n / 5 || 12) + ', which means ' + n + ' minutes. So it is ' + face(m) + '.', 'Short hand for hours, long hand for minutes. Each number is 5 minutes for the long hand.', r, 60);
+      },
+      function (r) {
+        var m = tenish(65, 1430, r); if (m >= 720 && m < 780) m += 60;
+        return valQ('12-hour to 24-hour', 'Write ' + t12(m) + ' in 24-hour time.', '', m, [m + 720, m < 720 ? m + 600 : m - 120, m + 60, m - 60], t24,
+          m < 720 ? 'For a.m. times the hour stays the same: ' + t24(m) + '.' : 'For p.m. times from 1:00, add 12 to the hour: ' + (Math.floor(m / 60) - 12) + ' + 12 = ' + Math.floor(m / 60) + '. So it is ' + t24(m) + '.', 'For p.m. times from 1:00 onwards, add 12 to the hour.', r, 0);
+      },
+      function (r) {
+        var m = tenish(785, 1430, r);
+        return valQ('24-hour to 12-hour', 'Write ' + t24(m) + ' in 12-hour time.', '', m, [m - 720, m + 120, m + 60, m - 60], t12,
+          'The hour is more than 12, so take away 12 and write p.m.: ' + Math.floor(m / 60) + ' − 12 = ' + (Math.floor(m / 60) - 12) + '. So it is ' + t12(m) + '.', 'If the hour is more than 12, take away 12.', r, 0);
+      },
+      function (r) {
+        var w = pick(WHEN, r);
+        return { k: 'a.m. or p.m.?', ask: w[0] + '. Is that a.m. or p.m.?', fig: '', opts: ['a.m.', 'p.m.'], ans: w[1], why: 'a.m. is from midnight to noon. p.m. is from noon to midnight.', hint: 'Is it before or after 12 noon?' };
+      }],
+      plan: [3, 3, 3, 1] },
+    { id: 'U', name: 'Units of time', units: 'seconds to centuries', make: [
+      function (r) {
+        var n = between(2, 12, r), a = pick([['hours', 'minutes'], ['minutes', 'seconds']], r);
+        return valQ('Big unit to small unit', 'How many ' + a[1] + ' are there in ' + n + ' ' + a[0] + '?', '', n * 60, [n * 100, n * 24, n * 60 + 60, n * 6], unit(a[1]), '60 ' + a[1] + ' make 1 ' + a[0].slice(0, -1) + ': ' + n + ' × 60 = ' + n * 60 + ' ' + a[1] + '.', 'Big unit to small unit: multiply by 60.', r);
+      },
+      function (r) {
+        var n = between(2, 12, r), a = pick([['hours', 'minutes'], ['minutes', 'seconds']], r);
+        return valQ('Small unit to big unit', 'How many ' + a[0] + ' are ' + n * 60 + ' ' + a[1] + '?', '', n, [n * 10, n + 1, n - 1, n + 2], unit(a[0], 1), '60 ' + a[1] + ' make 1 ' + a[0].slice(0, -1) + ': ' + n * 60 + ' ÷ 60 = ' + n + ' ' + a[0] + '.', 'Small unit to big unit: divide by 60.', r);
+      },
+      function (r) {
+        var w = pick(WHOLE, r), n = between(2, 9, r);
+        return valQ('Days, months, years', 'How many ' + w[1] + ' are there in ' + n + ' ' + w[0] + '?', '', n * w[2], [(n + 1) * w[2], (n - 1) * w[2], n * w[2] + 2, n * w[2] + 10], unit(w[1]), '1 ' + (w[0] === 'centuries' ? 'century' : w[0].slice(0, -1)) + ' = ' + w[2] + ' ' + w[1] + ', so ' + n + ' × ' + w[2] + ' = ' + n * w[2] + ' ' + w[1] + '.', '1 week = 7 days, 1 day = 24 hours, 1 year = 12 months, 1 decade = 10 years, 1 century = 100 years.', r);
+      },
+      function (r) {
+        var h = between(1, 6, r), m = tenish(5, 55, r), n = h * 60 + m;
+        return valQ('Hours and minutes', 'Change ' + hm(n) + ' into minutes.', '', n, [h * 100 + m, h * 60 - m, n + 10, n - 10], unit('minutes'), h + ' × 60 = ' + h * 60 + ' minutes. Then ' + h * 60 + ' + ' + m + ' = ' + n + ' minutes.', 'Change the hours into minutes first, then add the extra minutes.', r);
+      },
+      function (r) {
+        var h = between(1, 5, r), m = tenish(5, 55, r), n = h * 60 + m;
+        return valQ('Hours and minutes', 'Change ' + n + ' minutes into hours and minutes.', '', n, [n - 40, n + 60, n - 60, n + 10], hm, n + ' ÷ 60 = ' + h + ' and ' + m + ' left over, so ' + hm(n) + '.', 'How many full 60s are there?', r);
+      },
+      function (r) {
+        var y = 4 * between(501, 517, r);
+        return valQ('Leap years', 'Which of these is a leap year?', '', y, mix([y + 1, y + 2, y + 3, y - 1, y - 2, y - 3], r), String, y + ' divides exactly by 4, so it is a leap year. February has 29 days and the year has 366 days.', 'A leap year comes every 4 years. Which number divides exactly by 4?', r);
+      }],
+      plan: [2, 2, 2, 2, 1, 1] },
+    { id: 'S', name: 'Add and subtract time', units: 'carry and borrow 60', make: [
+      function (r) {
+        var a = 60 * between(1, 5, r) + tenish(20, 55, r), b = 60 * between(1, 4, r) + tenish(15, 55, r);
+        return valQ('Add time', hm(a) + ' + ' + hm(b) + ' = ?', '', a + b, [a + b - 60, a + b + 60, a + b - 40, a + b + 10], hm, addWhy(a, b, hm, 'h', 'min'), HMHINT, r);
+      },
+      function (r) {
+        var a = 60 * between(4, 9, r) + tenish(5, 30, r), b = 60 * between(1, 3, r) + tenish(20, 55, r);
+        return valQ('Subtract time', hm(a) + ' − ' + hm(b) + ' = ?', '', a - b, [a - b + 40, a - b + 60, a - b - 60, a - b + 10], hm, subWhy(a, b, hm, 'h', 'min'), HMHINT, r);
+      },
+      function (r) {
+        var a = 60 * between(5, 9, r) + between(10, 50, r), b = 60 * between(1, 4, r) + between(12, 55, r), add = r() < 0.5, x = add ? a + b : a - b;
+        return valQ('Minutes and seconds', ms(a) + (add ? ' + ' : ' − ') + ms(b) + ' = ?', '', x, [x + 60, x - 60, x + 40, x + 10], ms, (add ? addWhy : subWhy)(a, b, ms, 'min', 's'), '60 seconds make 1 minute, so carry or borrow 60, not 100.', r);
+      },
+      function (r) {
+        var who = pick(NAMES, r), a = 60 + tenish(20, 55, r), b = tenish(45, 85, r), w = pick([['does homework', 'reads'], ['practises dance', 'draws'], ['plays football', 'swims']], r), add = r() < 0.6, x = add ? a + b : a - b;
+        if (!add && x <= 0) { add = true; x = a + b; }
+        return valQ('Word problem', who + ' ' + w[0] + ' for ' + hm(a) + ' and ' + w[1] + ' for ' + hm(b) + '. ' + (add ? 'How long is that altogether?' : 'How much longer is the first activity?'), '', x, [x + 60, x + 40, x - 10, x + 10], hm, (add ? addWhy : subWhy)(a, b, hm, 'h', 'min'), HMHINT, r);
+      }],
+      plan: [3, 3, 2, 2] },
+    { id: 'D', name: 'Time duration', units: 'start, end, how long', make: [
+      function (r) {
+        var a = tenish(485, 830, r), n = tenish(50, 225, r), b = a + n, w = pick(['A school trip', 'A train journey', 'A cricket match', 'A music show'], r);
+        return valQ('How long?', w + ' starts at ' + t12(a) + ' and ends at ' + t12(b) + '. How long is it?', '', n, [n + 60, n - 60, n + 40, n + 10], hm, steps(a, b), 'Count up to the next full hour first, then count the rest.', r);
+      },
+      function (r) {
+        var a = tenish(545, 1080, r), n = tenish(65, 175, r);
+        return valQ('When does it end?', pick(['A film', 'A play', 'A bus ride'], r) + ' starts at ' + t12(a) + ' and lasts ' + hm(n) + '. When does it end?', '', a + n, [a + n + 60, a + n - 60, a + n + 40, a + n - 10], t12,
+          'Add the hours: ' + t12(a + Math.floor(n / 60) * 60) + '.' + (n % 60 ? ' Then add ' + n % 60 + ' minutes: ' + t12(a + n) + '.' : ''), 'Add the hours first, then the minutes.', r, 0);
+      },
+      function (r) {
+        var b = tenish(725, 1200, r), n = tenish(65, 175, r);
+        return valQ('When did it start?', pick(['A class', 'A party', 'A match'], r) + ' ended at ' + t12(b) + '. It lasted ' + hm(n) + '. When did it start?', '', b - n, [b + n, b - n + 60, b - n - 60, b - n + 40], t12,
+          'Go back the hours: ' + t12(b - Math.floor(n / 60) * 60) + '.' + (n % 60 ? ' Then go back ' + n % 60 + ' minutes: ' + t12(b - n) + '.' : ''), 'Go backwards: take away the hours, then the minutes.', r, 0);
+      },
+      function (r) {
+        var a = tenish(1205, 1410, r), b = tenish(245, 480, r), n = 1440 - a + b;
+        return valQ('Overnight train', 'A train leaves at ' + t24(a) + ' and arrives at ' + t24(b) + ' the next day. How long is the journey?', '', n, [n + 60, n - 60, a - b, n + 40], hm,
+          t24(a) + ' to midnight is ' + hm(1440 - a) + '. Midnight to ' + t24(b) + ' is ' + hm(b) + '. Together: ' + hm(n) + '.', 'Count to midnight first, then from midnight to the arrival time.', r);
+      },
+      function (r) {
+        var m = pick([0, 2, 3, 4, 5, 6, 7, 8, 9, 10], r), L = MONTHS[m][1], a = between(L - 14, L - 4, r), b = between(3, 15, r), n = L - a + 1 + b;
+        return valQ('Counting days', 'A camp runs from ' + a + ' ' + MONTHS[m][0] + ' to ' + b + ' ' + MONTHS[m + 1][0] + '. How many days is that, counting both the first and the last day?', '', n, [n - 1, n + 1, n - 2, n + 2], unit('days'),
+          MONTHS[m][0] + ' has ' + L + ' days, so ' + a + ' to ' + L + ' is ' + (L - a + 1) + ' days. Add ' + b + ' days in ' + MONTHS[m + 1][0] + ': ' + n + ' days.', 'How many days does ' + MONTHS[m][0] + ' have? Count each month separately.', r);
+      }],
+      plan: [2, 2, 2, 2, 2] },
+    { id: 'E', name: 'Temperature', units: '°C and °F', make: [
+      function (r) {
+        var c = 2 * between(3, 24, r);
+        return valQ('Read the thermometer', 'What temperature does the thermometer show?', thermFig(c, 50), c, [c + 2, c - 2, c + 10, c - 10], unit('°C'), 'Each small line is 2 °C. The red line reaches ' + c + ' °C.', 'There are 5 small steps between 10 and 20. How much is each one?', r);
+      },
+      function (r) {
+        var c = 5 * between(1, 20, r), f = toF(c);
+        return valQ('Celsius to Fahrenheit', 'Change ' + c + ' °C into °F.', '', f, [f - 32, c + 32, f + 10, f - 9], unit('°F'), 'Multiply by 9, divide by 5, then add 32: ' + c + ' × 9 ÷ 5 = ' + c * 9 / 5 + ', and ' + c * 9 / 5 + ' + 32 = ' + f + ' °F.', '°F = (°C × 9 ÷ 5) + 32', r);
+      },
+      function (r) {
+        var c = 5 * between(1, 20, r), f = toF(c);
+        return valQ('Fahrenheit to Celsius', 'Change ' + f + ' °F into °C.', '', c, [f - 32, c + 5, c - 5, c + 10], unit('°C'), 'Take away 32, multiply by 5, then divide by 9: ' + f + ' − 32 = ' + (f - 32) + ', and ' + (f - 32) + ' × 5 ÷ 9 = ' + c + ' °C.', '°C = (°F − 32) × 5 ÷ 9', r);
+      },
+      function (r) { var f = pick(FACTS, r); return Q1('Temperature facts', f[0], '', f[1], f[2], f[3], 'Think of ice, boiling water and a thermometer.', r); },
+      function (r) {
+        var a = between(12, 24, r), d = between(4, 16, r), t = between(0, 2, r), city = pick(['Delhi', 'Pune', 'Jaipur', 'Shimla', 'Bengaluru'], r);
+        if (t === 0) return valQ('Rise and fall', 'In ' + city + ' it was ' + a + ' °C in the morning and ' + (a + d) + ' °C in the afternoon. How much did the temperature rise?', '', d, [2 * a + d, d + 1, d - 1, d + 10], unit('°C'), a + d + ' − ' + a + ' = ' + d + ' °C.', 'Find the difference between the two temperatures.', r);
+        if (t === 1) return valQ('Rise and fall', 'In ' + city + ' it was ' + a + ' °C in the morning. It rose by ' + d + ' °C by noon. What was the temperature at noon?', '', a + d, [Math.abs(a - d), a + d + 1, a + d - 1, a + d + 10], unit('°C'), a + ' + ' + d + ' = ' + (a + d) + ' °C.', 'Rose means it went up.', r);
+        return valQ('Rise and fall', 'In ' + city + ' it was ' + (a + d) + ' °C in the afternoon. It fell by ' + d + ' °C by night. What was the temperature at night?', '', a, [a + 2 * d, a + 1, a - 1, a + 10], unit('°C'), a + d + ' − ' + d + ' = ' + a + ' °C.', 'Fell means it went down.', r);
+      }],
+      plan: [2, 2, 2, 2, 2] }
+  ];
+  var KBY = {};
+  KINDS.forEach(function (k) { KBY[k.id] = k; });
+
+  function make(id, t, seed) { var q = KBY[id].make[t](rng(seed)); q.c = id; return q; }
+  function same(a, b) { return a.ask === b.ask && a.fig === b.fig && a.opts[a.ans] === b.opts[b.ans]; }
+  // 50 questions, 10 from each topic, with no repeats
+  function gen(seed) {
+    var r = rng(seed), out = [];
+    KINDS.forEach(function (c) {
+      var qs = [];
+      c.plan.forEach(function (n, t) {
+        while (n > 0) {
+          var q = make(c.id, t, Math.floor(r() * 4294967296)), dup = false;
+          for (var i = 0; i < qs.length; i++) if (same(qs[i], q)) dup = true;
+          if (!dup) { qs.push(q); n--; }
+        }
+      });
+      out = out.concat(mix(qs, r));
+    });
+    return out;
+  }
+
+  // ---------- State ----------
+  var view = 'learn';
+  var X = {};
+  var P = { kind: 'ALL', right: 0, total: 0, streak: 0, best: 0, q: null, pick: -1, hint: false };
+  var S = null, Q = [], BEST = -1, PQ = null;
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, tab: view, x: X, prac: P, quiz: { seed: S.seed, ans: S.ans, done: S.done }, best: BEST })); } catch (e) { /* private mode or blocked: carry on */ }
+  }
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' && d.v === 1 ? d : {}; } catch (e) { return {}; }
+  }
+
+  // ---------- Scrolling under the sticky bar (Safari 12 has no scroll-padding or smooth options) ----------
+  function navH() { return $('nav').offsetHeight; }
+  function scrollToEl(el, center) {
+    var top = el.getBoundingClientRect().top + window.pageYOffset, h = navH(), y;
+    if (center) y = top - h - Math.max(12, (window.innerHeight - h - el.offsetHeight) / 2);
+    else y = top - h - 12;
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+
+  // ---------- Learn ----------
+  function gal(items) {
+    return '<div class="gal">' + items.map(function (i) { return '<figure>' + i[0] + '<figcaption><b>' + i[1] + '</b>' + i[2] + '</figcaption></figure>'; }).join('') + '</div>';
+  }
+  function facts(a) { return '<ul class="facts"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  function ex(ask, how, ans) { return '<div class="ex"><p class="eq">' + ask + '</p><p>' + how + '</p><p class="ans">' + ans + '</p></div>'; }
+  function lst(a) { return '<ul class="feel"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  function lessons() {
+    return {
+      K: ['<h3>Two ways to write time</h3>' + gal([[clockFig(435, 'Clock at 7:15'), '7:15 a.m.', '07:15'], [clockFig(720, 'Clock at 12 noon'), '12:00 noon', '12:00'], [clockFig(1005, 'Clock at 4:45'), '4:45 p.m.', '16:45'], [clockFig(1290, 'Clock at 9:30'), '9:30 p.m.', '21:30']]) +
+          facts(['a.m. = midnight to noon', 'p.m. = noon to midnight', 'Midnight = 00:00 and noon = 12:00']),
+        '<h3>Worked examples</h3>' + ex('Write 5:45 p.m. in 24-hour time', 'It is p.m., so add 12 to the hour: 5 + 12 = 17.', '17:45') + ex('Write 20:10 in 12-hour time', 'The hour is more than 12, so take away 12: 20 − 12 = 8.', '8:10 p.m.') +
+          '<h3>Watch out</h3>' + lst(['<b>12:30 p.m.</b> is just after noon: 12:30', '<b>12:30 a.m.</b> is just after midnight: 00:30', '<b>9:05 a.m.</b> needs a zero in front: 09:05'])],
+      U: ['<h3>Know the units</h3>' + facts(['1 minute = 60 seconds', '1 hour = 60 minutes', '1 day = 24 hours', '1 week = 7 days', '1 year = 12 months = 365 days', '1 leap year = 366 days', '1 decade = 10 years', '1 century = 100 years']),
+        '<h3>Worked examples</h3>' + ex('3 h 20 min = ? minutes', 'Big unit to small unit, so multiply: 3 × 60 = 180. Then add 20.', '200 minutes') + ex('135 minutes = ? h ? min', 'Small unit to big unit, so divide: 135 ÷ 60 = 2, with 15 left over.', '2 h 15 min') +
+          '<h3>Days in each month</h3>' + lst(['<b>31 days</b>: January, March, May, July, August, October, December', '<b>30 days</b>: April, June, September, November', '<b>28 days</b>: February, or 29 in a leap year'])],
+      S: ['<h3>Adding time</h3><p class="lead">Add the minutes first. If you get 60 or more, carry 1 hour.</p>' + ex('2 h 45 min + 1 h 30 min', '45 + 30 = 75 min, which is 1 h 15 min. Carry the 1 h: 2 + 1 + 1 = 4 h.', '4 h 15 min') + ex('5 min 40 s + 2 min 35 s', '40 + 35 = 75 s, which is 1 min 15 s. Carry the 1 min: 5 + 2 + 1 = 8 min.', '8 min 15 s'),
+        '<h3>Subtracting time</h3><p class="lead">If there are not enough minutes, borrow 1 hour = 60 minutes.</p>' + ex('5 h 10 min − 2 h 40 min', 'Borrow 1 h: 5 h 10 min becomes 4 h 70 min. Then 70 − 40 = 30 and 4 − 2 = 2.', '2 h 30 min') +
+          '<h3>Remember</h3>' + facts(['Carry and borrow 60, not 100'])],
+      D: ['<h3>How long does it take?</h3><p class="lead">Count up to the next full hour, then count the rest.</p>' + ex('10:40 a.m. to 1:15 p.m.', '10:40 to 11:00 is 20 min. 11:00 to 1:15 is 2 h 15 min.', '2 h 35 min') + ex('Train: 21:30 to 05:15 next day', '21:30 to midnight is 2 h 30 min. Midnight to 05:15 is 5 h 15 min.', '7 h 45 min'),
+        '<h3>Find the end or the start</h3>' + ex('A film starts at 2:45 p.m. and lasts 2 h 30 min', '2:45 + 2 h = 4:45. Then add 30 min.', 'It ends at 5:15 p.m.') + ex('A class ended at 1:10 p.m. and lasted 1 h 30 min', '1:10 p.m. − 1 h = 12:10 p.m. Then go back 30 min.', 'It started at 11:40 a.m.') +
+          '<h3>Counting days</h3>' + ex('25 March to 6 April, counting both days', 'March has 31 days: 25 to 31 is 7 days. April adds 6.', '13 days')],
+      E: ['<h3>Celsius and Fahrenheit</h3>' + thermFig(40, 100, true, 'Thermometer with Celsius and Fahrenheit scales') + facts(['°F = (°C × 9 ÷ 5) + 32', '°C = (°F − 32) × 5 ÷ 9']),
+        '<h3>Worked examples</h3>' + ex('30 °C = ? °F', '30 × 9 ÷ 5 = 54. Then 54 + 32.', '86 °F') + ex('77 °F = ? °C', '77 − 32 = 45. Then 45 × 5 ÷ 9.', '25 °C') +
+          '<h3>Remember these</h3>' + lst(['<b>Water freezes</b>: 0 °C or 32 °F', '<b>Water boils</b>: 100 °C or 212 °F', '<b>Your body</b>: about 37 °C or 98.6 °F'])]
+    };
+  }
+  // Sliders on the Learn page: id: [lowest, highest, start]
+  var SLIDE = { s1: [0, 1435, 1005], s2: [0, 100, 30] };
+  function drawTry() {
+    var m = X.s1, c = X.s2;
+    $('f1').innerHTML = clockFig(m, 'Clock showing ' + face(m));
+    $('o1').innerHTML = '<p class="big">' + t12(m) + '</p><p>24-hour time: <b>' + t24(m) + '</b></p><p class="tip">' + (m < 720 ? 'Before noon, so the hour ' + (m < 60 ? 'is written as 00.' : 'stays the same.') : m < 780 ? 'The hour after noon stays 12.' : 'After noon, so add 12: ' + (Math.floor(m / 60) - 12) + ' + 12 = ' + Math.floor(m / 60) + '.') + '</p>';
+    $('f2').innerHTML = thermFig(c, 100, true, 'Thermometer at ' + c + ' degrees Celsius');
+    $('o2').innerHTML = '<p class="big">' + c + ' °C = ' + toF(c) + ' °F</p><p>' + c + ' × 9 ÷ 5 = ' + c * 9 / 5 + ', then + 32 = ' + toF(c) + '</p>';
+  }
+  function drawLearn() {
+    var L = lessons();
+    $('topics').innerHTML = KINDS.map(function (k) {
+      return '<section class="topic" style="--c:var(--c' + k.id + ')"><h2>' + icon(k.id) + k.name + '<small>' + k.units + '</small></h2>' +
+        '<div class="tgrid"><div class="card">' + L[k.id][0] + '</div><div class="card">' + L[k.id][1] + '</div></div></section>';
+    }).join('');
+  }
+  // ---------- Practice ----------
+  function newPractice() {
+    var old = PQ;
+    for (var tries = 0; tries < 12; tries++) {
+      var id = P.kind === 'ALL' ? pick(KINDS, Math.random).id : P.kind;
+      P.q = { c: id, t: Math.floor(Math.random() * KBY[id].make.length), s: newSeed() };
+      PQ = make(id, P.q.t, P.q.s);
+      if (!old || !same(old, PQ)) break;
+    }
+    P.pick = -1; P.hint = false;
+  }
+  function drawPractice() {
+    each($('pk').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === P.kind ? 'true' : 'false'); });
+    $('pr').textContent = P.right; $('pt').textContent = P.total; $('pst').textContent = P.streak; $('pb').textContent = P.best;
+    var q = PQ, done = P.pick >= 0, h;
+    h = '<div class="card pq' + (done ? ' done' : '') + '" style="--c:var(--c' + q.c + ')"><p class="lbl">' + q.k + '</p><p class="ask">' + q.ask + '</p>' + q.fig + '<div class="popts">';
+    q.opts.forEach(function (o, j) {
+      var cls = 'po' + (o.length > 10 ? ' sm' : '');
+      if (done) cls += j === q.ans ? ' ok' : j === P.pick ? ' bad' : ' dim';
+      h += '<button type="button" class="' + cls + '" data-j="' + j + '"' + (done ? ' aria-disabled="true"' : '') + '>' + o + '</button>';
+    });
+    h += '</div>';
+    if (done) {
+      h += P.pick === q.ans
+        ? '<p class="pfb right"><b class="g">✓ Correct!</b> ' + q.why + '</p>'
+        : '<p class="pfb wrong"><b class="r">✗ Not quite.</b> The answer is <b>' + q.opts[q.ans] + '</b>. ' + q.why + '</p>';
+      h += '<div class="pacts"><button class="btn" id="pnext" type="button">Next question →</button></div>';
+    } else {
+      if (P.hint) h += '<p class="pfb hint"><b>Hint:</b> ' + q.hint + '</p>';
+      h += '<div class="pacts">' + (P.hint ? '' : '<button class="btn alt" id="phint" type="button">Show hint</button>') +
+        '<button class="btn alt" id="pskip" type="button">Skip</button></div>';
+    }
+    $('pc').innerHTML = h + '</div>';
+  }
+  function answerPractice(j) {
+    if (P.pick >= 0) return;
+    P.pick = j; P.total++;
+    if (j === PQ.ans) { P.right++; P.streak++; if (P.streak > P.best) P.best = P.streak; } else P.streak = 0;
+    drawPractice(); save();
+  }
+
+  // ---------- Quiz ----------
+  function missing() { var m = []; for (var i = 0; i < Q.length; i++) if (!(i in S.ans)) m.push(i); return m; }
+  function score() { var n = 0; for (var i = 0; i < Q.length; i++) if (S.ans[i] === Q[i].ans) n++; return n; }
+  function card(q, i) {
+    var h = '<fieldset class="q" id="q' + i + '" style="--c:var(--c' + q.c + ')"><legend><b>' + (i + 1) + '</b>' + q.k + '</legend><p class="ask">' + q.ask + '</p>' + q.fig + '<div class="opts">';
+    q.opts.forEach(function (o, j) {
+      h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"' + (S.ans[i] === j ? ' checked' : '') + '><span' + (o.length > 11 ? ' class="sm"' : '') + '>' + o + '</span></label>';
+    });
+    return h + '</div><p class="fb" id="f' + i + '" hidden></p></fieldset>';
+  }
+  function drawQuiz() {
+    $('quiz').innerHTML = KINDS.map(function (c) {
+      var idx = [];
+      Q.forEach(function (q, i) { if (q.c === c.id) idx.push(i); });
+      return '<section class="cat" id="cat-' + c.id + '" style="--c:var(--c' + c.id + ')"><h2>' + icon(c.id) + c.name + '<small>' + c.units +
+        ' · questions ' + (idx[0] + 1) + '–' + (idx[idx.length - 1] + 1) + '</small></h2><div class="grid">' +
+        idx.map(function (i) { return card(Q[i], i); }).join('') + '</div></section>';
+    }).join('');
+    $('v-quiz').className = 'view' + (S.done ? ' done' : '');
+    $('result').hidden = !S.done;
+    $('submit').hidden = S.done;
+    $('after').hidden = !S.done;
+    if (S.done) mark();
+    showWarn();
+    progress();
+    $('best').textContent = BEST >= 0 ? 'Best score so far: ' + BEST + ' / 50.' : '';
+  }
+  function progress() {
+    var n = S.done ? score() : Object.keys(S.ans).length;
+    $('count').textContent = (S.done ? 'Score ' : 'Answered ') + n + ' / ' + Q.length;
+    $('fill').style.width = (n / Q.length * 100) + '%';
+    $('stat').className = 'stat' + (S.done ? ' done' : '');
+    $('jump').textContent = S.done ? 'Results ↑' : 'Submit ↓';
+  }
+  function clearMiss() { each(document.querySelectorAll('.q.miss'), function (x) { x.className = x.className.replace(' miss', ''); }); }
+  function showWarn() {
+    var miss = S.done ? [] : missing(), w = $('warn');
+    clearMiss();
+    if (!S.warn || !miss.length) {
+      S.warn = false; w.hidden = true; $('submit').textContent = 'Submit answers';
+      return;
+    }
+    var list = miss.slice(0, 8).map(function (i) { return 'Q' + (i + 1); }).join(', ') + (miss.length > 8 ? ' and ' + (miss.length - 8) + ' more' : '');
+    w.innerHTML = '<b>' + miss.length + ' question' + (miss.length > 1 ? 's are' : ' is') + ' not answered</b> (' + list + '). Unanswered questions will be marked wrong.<br>' +
+      '<button class="btn alt" id="goto" type="button" data-i="' + miss[0] + '">Go to Q' + (miss[0] + 1) + '</button>';
+    w.hidden = false;
+    $('submit').textContent = 'Submit anyway';
+    miss.forEach(function (i) { $('q' + i).className += ' miss'; });
+  }
+  function mark() {
+    var by = {}, right = 0;
+    Q.forEach(function (q, i) {
+      var sel = S.ans[i], st = sel === undefined ? 'skip' : sel === q.ans ? 'right' : 'wrong';
+      by[q.c] = by[q.c] || [0, 0];
+      by[q.c][1]++;
+      if (st === 'right') { right++; by[q.c][0]++; }
+      var el = $('q' + i);
+      el.className = 'q ' + st;
+      each(el.querySelectorAll('.opt'), function (l, j) {
+        l.className = 'opt' + (j === q.ans ? ' ok' : '') + (st === 'wrong' && j === sel ? ' bad' : '');
+        l.querySelector('input').disabled = true;
+      });
+      var f = $('f' + i);
+      f.innerHTML = st === 'right' ? '<span class="g">✓ Correct!</span>'
+        : '<span class="r">' + (st === 'skip' ? 'Not answered' : '✗ Wrong') + '</span> · Correct answer: <span class="g">' + q.opts[q.ans] + '</span><br><span class="why">' + q.why + '</span>';
+      f.hidden = false;
+    });
+    var pct = Math.round(right / Q.length * 100);
+    $('sc').textContent = right;
+    $('msg').textContent = pct >= 90 ? 'Excellent! ' + pct + '% correct.'
+      : pct >= 75 ? 'Great work: ' + pct + '% correct.'
+      : pct >= 50 ? 'Good try: ' + pct + '% correct. Check the red cards below.'
+      : pct + '% correct. Look over the Learn page, then try again.';
+    $('brk').innerHTML = KINDS.map(function (c) {
+      var a = by[c.id][0], t = by[c.id][1];
+      return '<div style="--c:var(--c' + c.id + ')"><span>' + c.name + '</span><span class="t"><i style="width:' + (a / t * 100) + '%"></i></span><em>' + a + '/' + t + '</em></div>';
+    }).join('');
+    $('result').className = pct >= 75 ? 'good' : '';
+  }
+  function submit() {
+    if (S.done) return;
+    if (missing().length && !S.warn) { S.warn = true; showWarn(); scrollToEl($('warn'), true); return; }
+    S.done = true; S.warn = false;
+    var sc = score();
+    if (sc > BEST) BEST = sc;
+    drawQuiz(); save();
+    scrollToEl($('result'), false);
+  }
+  function resetQuiz(fresh) {
+    S = { seed: fresh ? newSeed() : S.seed, ans: {}, done: false, warn: false };
+    if (fresh) Q = gen(S.seed);
+    drawQuiz(); save();
+    scrollToEl($('v-quiz'), false);
+  }
+
+  // ---------- Views ----------
+  function show(v, keepScroll) {
+    view = v;
+    VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    each(document.querySelectorAll('.tab'), function (t) {
+      if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    $('qbar').hidden = v !== 'quiz';
+    if (!keepScroll) window.scrollTo(0, 0);
+    onScroll();
+    save();
+  }
+  var cur = null;
+  function onScroll() {
+    var now = '';
+    if (view === 'quiz') {
+      var edge = $('nav').getBoundingClientRect().bottom + 40;
+      each(document.querySelectorAll('.cat'), function (s) { if (s.getBoundingClientRect().top <= edge) now = s.id.slice(4); });
+    }
+    if (now !== cur) {
+      cur = now;
+      each(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-current', c.getAttribute('data-cat') === now ? 'true' : 'false'); });
+    }
+  }
+
+  // ---------- Events ----------
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || setTimeout)(function () { ticking = false; onScroll(); });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (VIEWS.indexOf(h) >= 0 && h !== view) show(h);
+  });
+  Object.keys(SLIDE).forEach(function (id) {
+    $(id).addEventListener('input', function () { X[id] = +this.value; drawTry(); save(); });
+  });
+  $('pk').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.getAttribute('data-k') === P.kind) return;
+    P.kind = b.getAttribute('data-k'); newPractice(); drawPractice(); save();
+  });
+  $('preset').addEventListener('click', function () { P.right = 0; P.total = 0; P.streak = 0; P.best = 0; drawPractice(); save(); });
+  $('pc').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'pnext' || b.id === 'pskip') {
+      newPractice(); drawPractice(); save();
+      var t = $('pc').getBoundingClientRect().top;
+      if (t < navH() || t > window.innerHeight * 0.6) scrollToEl($('pk'), false);
+    }
+    else if (b.id === 'phint') { P.hint = true; drawPractice(); save(); }
+    else if (b.hasAttribute('data-j')) answerPractice(+b.getAttribute('data-j'));
+  });
+  $('quiz').addEventListener('change', function (e) {
+    var t = e.target;
+    if (S.done || t.type !== 'radio') return;
+    var i = +t.name.slice(1);
+    S.ans[i] = +t.value;
+    var q = $('q' + i);
+    q.className = q.className.replace(' miss', '');
+    progress();
+    if (S.warn) showWarn();
+    save();
+  });
+  $('submit').addEventListener('click', submit);
+  $('warn').addEventListener('click', function (e) {
+    var b = e.target.closest('#goto');
+    if (b) scrollToEl($('q' + b.getAttribute('data-i')), true);
+  });
+  $('jump').addEventListener('click', function () { if (S.done) scrollToEl($('result'), false); else scrollToEl($('finish'), true); });
+  $('chips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) scrollToEl($('cat-' + c.getAttribute('data-cat')), false);
+  });
+  [['again', false], ['again2', false], ['fresh', true], ['fresh2', true]].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { resetQuiz(p[1]); });
+  });
+
+  // ---------- Start: restore what was saved (Home Screen apps on iOS 12 reload when reopened) ----------
+  function num(x, lo, hi, d) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi ? x : d; }
+  function start() {
+    var d = load(), x = d.x || {}, p = d.prac || {}, z = d.quiz || {}, pq = p.q || {};
+    Object.keys(SLIDE).forEach(function (id) { X[id] = num(x[id], SLIDE[id][0], SLIDE[id][1], SLIDE[id][2]); $(id).value = X[id]; });
+    if (typeof p.kind === 'string' && KBY.hasOwnProperty(p.kind)) P.kind = p.kind;
+    P.total = num(p.total, 0, 1e6, 0); P.right = num(p.right, 0, P.total, 0);
+    P.streak = num(p.streak, 0, P.total, 0); P.best = num(p.best, P.streak, P.total, P.streak);
+    if (KBY.hasOwnProperty(pq.c) && num(pq.t, 0, KBY[pq.c].make.length - 1, -1) >= 0 && num(pq.s, 1, 4294967295, 0) && (P.kind === 'ALL' || P.kind === pq.c)) {
+      P.q = { c: pq.c, t: pq.t, s: pq.s };
+      PQ = make(pq.c, pq.t, pq.s);
+      P.pick = num(p.pick, 0, PQ.opts.length - 1, -1); P.hint = p.hint === true;
+    } else newPractice();
+    BEST = num(d.best, 0, 50, -1);
+    var ans = {}, seed = num(z.seed, 1, 4294967295, 0) || newSeed();
+    Q = gen(seed);
+    if (z.ans && typeof z.ans === 'object') Q.forEach(function (q, i) { var v = num(z.ans[i], 0, q.opts.length - 1, -1); if (v >= 0) ans[i] = v; });
+    S = { seed: seed, ans: ans, done: z.done === true, warn: false };
+
+    drawLearn(); drawTry(); drawPractice(); drawQuiz();
+    var h = location.hash.slice(1);
+    show(VIEWS.indexOf(h) >= 0 ? h : (VIEWS.indexOf(d.tab) >= 0 ? d.tab : 'learn'), true);
+  }
+  start();
+})();
+</script>
+</body>
+</html>
