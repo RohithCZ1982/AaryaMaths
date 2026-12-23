@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calligraphy</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Calligraphy">
+<meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
+:root{--trace:#d5d8e2;--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cA:#2f5fd0;--cF:#c85f00;--cD:#08848f;--cY:#7a3fc4;--cR:#b8326e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trace:#3b4254;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}}
+:root[data-theme=dark]{--trace:#3b4254;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.ask,.big,.score b{font-family:"Baloo 2",Nunito,-apple-system,sans-serif;line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;border:0;border-radius:12px;min-height:48px;padding:12px 22px;font-weight:800;font-size:17px;line-height:24px;background:var(--ink);color:var(--bg);text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);padding:20px 0 6px}
+.hero h1{font-size:36px;margin:0;font-weight:800}
+.home{display:inline-block;min-height:44px;padding:10px 0;color:var(--ink);font-weight:800;line-height:24px}
+.hero p{margin:4px 0 0;font-size:17px;max-width:62ch}
+@media (min-width:700px){.hero h1{font-size:48px}.hero{padding-top:28px}}
+.nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--sun);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;padding-top:10px;padding-bottom:8px}
+.tab{display:block;min-height:50px;padding:7px 6px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;text-align:center;font-weight:800;font-size:18px;line-height:1.2}
+.tab small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tab[aria-current=page] small{color:inherit;opacity:.8}
+@media (max-width:599px){.tab{min-height:44px;padding:10px 4px}.tab small{display:none}}
+.ruler{height:16px;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 2px,transparent 2px,transparent 100px) 0 100%/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1.5px,transparent 1.5px,transparent 50px) 0 100%/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 10px) 0 100%/100% 6px no-repeat}
+</style>
+<style>
+.topic{margin-top:30px}
+.topic h2{font-size:32px;margin:0 0 12px;color:var(--c)}
+.topic h2 small{font:600 15px/1.3 Nunito,sans-serif;color:var(--mute);margin-left:8px;}
+.tgrid{display:grid;grid-gap:16px;gap:16px}
+@media (min-width:860px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic h3{font-size:22px;margin:0 0 12px}
+.topic h3+h3,.card .ex+h3{margin-top:18px}
+.feel{margin:0;padding-left:20px}
+.feel li{margin:4px 0}
+.lead{margin:0 0 12px}
+.next{text-align:center;padding-top:30px;padding-bottom:48px}
+.feel+h3{margin-top:18px}
+.feel+.gal{margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));grid-gap:10px;gap:10px;margin:0 0 18px}
+.gal figure{margin:0;padding:10px 8px;background:var(--soft);border-radius:12px;text-align:center}
+.gal figcaption{margin-top:6px;font-size:13px;line-height:1.3;color:var(--mute)}
+.gal b{display:block;font-size:16px;color:var(--ink)}
+.fig{display:block;width:100%;height:96px}
+.words .fig{height:130px;margin-bottom:14px}
+.fig .ink path{fill:var(--c)}
+.ln{fill:none;stroke:var(--mute);stroke-width:1;opacity:.45}
+.ln.dash{stroke-dasharray:6 6}
+.ln.base{stroke:var(--acc);stroke-width:1.5;opacity:.9}
+.pwrap{max-width:860px;padding-top:22px;padding-bottom:40px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;gap:6px}
+@media (min-width:760px){.levels{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.levels button{min-height:54px;padding:4px;border:2px solid var(--c);border-radius:14px;background:var(--card);font-weight:800;font-size:15px;line-height:1.2}
+.levels small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.levels button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.levels button[aria-pressed=true] small{color:inherit}
+#ownbox{margin-top:14px}
+#ownbox label,label[for=which]{display:block;font-weight:800;margin-bottom:6px}
+#own,#which{display:block;width:100%;height:54px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px;font-weight:700;-webkit-appearance:none}
+#which{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%237a8194' stroke-width='3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px 18px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));grid-gap:6px;gap:6px;margin-top:14px}
+.picks.long{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.picks button{min-height:50px;padding:4px 2px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:800;font-size:18px;line-height:1.1}
+.picks.long button{font-size:15px}
+.picks small{display:block;margin-top:2px;font-size:11px;letter-spacing:1px;color:var(--warn)}
+.picks button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.picks button[aria-pressed=true] small{color:inherit}
+#padcard{margin-top:14px}
+#padcard h2,#v-print .card h2{margin:0 0 4px;font-size:28px}
+#padbox{border:2px solid var(--line);border-radius:14px;overflow:hidden}
+#pad{display:block;width:100%;background:var(--bg);cursor:crosshair;-ms-touch-action:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;margin-top:12px}
+.tools button{min-height:48px;border:0;border-radius:12px;background:var(--soft);font-weight:800;font-size:16px}
+.tools button:disabled{opacity:.45;cursor:default}
+.opts{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin-top:12px}
+.inks{margin-right:20px;white-space:nowrap}
+.inks button{width:40px;height:40px;margin:0 6px 0 0;padding:0;border:4px solid var(--card);border-radius:99px;box-shadow:0 0 0 2px var(--line)}
+.inks button[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.tick{min-height:44px;padding:10px 0;font-weight:700}
+.tick input{width:20px;height:20px;vertical-align:-4px}
+.pfb{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.45}
+.pfb.right{background:var(--okbg)}
+.pfb.hint{background:var(--soft)}
+.stars{color:var(--warn);font-size:22px;letter-spacing:2px}
+.pacts{margin-top:14px;text-align:right}
+.pacts .btn{margin-left:8px}
+.small{margin:14px 0 0;font-size:15px;color:var(--mute)}
+#sheet{margin-bottom:48px;padding:20px;background:#fff;color:#1b1d29;border:2px solid var(--line);border-radius:8px}
+#sheet h2{margin:0;font-size:24px}
+#sheet p{margin:4px 0 10px;font-size:14px}
+.prow{display:block;width:100%;margin:0 0 8px;page-break-inside:avoid;break-inside:avoid}
+#sheet .ln{stroke:#8a90a0;opacity:.7}
+#sheet .ln.base{stroke:#2f5fd0;opacity:1}
+.dark path{fill:#1b1d29}
+.pale path{fill:#d3d6df}
+@media print{
+@page{size:A4;margin:12mm}
+.hero,.nav,.noprint{display:none!important}
+body{background:#fff}
+.wrap{max-width:none;padding:0}
+#sheet{margin:0;padding:0;border:0}
+.prow{margin-bottom:2mm}
+#sheet h2{font-size:18px}
+#sheet p{margin:1mm 0 2mm;font-size:12px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <a class="home" href="index.html">← All topics</a>
+    <h1>Calligraphy</h1>
+    <p>Learn brush pen writing step by step: <b>strokes</b>, then <b>letters</b>, then <b>words</b>.</p>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap tabs">
+    <a class="tab" href="#learn" data-v="learn">Learn<small>Pen and letters</small></a>
+    <a class="tab" href="#practice" data-v="practice">Practice<small>Trace on screen</small></a>
+    <a class="tab" href="#print" data-v="print">Print<small>For your brush pen</small></a>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</nav>
+
+<main>
+<section class="view" id="v-learn">
+  <div class="wrap" id="topics"></div>
+  <div class="wrap next"><a class="btn" href="#practice">Start tracing →</a></div>
+</section>
+
+<section class="view" id="v-practice" hidden>
+  <div class="wrap pwrap">
+    <div class="levels" id="levels"></div>
+    <div id="ownbox" hidden>
+      <label for="own">Type a name or word (letters only)</label>
+      <input id="own" type="text" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="picks" id="picks"></div>
+    <div class="card" id="padcard">
+      <h2 id="what"></h2>
+      <p class="lead" id="tip"></p>
+      <div id="padbox"><canvas id="pad" role="img" aria-label="Tracing pad. Draw over the grey shape."></canvas></div>
+      <div class="tools">
+        <button type="button" id="showme">Show me</button>
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="wipe">Clear</button>
+      </div>
+      <div class="opts">
+        <div class="inks" id="inks" role="group" aria-label="Ink colour"></div>
+        <label class="tick"><input type="checkbox" id="guide" checked> Show the grey shape</label>
+      </div>
+      <p class="pfb hint" id="note" aria-live="polite" hidden></p>
+      <div class="pacts"><button class="btn alt" id="check" type="button">Check</button><button class="btn" id="nextone" type="button">Next →</button></div>
+    </div>
+    <p class="small">On this screen, the line gets thick by itself when you go down. With a real brush pen, you make it thick by pressing.</p>
+  </div>
+</section>
+
+<section class="view" id="v-print" hidden>
+  <div class="wrap pwrap noprint">
+    <div class="card">
+      <h2>Make a practice sheet</h2>
+      <label for="which">Choose a sheet</label>
+      <select id="which"></select>
+      <div class="pacts"><button class="btn" id="doprint" type="button">Print</button></div>
+      <p class="small">Use A4 paper. If nothing happens on an iPad, open this page in Safari, tap Share, then Print.</p>
+    </div>
+  </div>
+  <div class="wrap"><div id="sheet"></div></div>
+</section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Plain ES5 on purpose: this page must run in Safari 12 (iOS 12.5.8), which has touch events but no pointer events.
+
+  // ---------- Letter shapes ----------
+  // Each stroke is the path of the pen tip, in the order you write it. Writing line = 0, small letters reach 100,
+  // tall letters 200, tails -100. The slant and the thick and thin lines are added when it is drawn.
+  // Small letters: s = strokes, end = [x, y, direction x, y] where the joining line leaves, w = distance to the next letter,
+  // on = the stroke the joining line carries on from (-1: a new light stroke), at = where a joining line arrives.
+  var OVAL = 'M54 76 C46 106 0 108 0 48 C0 -12 42 -12 56 60', LOOP = 'M0 45 C30 80 44 130 42 165 C40 198 18 200 16 160 ';
+  var TAIL = 'M56 100 L56 -60 C56 -104 10 -100 14 -66 C17 -40 40 -16 62 2', STEM = 'M56 100 L56 28 C56 8 62 0 74 0', CUP = 'M2 100 L2 40 C2 14 10 0 24 0 C40 0 50 24 54 56';
+  var SMALL = {
+    a: { s: [OVAL, STEM], end: [74, 0, 1, 0], on: 1, w: 100 },
+    b: { s: [LOOP + 'L16 30 C16 8 28 0 38 0 C56 0 64 26 62 52 C60 78 52 92 40 96 C46 82 60 78 72 82'], end: [72, 82, 1, 0.2], on: 0, w: 96, at: [0, 45] },
+    c: { s: ['M52 80 C44 106 0 108 0 48 C0 18 12 0 34 0'], end: [34, 0, 1, 0], on: 0, w: 66 },
+    d: { s: [OVAL, 'M56 195 L56 28 C56 8 62 0 74 0'], end: [74, 0, 1, 0], on: 1, w: 100 },
+    e: { s: ['M0 45 C34 52 50 68 46 86 C42 106 2 108 2 48 C2 16 14 0 36 0'], end: [36, 0, 1, 0], on: 0, w: 68, at: [0, 45] },
+    f: { s: [LOOP + 'L16 -60 C16 -100 42 -98 42 -60 C42 -30 32 -8 18 2'], end: [18, 2, 1, 0.1], on: 0, w: 58, at: [0, 45] },
+    g: { s: [OVAL, TAIL], end: [62, 2, 1, 0.8], on: 1, w: 94 },
+    h: { s: [LOOP + 'L16 0', 'M16 40 C24 80 40 102 54 100 C68 98 70 84 70 70 L70 28 C70 8 76 0 88 0'], end: [88, 0, 1, 0], on: 1, w: 114, at: [0, 45] },
+    i: { s: ['M4 100 L4 28 C4 8 10 0 22 0', 'M6 146 L5 134'], end: [22, 0, 1, 0], on: 0, w: 48 },
+    j: { s: ['M22 100 L22 -60 C22 -104 -24 -100 -20 -66 C-17 -40 6 -16 28 2', 'M24 146 L23 134'], end: [28, 2, 1, 0.8], on: 0, w: 60, at: [20, 60] },
+    k: { s: [LOOP + 'L16 0', 'M16 38 C26 84 62 112 62 82 C62 58 40 48 22 50 C44 48 48 36 53 22 C58 6 66 0 78 0'], end: [78, 0, 1, 0], on: 1, w: 104, at: [0, 45] },
+    l: { s: [LOOP + 'L16 28 C16 8 22 0 34 0'], end: [34, 0, 1, 0], on: 0, w: 60, at: [0, 45] },
+    m: { s: ['M2 100 L2 0', 'M2 40 C10 80 26 102 38 100 C50 98 50 84 50 70 L50 0', 'M50 40 C58 80 74 102 86 100 C98 98 98 84 98 70 L98 28 C98 8 104 0 116 0'], end: [116, 0, 1, 0], on: 2, w: 142 },
+    n: { s: ['M2 100 L2 0', 'M2 40 C10 80 28 102 42 100 C56 98 56 84 56 70 L56 28 C56 8 62 0 74 0'], end: [74, 0, 1, 0], on: 1, w: 100 },
+    o: { s: ['M34 100 C10 100 0 76 0 48 C0 20 10 0 30 0 C50 0 60 22 60 50 C60 78 52 100 34 100 C38 84 54 78 68 82'], end: [68, 82, 1, 0.2], on: 0, w: 92 },
+    p: { s: ['M2 100 L2 -95', 'M2 40 C12 84 28 102 42 98 C60 92 62 70 62 50 C62 16 48 0 32 0 C18 0 8 8 2 18'], end: [34, 0, 1, 0], on: -1, w: 92 },
+    q: { s: [OVAL, 'M56 100 L56 -60 C56 -98 82 -96 80 -62 C78 -36 68 -14 58 0'], end: [58, 0, 1, 0.1], on: 1, w: 98 },
+    r: { s: ['M0 45 C6 70 12 96 18 108 C22 92 34 88 44 90 C52 90 50 78 50 66 L50 28 C50 8 56 0 68 0'], end: [68, 0, 1, 0], on: 0, w: 94, at: [0, 45] },
+    s: { s: ['M0 45 C14 62 26 86 32 108 C34 78 54 60 54 32 C54 8 34 -4 14 4 C8 8 6 14 8 20'], end: [34, 0, 1, 0], on: -1, w: 80, at: [0, 45] },
+    t: { s: ['M6 160 L6 28 C6 8 12 0 24 0', 'M-14 108 L32 108'], end: [24, 0, 1, 0], on: 0, w: 52 },
+    u: { s: [CUP, STEM], end: [74, 0, 1, 0], on: 1, w: 100 },
+    v: { s: ['M2 100 L24 0 C34 30 48 70 50 100 C54 86 64 80 76 84'], end: [76, 84, 1, 0.2], on: 0, w: 98 },
+    w: { s: ['M2 100 L2 40 C2 14 10 0 22 0 C36 0 46 24 50 56', 'M52 100 L52 40 C52 14 60 0 72 0 C90 0 100 50 96 98 C100 84 110 80 122 84'], end: [122, 84, 1, 0.2], on: 1, w: 144 },
+    x: { s: ['M4 92 C20 106 26 90 32 56 C38 20 44 0 62 0', 'M4 2 C20 20 44 84 62 98'], end: [62, 0, 1, 0], on: 0, w: 88 },
+    y: { s: [CUP, TAIL], end: [62, 2, 1, 0.8], on: 1, w: 94 },
+    z: { s: ['M4 86 C18 104 34 90 54 97 C42 64 18 26 4 3 C20 14 36 -4 56 3'], end: [56, 3, 1, 0.3], on: 0, w: 84 }
+  };
+  var POST = 'M10 188 L10 0', ROUND = 'M62 190 C18 190 0 146 0 96 C0 40 22 0 60 0 C100 0 120 44 120 96 C120 148 100 190 62 190';
+  var BIG = {
+    A: [['M0 0 C22 50 46 130 56 188', 'M56 188 L96 0', 'M20 64 L84 64'], 114],
+    B: [[POST, 'M10 176 C40 200 86 194 84 148 C82 114 50 102 30 102 C64 104 96 92 96 52 C96 8 50 -8 10 4'], 116],
+    C: [['M94 152 C84 196 0 206 0 94 C0 -14 70 -14 98 34'], 112],
+    D: [[POST, 'M10 184 C70 200 114 160 114 96 C114 30 70 -8 10 2'], 134],
+    E: [['M84 160 C74 196 14 200 16 146 C18 112 44 104 62 104 C30 106 4 88 4 48 C4 -10 66 -12 88 30'], 104],
+    F: [['M34 184 L34 0', 'M0 174 C30 196 70 176 108 192', 'M10 100 L78 100'], 94],
+    G: [['M94 152 C84 196 0 206 0 94 C0 -8 66 -14 88 62', 'M52 84 L104 84', 'M92 84 L92 -4'], 120],
+    H: [[POST, 'M92 188 L92 0', 'M-6 96 L108 96'], 116],
+    I: [['M24 188 L24 0', 'M0 186 C16 194 32 180 50 190', 'M-2 2 C16 10 32 -6 50 4'], 64],
+    J: [['M64 186 L64 40 C64 -14 4 -14 2 36', 'M34 182 C54 194 74 180 96 190'], 96],
+    K: [[POST, 'M10 80 C40 106 74 146 92 188', 'M36 104 C56 80 72 26 104 0'], 114],
+    L: [['M14 188 L14 4', 'M14 4 C40 18 62 -10 94 10'], 104],
+    M: [['M8 0 C14 60 20 130 24 188', 'M24 188 L66 40', 'M66 40 C82 90 98 140 112 188', 'M112 188 L120 0'], 140],
+    N: [['M8 0 C10 60 14 130 16 188', 'M16 188 L96 0', 'M96 0 C98 60 102 130 104 188'], 122],
+    O: [[ROUND], 136],
+    P: [[POST, 'M10 176 C44 200 94 192 92 140 C90 96 46 84 10 92'], 98],
+    Q: [[ROUND, 'M68 44 C84 20 104 0 130 -12'], 140],
+    R: [[POST, 'M10 176 C44 200 90 192 88 146 C86 106 48 94 10 98', 'M40 98 C60 70 74 22 106 0'], 116],
+    S: [['M84 156 C76 200 10 202 12 148 C14 104 92 96 90 46 C88 -12 8 -14 2 36'], 106],
+    T: [['M0 176 C30 198 70 174 110 192', 'M54 184 L54 0'], 92],
+    U: [['M10 188 L10 60 C10 18 28 0 50 0 C78 0 94 40 96 100', 'M98 188 L98 0'], 118],
+    V: [['M0 188 L46 0', 'M46 0 C60 60 80 130 96 188'], 96],
+    W: [['M0 188 L34 0', 'M34 0 C44 50 54 100 66 150', 'M66 150 L96 0', 'M96 0 C108 60 124 130 134 188'], 132],
+    X: [['M6 188 C30 150 66 40 100 0', 'M0 0 C34 50 66 140 98 188'], 108],
+    Y: [['M4 188 L50 94', 'M50 94 C66 124 82 160 96 188', 'M50 94 L50 0'], 90],
+    Z: [['M4 178 C34 198 62 180 98 190', 'M98 190 L6 4', 'M6 4 C36 20 66 -8 100 8'], 110]
+  };
+  var BASIC = [
+    { id: 'up', name: 'Upstroke', tip: 'Go up with almost no pressure.', s: ['M0 0 C16 24 40 70 48 100'] },
+    { id: 'down', name: 'Downstroke', tip: 'Press down and pull straight towards you.', s: ['M10 100 L10 0'] },
+    { id: 'under', name: 'Underturn', tip: 'Press going down, let go in the curve, light going up. Think of a cup.', s: ['M0 100 L0 40 C0 12 10 0 24 0 C42 0 52 50 54 100'] },
+    { id: 'over', name: 'Overturn', tip: 'Light going up, then press after the curve. Think of a hill.', s: ['M0 0 C4 60 16 100 32 100 C50 100 54 84 54 60 L54 0'] },
+    { id: 'wave', name: 'Compound curve', tip: 'A hill, then a cup, without stopping.', s: ['M0 0 C4 60 14 100 30 100 C46 100 48 84 48 60 L48 40 C48 12 58 0 72 0 C90 0 98 50 100 100'] },
+    { id: 'oval', name: 'Oval', tip: 'Start near the top right and go left. Press on the left side.', s: ['M52 84 C44 104 0 106 0 48 C0 -14 60 -14 60 52 C60 72 58 80 50 86'] },
+    { id: 'loopup', name: 'Tall loop', tip: 'Light all the way up, curve over, then press straight down.', s: [LOOP + 'L16 0'] },
+    { id: 'loopdown', name: 'Tail loop', tip: 'Press going down, curve left, then light going up.', s: ['M46 100 L46 -60 C46 -104 0 -100 4 -66 C7 -40 30 -16 60 8'] }
+  ];
+  var FAMILIES = [['Cups', 'iutwvy', 'These start with a downstroke and turn up at the bottom.'], ['Hills', 'nmrhpk', 'These have a light line up and over, then a downstroke.'], ['Ovals', 'oacdgqe', 'These start with an oval that goes to the left.'],
+    ['Loops', 'lbfj', 'These have a tall loop or a tail.'], ['Curvy ones', 'sxz', 'Take these slowly.']];
+  var PAIRS = ['in', 'an', 'he', 'at', 'me', 'll', 'is', 'on', 'we', 'or', 'th', 'ay'];
+  var WORDS = ['sun', 'hat', 'mum', 'joy', 'love', 'star', 'home', 'smile', 'hello', 'dream', 'happy', 'India', 'Diwali', 'Thank you'];
+
+  // ---------- Helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function n1(x) { return Math.round(x * 10) / 10; }
+  var SLANT = 0.22, THIN = 4, THICK = 17;
+
+  // Pen paths to evenly spaced points: [x, y, width]. J marks the start of a joining line, which is always light
+  function trace(d, dx) {
+    var t = d.match(/[MLCJ]|-?[\d.]+/g), i = 0, raw = [], x = 0, y = 0, light = 0;
+    function num() { return +t[i++]; }
+    function add(px, py) { raw.push([px + dx + py * SLANT, py, light]); }
+    while (i < t.length) {
+      var c = t[i++], k, n;
+      if (c === 'J') light = 1;
+      else if (c === 'M') { x = num(); y = num(); add(x, y); }
+      else if (c === 'L') { var lx = num(), ly = num(); n = 12; for (k = 1; k <= n; k++) add(x + (lx - x) * k / n, y + (ly - y) * k / n); x = lx; y = ly; }
+      else {
+        var a = num(), b = num(), e = num(), f = num(), gx = num(), gy = num();
+        for (k = 1; k <= 24; k++) { var u = k / 24, v = 1 - u; add(v * v * v * x + 3 * v * v * u * a + 3 * v * u * u * e + u * u * u * gx, v * v * v * y + 3 * v * v * u * b + 3 * v * u * u * f + u * u * u * gy); }
+        x = gx; y = gy;
+      }
+    }
+    return weigh(even(raw, 3));
+  }
+  function even(raw, step) {
+    var out = [raw[0].slice()], left = step;
+    for (var i = 1; i < raw.length; i++) {
+      var a = raw[i - 1], b = raw[i], len = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])), at = left;
+      while (at <= len) { out.push([a[0] + (b[0] - a[0]) * at / len, a[1] + (b[1] - a[1]) * at / len, b[2]]); at += step; }
+      left = at - len;
+    }
+    var z = raw[raw.length - 1], l = out[out.length - 1];
+    if (Math.abs(z[0] - l[0]) + Math.abs(z[1] - l[1]) > 0.5) out.push(z.slice());
+    return out;
+  }
+  // The brush pen rule: thick when the pen moves down, thin when it moves up or across
+  function weightOf(dx, dy) {
+    var len = Math.sqrt(dx * dx + dy * dy) || 1, t = (-dy / len - 0.3) / 0.6;
+    t = Math.max(0, Math.min(1, t));
+    return THIN + (THICK - THIN) * t * t * (3 - 2 * t);
+  }
+  function weigh(p) {
+    var w = p.map(function (q, i) { var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; return q[2] ? THIN : weightOf(b[0] - a[0], b[1] - a[1]); });
+    return p.map(function (q, i) { // soften, so the line swells and thins gently
+      var s = 0, n = 0;
+      for (var k = Math.max(0, i - 4); k <= Math.min(p.length - 1, i + 4); k++) { s += w[k]; n++; }
+      return [q[0], q[1], s / n];
+    });
+  }
+
+  // Letters side by side, with joining lines between small letters
+  function layout(word) {
+    var x = 0, out = [], chars = word.split('');
+    chars.forEach(function (ch, i) {
+      if (ch === ' ') { x += 60; return; }
+      if (BIG[ch]) { BIG[ch][0].forEach(function (d) { out.push(trace(d, x)); }); x += BIG[ch][1] + (chars[i + 1] === 'j' ? 10 : 0); return; }
+      var g = SMALL[ch], next = SMALL[chars[i + 1]], at = next ? next.at || [0, 56] : [-2, 52], e = g.end, high = e[1] > 50;
+      var dip = high && next && next.at, w = g.w + (dip ? 16 : 0); // from a high join down to a letter that starts lower
+      var tx = w + at[0], ty = dip ? at[1] : high ? next ? 84 : 92 : at[1], span = tx - e[0];
+      var join = 'J C' + [e[0] + e[2] * span * 0.5, dip ? e[1] - 22 : e[1] + e[3] * span * 0.5, tx - span * (dip ? 0.45 : 0.25), dip ? ty - 6 : high ? ty - 4 : ty - 30, tx, ty].join(' ');
+      g.s.forEach(function (d, k) { out.push(trace(k === g.on ? d + ' ' + join : d, x)); });
+      if (g.on < 0) out.push(trace('M' + e[0] + ' ' + e[1] + ' ' + join, x));
+      x += w;
+    });
+    return out;
+  }
+  function bounds(strokes) {
+    var a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    strokes.forEach(function (s) { s.forEach(function (p) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }); });
+    return { l: a - 12, r: b + 12, low: c, top: d };
+  }
+  // One closed outline round a stroke, for pictures and printing
+  function outline(p) {
+    var L = [], R = [];
+    p.forEach(function (q, i) {
+      var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1, h = q[2] / 2;
+      L.push(n1(q[0] - dy / len * h) + ' ' + n1(-(q[1] + dx / len * h)));
+      R.unshift(n1(q[0] + dy / len * h) + ' ' + n1(-(q[1] - dx / len * h)));
+    });
+    var z = p[p.length - 1], o = p[0];
+    function dot(q) { var h = n1(q[2] / 2); return 'M' + n1(q[0] - h) + ' ' + n1(-q[1]) + 'a' + h + ' ' + h + ' 0 1 0 ' + 2 * h + ' 0a' + h + ' ' + h + ' 0 1 0 ' + -2 * h + ' 0z'; }
+    return '<path d="M' + L.concat(R).join('L') + 'z"/><path d="' + dot(o) + dot(z) + '"/>';
+  }
+  function ink(strokes, cls) { return '<g class="' + cls + '">' + strokes.map(outline).join('') + '</g>'; }
+  function rules(l, r, low, top) {
+    return [[200, 'ln'], [100, 'ln dash'], [0, 'ln base'], [-100, 'ln']].filter(function (q) { return q[0] <= top && q[0] >= low; }).map(function (q) { return '<path class="' + q[1] + '" d="M' + n1(l) + ' ' + -q[0] + 'H' + n1(r) + '"/>'; }).join('');
+  }
+  function figure(strokes, label) {
+    var b = bounds(strokes), low = Math.min(-14, b.low - 14), top = Math.max(114, b.top + 14), pad = 14;
+    return '<svg class="fig" viewBox="' + [n1(b.l - pad), n1(-top), n1(b.r - b.l + 2 * pad), n1(top - low)].join(' ') + '" role="img" aria-label="' + label + '">' + rules(b.l - pad, b.r + pad, low, top) + ink(strokes, 'ink') + '</svg>';
+  }
+
+  // ---------- Levels ----------
+  function letters(s) { return s.split('').map(function (c) { return { id: c, name: c, s: layout(c) }; }); }
+  function wordsOf(a) { return a.map(function (w) { return { id: w, name: w, word: true }; }); }
+  var LEVELS = [
+    { id: 'strokes', name: 'Strokes', sub: 'start here', items: BASIC.map(function (b) { return { id: b.id, name: b.name, tip: b.tip, s: b.s.map(function (d) { return trace(d, 0); }) }; }) },
+    { id: 'small', name: 'Small letters', sub: 'a to z', items: [] },
+    { id: 'big', name: 'Capitals', sub: 'A to Z', items: letters('ABCDEFGHIJKLMNOPQRSTUVWXYZ') },
+    { id: 'pairs', name: 'Joining', sub: 'two letters', items: wordsOf(PAIRS) },
+    { id: 'words', name: 'Words', sub: 'short to long', items: wordsOf(WORDS) },
+    { id: 'own', name: 'Your word', sub: 'type a name', items: [] }
+  ];
+  FAMILIES.forEach(function (f) { letters(f[1]).forEach(function (l) { l.tip = f[0] + '. ' + f[2]; LEVELS[1].items.push(l); }); });
+  LEVELS[2].items.forEach(function (l) { l.tip = 'Lift the pen between strokes. Follow the numbers.'; });
+  function level() { return LEVELS.filter(function (l) { return l.id === S.level; })[0]; }
+  function cleanWord(s) { return s.replace(/[^A-Za-z ]/g, '').replace(/ +/g, ' ').replace(/^ /, '').slice(0, 14); }
+  function own() { return cleanWord(S.own).replace(/ $/, ''); }
+  function items() {
+    if (S.level !== 'own') return level().items;
+    return own() ? [{ id: own(), name: own(), word: true }] : [];
+  }
+  function item() { var a = items(); return a[Math.min(S.at, a.length - 1)]; }
+  function strokesOf(it) { if (!it.s) it.s = layout(it.name); return it.s; }
+
+  // ---------- State ----------
+  var KEY = 'calligraphy-v1', VIEWS = ['learn', 'practice', 'print'];
+  var INKS = [['--ink', 'Black'], ['--cA', 'Blue'], ['--cR', 'Pink'], ['--cD', 'Teal'], ['--cY', 'Purple']];
+  var view = 'learn';
+  var S = { level: 'strokes', at: 0, own: 'Aarya', ink: 0, guide: true, stars: {}, sheet: 'strokes' };
+  var mine = [], live = null, playing = 0;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, tab: view, s: S })); } catch (e) { /* private mode or blocked: carry on */ } }
+  function load() { try { var d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' && d.v === 1 ? d : {}; } catch (e) { return {}; } }
+
+  // ---------- Learn ----------
+  function gal(a) { return '<div class="gal">' + a.map(function (i) { return '<figure>' + i[0] + '<figcaption><b>' + i[1] + '</b>' + (i[2] || '') + '</figcaption></figure>'; }).join('') + '</div>'; }
+  function lst(a) { return '<ul class="feel"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  function lesson(c, title, sub, left, right) {
+    return '<section class="topic" style="--c:var(--c' + c + ')"><h2>' + title + '<small>' + sub + '</small></h2><div class="tgrid"><div class="card">' + left + '</div><div class="card">' + right + '</div></div></section>';
+  }
+  function wide(c, title, sub, body) { return '<section class="topic" style="--c:var(--c' + c + ')"><h2>' + title + '<small>' + sub + '</small></h2><div class="card">' + body + '</div></section>'; }
+  function drawLearn() {
+    var B = LEVELS[0].items, fam = FAMILIES.map(function (f) {
+      return '<h3>' + f[0] + '</h3><p class="lead">' + f[2] + '</p>' + gal(letters(f[1]).map(function (l) { return [figure(l.s, 'Letter ' + l.name), l.name]; }));
+    }).join('');
+    $('topics').innerHTML =
+      lesson('A', 'Get ready', 'pen, paper, hand',
+        '<h3>What you need</h3>' + lst(['<b>A brush pen</b> with a small, firm tip. It is easiest to control.', '<b>Smooth paper</b>. Rough paper wears out the tip.', '<b>Lines</b> to write on. Use the Print page to make a sheet.']) +
+        '<h3>How to hold it</h3>' + lst(['Hold the pen on a slant, not straight up.', 'Do not hold too close to the tip.', 'Let the side of the tip touch the paper, not only the point.', 'Move your whole arm a little, not only your fingers.']),
+        '<h3>The golden rule</h3>' + gal([[figure(B[1].s, 'Thick downstroke'), 'Going down', 'press: thick line'], [figure(B[0].s, 'Thin upstroke'), 'Going up', 'light: thin line']]) +
+        '<h3>Good habits</h3>' + lst(['Go slowly. Calligraphy is drawing, not fast writing.', 'Lift the pen after each stroke, then start the next.', 'Keep all letters leaning the same way.', 'Put the cap back on when you stop.'])) +
+      wide('F', '1. Basic strokes', 'letters are made from these', gal(B.map(function (b) { return [figure(b.s, b.name), b.name, b.tip]; }))) +
+      wide('D', '2. Small letters', 'grouped by shape', fam) +
+      wide('Y', '3. Capitals', 'no joining needed', '<p class="lead">Capitals stand tall, up to the top line. The next letter can start close beside them.</p>' + gal(LEVELS[2].items.map(function (l) { return [figure(l.s, 'Capital ' + l.name), l.name]; }))) +
+      lesson('R', '4. Joining into words', 'two letters, then more',
+        '<h3>How letters join</h3>' + lst(['The light line at the end of one letter runs up into the next.', 'After <b>b, o, v and w</b>, the join starts near the top.', 'You can still lift the pen between strokes.', 'Leave the same space between all the letters.', 'Add dots and crosses last.']) + gal([[figure(layout('in'), 'in, joined'), 'in', 'low join'], [figure(layout('on'), 'on, joined'), 'on', 'high join']]),
+        '<h3>Words to try</h3><div class="words">' + ['love', 'hello', 'India'].map(function (w) { return figure(layout(w), w); }).join('') + '</div>');
+  }
+
+  // ---------- Tracing pad ----------
+  var pad = $('pad'), ctx = pad.getContext('2d'), M = { k: 1, x: 0, y: 0, w: 0, h: 0 };
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).replace(/^\s+|\s+$/g, '') || '#000'; }
+  function size() {
+    var box = $('padbox'), w = box.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2), it = item();
+    if (!w || !it) return;
+    var b = bounds(strokesOf(it)), h = Math.round(Math.max(230, Math.min(380, w * 0.62, window.innerHeight * 0.55)));
+    pad.width = Math.round(w * dpr); pad.height = Math.round(h * dpr); pad.style.height = h + 'px';
+    // Keep all four lines in view, and fit the whole word
+    M.k = Math.min(h / 340, (w - 32) / (b.r - b.l)); M.w = w; M.h = h; M.dpr = dpr;
+    M.x = (w - (b.l + b.r) * M.k) / 2; M.y = h / 2 + 50 * M.k;
+  }
+  function X(x) { return M.x + x * M.k; }
+  function Y(y) { return M.y - y * M.k; }
+  function brush(p, from, to) {
+    for (var i = Math.max(1, from); i < to; i++) {
+      var a = p[i - 1], b = p[i];
+      ctx.lineWidth = Math.max(1, (a[2] + b[2]) / 2 * M.k);
+      ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke();
+    }
+    if (p.length === 1 && to) { ctx.beginPath(); ctx.arc(X(p[0][0]), Y(p[0][1]), p[0][2] / 2 * M.k, 0, 7); ctx.fill(); }
+  }
+  function colour(c) { ctx.strokeStyle = c; ctx.fillStyle = c; }
+  function drawPad(show) { // show: how many points of the example to ink in, or nothing
+    var it = item();
+    if (!it || !M.w) return;
+    var st = strokesOf(it);
+    ctx.setTransform(M.dpr, 0, 0, M.dpr, 0, 0);
+    ctx.clearRect(0, 0, M.w, M.h);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    [200, 100, 0, -100].forEach(function (y) {
+      colour(css(y === 0 ? '--acc' : '--mute')); ctx.globalAlpha = y === 0 ? 0.9 : 0.4; ctx.lineWidth = y === 0 ? 1.5 : 1;
+      if (ctx.setLineDash) ctx.setLineDash(y === 100 ? [6, 6] : []);
+      ctx.beginPath(); ctx.moveTo(8, Y(y)); ctx.lineTo(M.w - 8, Y(y)); ctx.stroke();
+    });
+    if (ctx.setLineDash) ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+    if (S.guide || show !== undefined) { colour(css('--trace')); st.forEach(function (s) { brush(s, 0, s.length); }); }
+    colour(css(INKS[S.ink][0]));
+    if (show !== undefined) { var left = show; st.forEach(function (s) { brush(s, 0, Math.max(0, Math.min(s.length, left))); left -= s.length; }); }
+    else mine.forEach(function (s) { brush(s, 0, s.length); });
+    if (S.guide && !it.word && show === undefined) st.forEach(function (s, i) { // numbered starting points, for the strokes still to do
+      if (i < mine.length) return;
+      var x = X(s[0][0]), y = Y(s[0][1]);
+      // Two strokes can start close together, so move later numbers aside
+      for (var j = 0; j < i; j++) if (Math.abs(X(st[j][0][0]) - x) < 20 && Math.abs(Y(st[j][0][1]) - y) < 20) x += 22;
+      colour(css('--bad')); ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fill();
+      colour(css('--bg')); ctx.font = '700 13px Nunito,-apple-system,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i + 1, x, y + 0.5);
+    });
+  }
+  function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; $('showme').textContent = 'Show me'; } }
+  function play() {
+    if (playing) { stop(); drawPad(); return; }
+    var st = strokesOf(item()), total = 0, ends = [], n = 0, wait = 0, last = 0;
+    st.forEach(function (s) { total += s.length; ends.push(total); });
+    quiet(); $('showme').textContent = 'Stop';
+    function tick(t) {
+      var gone = last ? Math.min(60, t - last) : 16; last = t;
+      if (wait > 0) wait -= gone;
+      else {
+        var before = n; n += gone * 0.055 * (item().word ? 1.8 : 1);
+        ends.forEach(function (e) { if (before < e && n >= e) { n = e; wait = e === total ? 900 : 260; } }); // pen lift
+      }
+      if (n >= total && wait <= 0) { playing = 0; $('showme').textContent = 'Show me'; drawPad(); return; }
+      drawPad(Math.floor(n));
+      playing = requestAnimationFrame(tick);
+    }
+    playing = requestAnimationFrame(tick);
+  }
+
+  // Finger, stylus or mouse: the line gets its weight from the direction, as a brush pen does from pressure
+  function spot(e) { var r = pad.getBoundingClientRect(); return [(e.clientX - r.left - M.x) / M.k, (M.y - (e.clientY - r.top)) / M.k]; }
+  function begin(e) {
+    if (!item()) return;
+    if (playing) stop();
+    var p = spot(e); live = [[p[0], p[1], THIN + 2]]; mine.push(live); quiet(); drawPad();
+  }
+  function move(e) {
+    if (!live) return;
+    var p = spot(e), l = live[live.length - 1], dx = p[0] - l[0], dy = p[1] - l[1], len = Math.sqrt(dx * dx + dy * dy);
+    if (len * M.k < 1.5) return;
+    var back = live[Math.max(0, live.length - 4)], want = weightOf(p[0] - back[0], p[1] - back[1]), n = Math.ceil(len / 4), from = live.length;
+    for (var i = 1; i <= n; i++) { var w = live[live.length - 1][2]; live.push([l[0] + dx * i / n, l[1] + dy * i / n, w + (want - w) * 0.22]); }
+    colour(css(INKS[S.ink][0])); brush(live, from, live.length);
+  }
+  function finish() {
+    if (!live) return;
+    var p = live.length > 2 ? even(live, 3) : live, last = p.length - 1;
+    if (last > 1) p = weigh(p.map(function (q, i) { // round off the corners a quick finger leaves, then set thick and thin
+      var n = Math.min(3, i, last - i), x = 0, y = 0;
+      for (var k = i - n; k <= i + n; k++) { x += p[k][0]; y += p[k][1]; }
+      return [x / (2 * n + 1), y / (2 * n + 1)];
+    }));
+    mine[mine.length - 1] = p;
+    live = null; drawPad(); buttons();
+  }
+
+  // ---------- Checking ----------
+  // Compares your line with the example: how much was covered, how close you stayed, and which way you went
+  function judge(st, my) {
+    var tol = 15, all = [], me = [], hit = 0, near = 0, same = 0, i, j;
+    st.forEach(function (s) { s.forEach(function (p, k) { var a = s[Math.max(0, k - 2)], b = s[Math.min(s.length - 1, k + 2)]; all.push([p[0], p[1], b[0] - a[0], b[1] - a[1]]); }); });
+    my.forEach(function (s) { s.forEach(function (p, k) { var a = s[Math.max(0, k - 2)], b = s[Math.min(s.length - 1, k + 2)]; me.push([p[0], p[1], b[0] - a[0], b[1] - a[1]]); }); });
+    if (!me.length) return null;
+    var close = me.map(function () { return false; });
+    for (i = 0; i < all.length; i++) {
+      var ok = false, way = false;
+      for (j = 0; j < me.length; j++) {
+        var dx = all[i][0] - me[j][0], dy = all[i][1] - me[j][1];
+        if (dx * dx + dy * dy <= tol * tol) { ok = true; close[j] = true; if (all[i][2] * me[j][2] + all[i][3] * me[j][3] > 0) way = true; }
+      }
+      if (ok) hit++;
+      if (way) same++;
+    }
+    close.forEach(function (c) { if (c) near++; });
+    return { cover: hit / all.length, close: near / me.length, way: hit ? same / hit : 0 };
+  }
+  function grade(r) {
+    var low = Math.min(r.cover, r.close);
+    if (r.way < 0.7) return [low > 0.6 ? 1 : 0, 'Check which way your pen goes. Press Show me, then start at number 1.'];
+    if (low >= 0.92) return [3, 'Beautiful! You stayed right on the letter.'];
+    if (low >= 0.8) return [2, r.cover < r.close ? 'Very good! Next time, go all the way to the end of each stroke.' : 'Very good! Go a little slower to stay on the line.'];
+    if (low >= 0.55) return [1, r.cover < r.close ? 'Good start. Some parts are missing.' : 'Good start. Try to stay on the grey shape.'];
+    return [0, r.cover < r.close ? 'Keep going. Trace the whole shape first.' : 'Try again slowly and stay on the grey shape.'];
+  }
+  function starText(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(n); }
+  function starKey(it) { return S.level + ':' + it.id; }
+  function check() {
+    var it = item(), r = it && judge(strokesOf(it), mine);
+    if (!r) { say('Trace the shape first.'); return; }
+    var g = grade(r), k = starKey(it);
+    if (g[0] > (S.stars[k] || 0) && S.level !== 'own') S.stars[k] = g[0];
+    $('note').innerHTML = '<b class="stars" aria-label="' + g[0] + ' of 3 stars">' + starText(g[0]) + '</b> ' + g[1];
+    $('note').className = 'pfb ' + (g[0] > 1 ? 'right' : 'hint'); $('note').style.visibility = ''; $('note').hidden = false;
+    drawPicks(); save();
+  }
+  // Hide the message but keep its space, so the pad never moves under your finger
+  function quiet() { $('note').style.visibility = 'hidden'; }
+  function say(t) { $('note').style.visibility = ''; $('note').textContent = t; $('note').className = 'pfb hint'; $('note').hidden = !t; }
+
+  // ---------- Practice page ----------
+  function drawLevels() {
+    $('levels').innerHTML = LEVELS.map(function (l, i) {
+      return '<button type="button" data-l="' + l.id + '" style="--c:var(--c' + 'AFDYRA'.charAt(i) + ')" aria-pressed="' + (l.id === S.level) + '">' + l.name + '<small>' + l.sub + '</small></button>';
+    }).join('');
+    $('ownbox').hidden = S.level !== 'own';
+  }
+  function drawPicks() {
+    var a = items(), long = S.level === 'strokes' || S.level === 'words';
+    $('picks').className = 'picks' + (long ? ' long' : '');
+    $('picks').hidden = S.level === 'own';
+    $('picks').innerHTML = a.map(function (it, i) {
+      var n = S.stars[starKey(it)] || 0;
+      return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.at) + '" aria-label="' + it.name + ', ' + n + ' of 3 stars">' + it.name + '<small>' + starText(n) + '</small></button>';
+    }).join('');
+  }
+  function buttons() { $('undo').disabled = $('wipe').disabled = !mine.length; $('nextone').hidden = S.level === 'own'; }
+  function openItem() {
+    stop(); mine = []; live = null; say('');
+    var it = item();
+    $('padcard').hidden = !it;
+    if (it) {
+      $('what').textContent = S.level === 'strokes' ? it.name : S.level === 'big' ? 'Capital ' + it.name : S.level === 'small' ? 'Letter ' + it.name : it.name;
+      $('tip').textContent = it.tip || (S.level === 'pairs' ? 'Write the first letter, then let the light line run into the next one.' : 'Trace one letter at a time. Add dots and crosses last.');
+      size(); drawPad();
+    }
+    buttons();
+  }
+  function drawInks() {
+    $('inks').innerHTML = INKS.map(function (c, i) { return '<button type="button" data-n="' + i + '" style="background:var(' + c[0] + ')" aria-label="' + c[1] + ' ink" aria-pressed="' + (i === S.ink) + '"></button>'; }).join('');
+    $('guide').checked = S.guide;
+  }
+  function drawPractice() { drawLevels(); drawPicks(); drawInks(); $('own').value = S.own; openItem(); }
+
+  // ---------- Print page ----------
+  function sheets() {
+    var a = [['strokes', 'Basic strokes', LEVELS[0].items]];
+    FAMILIES.forEach(function (f, i) { a.push(['f' + i, 'Small letters: ' + f[1].split('').join(' '), letters(f[1])]); });
+    ['ABCDEFG', 'HIJKLMN', 'OPQRST', 'UVWXYZ'].forEach(function (c, i) { a.push(['c' + i, 'Capitals: ' + c.split('').join(' '), letters(c)]); });
+    a.push(['pairs', 'Joining letters', LEVELS[3].items], ['words', 'Words', LEVELS[4].items]);
+    if (own()) a.push(['own', 'Your word: ' + own(), [0, 1, 2, 3, 4, 5].map(function () { return { name: own(), word: true }; })]);
+    return a;
+  }
+  function printRow(it, W) { // one dark example, then grey ones to trace, then space to write
+    var st = strokesOf(it), b = bounds(st), gap = 46, w = b.r - b.l, fit = Math.min(1, (W - 40) / w), h = '', x = 20 / fit - b.l, end = W / fit, n = 0, room = it.word ? 1 : 0.62;
+    while (x + b.r <= end * (n > 1 ? room : 1) - 10 || n === 0) { h += '<g transform="translate(' + n1(x) + ' 0)">' + ink(st, n ? 'pale' : 'dark') + '</g>'; x += w + gap; n++; if (n > 14) break; }
+    return '<svg class="prow" viewBox="0 ' + -215 + ' ' + W + ' 330" role="img" aria-label="Practice row: ' + it.name + '">' + rules(0, W, -100, 200) + '<g transform="scale(' + n1(fit * 100) / 100 + ')">' + h + '</g></svg>';
+  }
+  function drawPrint() {
+    var a = sheets(), cur = a.filter(function (s) { return s[0] === S.sheet; })[0] || a[0];
+    $('which').innerHTML = a.map(function (s) { return '<option value="' + s[0] + '"' + (s === cur ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('');
+    $('sheet').innerHTML = '<h2>' + cur[1] + '</h2><p class="how">Press going down. Go light coming up. Trace the grey ones, then write your own.</p>' + cur[2].map(function (it) { return printRow(it, cur[2].length === 8 ? 2100 : 1800); }).join('');
+  }
+
+  // ---------- Views and events ----------
+  function show(v, keep) {
+    view = v; stop();
+    VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    each(document.querySelectorAll('.tab'), function (t) { if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+    if (!keep) window.scrollTo(0, 0);
+    if (v === 'practice') { size(); drawPad(); }
+    if (v === 'print') drawPrint();
+    save();
+  }
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (VIEWS.indexOf(h) >= 0 && h !== view) show(h); });
+  window.addEventListener('resize', function () { if (view === 'practice') { stop(); size(); drawPad(); } });
+  var finger = null;
+  pad.addEventListener('touchstart', function (e) { e.preventDefault(); if (finger !== null) return; var t = e.changedTouches[0]; finger = t.identifier; begin(t); }, { passive: false });
+  pad.addEventListener('touchmove', function (e) { e.preventDefault(); each(e.changedTouches, function (t) { if (t.identifier === finger) move(t); }); }, { passive: false });
+  function lift(e) { each(e.changedTouches, function (t) { if (t.identifier === finger) { finger = null; finish(); } }); }
+  pad.addEventListener('touchend', lift); pad.addEventListener('touchcancel', lift);
+  pad.addEventListener('mousedown', function (e) { if (e.button === 0) { e.preventDefault(); begin(e); } });
+  window.addEventListener('mousemove', function (e) { if (live && finger === null) move(e); });
+  window.addEventListener('mouseup', function () { if (finger === null) finish(); });
+  $('levels').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.level = b.getAttribute('data-l'); S.at = 0; drawPractice(); save(); } });
+  $('picks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.at = +b.getAttribute('data-i'); drawPicks(); openItem(); save(); } });
+  $('own').addEventListener('input', function () { var c = cleanWord(this.value); if (c !== this.value) this.value = c; S.own = c; openItem(); save(); });
+  $('inks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.ink = +b.getAttribute('data-n'); drawInks(); stop(); drawPad(); save(); } });
+  $('guide').addEventListener('change', function () { S.guide = this.checked; stop(); drawPad(); save(); });
+  $('showme').addEventListener('click', function () { if (item()) play(); });
+  $('undo').addEventListener('click', function () { stop(); mine.pop(); quiet(); drawPad(); buttons(); });
+  $('wipe').addEventListener('click', function () { stop(); mine = []; quiet(); drawPad(); buttons(); });
+  $('check').addEventListener('click', function () { stop(); drawPad(); check(); });
+  $('nextone').addEventListener('click', function () {
+    if (S.at < items().length - 1) S.at++;
+    else { S.level = LEVELS[LEVELS.map(function (l) { return l.id; }).indexOf(S.level) + 1].id; S.at = 0; }
+    drawPractice(); save();
+  });
+  $('which').addEventListener('change', function () { S.sheet = this.value; drawPrint(); save(); });
+  $('doprint').addEventListener('click', function () { window.print(); });
+
+  // ---------- Start: restore what was saved ----------
+  (function () {
+    var d = load(), s = d.s || {}, h = location.hash.slice(1);
+    if (LEVELS.some(function (l) { return l.id === s.level; })) S.level = s.level;
+    if (typeof s.own === 'string') S.own = cleanWord(s.own);
+    if (typeof s.at === 'number' && s.at >= 0 && s.at === Math.floor(s.at) && s.at < Math.max(1, items().length)) S.at = s.at;
+    if (INKS[s.ink]) S.ink = +s.ink;
+    if (s.guide === false) S.guide = false;
+    if (typeof s.sheet === 'string') S.sheet = s.sheet;
+    if (s.stars && typeof s.stars === 'object') Object.keys(s.stars).forEach(function (k) { if ([1, 2, 3].indexOf(s.stars[k]) >= 0) S.stars[k] = s.stars[k]; });
+    drawLearn(); drawPractice();
+    show(VIEWS.indexOf(h) >= 0 ? h : VIEWS.indexOf(d.tab) >= 0 ? d.tab : 'learn', true);
+  })();
+})();
+</script>
+</body>
+</html>
