@@ -73,7 +73,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
   <div class="wrap">
     <a class="home" href="index.html">← All topics</a>
     <h1>Shapes</h1>
-    <p>Learn, practise and test <b>angles</b>, <b>flat and solid shapes</b>, <b>symmetry</b>, <b>perimeter</b> and <b>area</b>. For Class 5.</p>
+    <p>Learn, practise and test <b>angles</b>, <b>flat and solid shapes</b>, <b>patterns and symmetry</b>, <b>perimeter</b>, <b>area</b> and <b>volume</b>. For Class 5.</p>
   </div>
 </header>
 <nav class="nav" id="nav" aria-label="Sections">
@@ -87,7 +87,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
       <button class="chip" type="button" data-cat="A" style="--c:var(--cA)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16M4 20L15 5"/><path d="M11 20a7 7 0 0 0-2.8-5.6"/></svg>Angles</button>
       <button class="chip" type="button" data-cat="F" style="--c:var(--cF)"><svg class="i" viewBox="0 0 24 24"><path d="M8 3l6 10H2z"/><rect x="12" y="12" width="9" height="9"/></svg>Flat</button>
       <button class="chip" type="button" data-cat="D" style="--c:var(--cD)"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Solids</button>
-      <button class="chip" type="button" data-cat="Y" style="--c:var(--cY)"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Symmetry</button>
+      <button class="chip" type="button" data-cat="Y" style="--c:var(--cY)"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Patterns</button>
       <button class="chip" type="button" data-cat="R" style="--c:var(--cR)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M9 5v14M15 5v14M3 12h18"/></svg>Area</button>
     </div>
     <div class="stat" id="stat">
@@ -136,8 +136,10 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
 .try .fig{height:190px}
 .try input{display:block;width:100%;height:44px;margin:0 0 6px}
 .fig{display:block;width:100%;height:120px;margin:0 auto 12px}
+.fig.tall{height:160px}
 .fig.wide{height:60px}
 .pq .fig{height:170px}
+.pq .fig.tall,.try .fig.tall{height:210px}
 .pq .fig.wide{height:80px}
 .fig path,.fig polygon,.fig circle,.fig ellipse,.fig rect{stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .fig .s{fill:var(--accbg)}
@@ -145,6 +147,15 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
 .fig .arc,.fig .fold{stroke:var(--ink);stroke-width:2}
 .fig .fold{stroke-dasharray:6 5}
 .fig .h{stroke-width:1.5;stroke-dasharray:4 4}
+.fig .top{fill:var(--accbg)}
+.fig .left{fill:var(--card)}
+.fig .right{fill:var(--line)}
+.fig .iso{stroke-width:1.5}
+.fig .paper{fill:var(--mute);stroke:none}
+.fig .bead{fill:var(--c);stroke:none}
+.mini{display:inline-block;width:60px;height:60px;vertical-align:middle}
+.gal .mini{height:78px;width:78px}
+.mini rect{fill:var(--accbg);stroke:var(--c);stroke-width:1.5}
 .fig .g0{stroke:var(--line);stroke-width:1}
 .fig .dot-p{fill:var(--c);stroke:none}
 .fig text{fill:var(--ink);font:700 12px Nunito,-apple-system,sans-serif;text-anchor:middle}
@@ -167,6 +178,24 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
       <label for="rw">Width: <span id="rwn"></span></label>
       <input id="rw" type="range" min="1" max="6" step="1" value="4">
       <div class="cout" id="rout" aria-live="polite"></div>
+    </div>
+    <div class="card try" style="--c:var(--cD)">
+      <h2>Box maker</h2>
+      <div id="bfig"></div>
+      <label for="bl">Length: <span id="bln"></span></label>
+      <input id="bl" type="range" min="1" max="6" step="1" value="4">
+      <label for="bw">Width: <span id="bwn"></span></label>
+      <input id="bw" type="range" min="1" max="4" step="1" value="2">
+      <label for="bh">Height: <span id="bhn"></span></label>
+      <input id="bh" type="range" min="1" max="4" step="1" value="3">
+      <div class="cout" id="bout" aria-live="polite"></div>
+    </div>
+    <div class="card try" style="--c:var(--cY)">
+      <h2>Dot pattern maker</h2>
+      <div id="dfig"></div>
+      <label for="dn">Pattern number: <span id="dnn"></span></label>
+      <input id="dn" type="range" min="1" max="8" step="1" value="4">
+      <div class="cout" id="dout" aria-live="polite"></div>
     </div>
   </div>
   <div class="wrap" id="topics"></div>
@@ -212,9 +241,9 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
       <button type="button" data-k="ALL" style="--c:var(--ink)">All<small>mixed</small></button>
       <button type="button" data-k="A" style="--c:var(--cA)">Angles<small>turns and types</small></button>
       <button type="button" data-k="F" style="--c:var(--cF)">Flat shapes<small>sides, circles</small></button>
-      <button type="button" data-k="D" style="--c:var(--cD)">Solid shapes<small>faces, nets</small></button>
-      <button type="button" data-k="Y" style="--c:var(--cY)">Symmetry<small>folds and turns</small></button>
-      <button type="button" data-k="R" style="--c:var(--cR)">Perimeter, area<small>around, inside</small></button>
+      <button type="button" data-k="D" style="--c:var(--cD)">Solid shapes<small>nets, views</small></button>
+      <button type="button" data-k="Y" style="--c:var(--cY)">Patterns, symmetry<small>numbers, folds</small></button>
+      <button type="button" data-k="R" style="--c:var(--cR)">Area, volume<small>and perimeter</small></button>
     </div>
     <div class="pscore">
       <span>Correct <b id="pr">0</b> of <b id="pt">0</b></span>
@@ -306,7 +335,9 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
           <dt style="--c:var(--cF)">Circles</dt><dd>Diameter = 2 × radius</dd>
           <dt style="--c:var(--cD)">Cube, cuboid</dt><dd>6 faces · 12 edges · 8 corners</dd>
           <dt style="--c:var(--cY)">Symmetry</dt><dd>Square 4 lines · rectangle 2 lines</dd>
+          <dt style="--c:var(--cY)">Patterns</dt><dd>Square numbers 1, 4, 9, 16 · triangular numbers 1, 3, 6, 10</dd>
           <dt style="--c:var(--cR)">Rectangle</dt><dd>Perimeter = 2 × (length + width) · area = length × width</dd>
+          <dt style="--c:var(--cR)">Cuboid</dt><dd>Volume = length × width × height</dd>
         </dl>
       </div>
     </div>
@@ -381,7 +412,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
     'Triangle': regular(3), 'Square': [[18, 18], [82, 18], [82, 82], [18, 82]], 'Rectangle': [[6, 26], [94, 26], [94, 74], [6, 74]],
     'Pentagon': regular(5), 'Hexagon': regular(6), 'Octagon': regular(8, 22.5),
     'Rhombus': [[50, 6], [80, 50], [50, 94], [20, 50]], 'Kite': [[50, 6], [80, 36], [50, 94], [20, 36]],
-    'Parallelogram': [[30, 25], [96, 25], [70, 75], [4, 75]], 'Isosceles triangle': [[50, 8], [76, 90], [24, 90]],
+    'Parallelogram': [[30, 25], [96, 25], [70, 75], [4, 75]], 'Trapezium': [[30, 25], [70, 25], [94, 75], [6, 75]], 'Isosceles triangle': [[50, 8], [76, 90], [24, 90]],
     'Scalene triangle': [[20, 20], [94, 82], [6, 82]],
     'Arrow': [[50, 6], [84, 44], [64, 44], [64, 94], [36, 94], [36, 44], [16, 44]],
     'Plus': [[36, 8], [64, 8], [64, 36], [92, 36], [92, 64], [64, 64], [64, 92], [36, 92], [36, 64], [8, 64], [8, 36], [36, 36]]
@@ -459,6 +490,99 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
     return n === 6;
   }
 
+  // ---------- Isometric drawings: x runs down to the right, y down to the left, z straight up ----------
+  var ISO = 18, COS = Math.sqrt(3) / 2;
+  function iso(x, y, z) { return [(x - y) * COS * ISO, (x + y) * ISO / 2 - z * ISO]; }
+  function face3(cls, corners) { return '<polygon class="iso ' + cls + '" points="' + pts(corners.map(function (c) { return iso(c[0], c[1], c[2]); })) + '"/>'; }
+  function box(x, y, z, l, w, h) { // the three faces you can see
+    return face3('top', [[x, y, z + h], [x + l, y, z + h], [x + l, y + w, z + h], [x, y + w, z + h]]) +
+      face3('left', [[x, y + w, z], [x + l, y + w, z], [x + l, y + w, z + h], [x, y + w, z + h]]) +
+      face3('right', [[x + l, y, z], [x + l, y + w, z], [x + l, y + w, z + h], [x + l, y, z + h]]);
+  }
+  // l, w, h: size of the space; body: what to draw in it; paper: show the dots; names: label the front and side
+  function isoFig(l, w, h, body, label, paper, names) {
+    var x0 = -w * COS * ISO - ISO, x1 = l * COS * ISO + ISO, y0 = -h * ISO - ISO / 2, y1 = (l + w) * ISO / 2 + ISO / 2 + (names ? 12 : 0), s = body;
+    if (paper) for (var i = -w - 1; i <= l + 1; i++) for (var j = -2 * h - 2; j <= l + w + 1; j++) if ((i + j) % 2 === 0) {
+      var a = i * COS * ISO, b = j * ISO / 2;
+      if (a > x0 && a < x1 && b > y0 && b < y1) s += '<circle class="paper" cx="' + n1(a) + '" cy="' + n1(b) + '" r="1.6"/>';
+    }
+    if (names) {
+      x0 -= 14; x1 += 14;
+      var f = iso(l / 2, w, 0), e = iso(l, w / 2, 0);
+      s += text(n1(f[0] - 16), n1(f[1] + 16), 'Front') + text(n1(e[0] + 16), n1(e[1] + 16), 'Side');
+    }
+    return '<svg class="fig tall" viewBox="' + [n1(x0), n1(y0), n1(x1 - x0), n1(y1 - y0)].join(' ') + '" role="img" aria-label="' + label + '">' + s + '</svg>';
+  }
+  function cuboidFig(l, w, h, paper) {
+    return isoFig(l, w, h, box(0, 0, 0, l, w, h), 'Cuboid on dot paper, with edges of ' + l + ', ' + w + ' and ' + h + ' spaces', paper);
+  }
+  // g[y][x] is how many cubes are piled on each square; the back row comes first
+  function pileFig(g, names) {
+    var l = g[0].length, w = g.length, top = g[0][0], s = '';
+    for (var y = 0; y < w; y++) for (var x = 0; x < l; x++) for (var z = 0; z < g[y][x]; z++) s += box(x, y, z, 1, 1, 1);
+    return isoFig(l, w, top, s, 'Pile of cubes. Heights from back to front: ' + g.map(function (q) { return q.join(' '); }).join(', '), false, names);
+  }
+  // Piles never get taller towards the front, so no cube on top is ever hidden
+  function pile(l, w, h, r) {
+    var g = [];
+    for (var y = 0; y < w; y++) {
+      g.push([]);
+      for (var x = 0; x < l; x++) {
+        var most = Math.min(x ? g[y][x - 1] : h, y ? g[y - 1][x] : h);
+        g[y].push(x || y ? between(x && y ? 0 : 1, most, r) : h);
+      }
+    }
+    return g;
+  }
+  function solidBlock(l, w, h) { var g = []; for (var y = 0; y < w; y++) { g.push([]); for (var x = 0; x < l; x++) g[y].push(h); } return g; }
+  function count(g) { return g.reduce(function (t, q) { return t + q.reduce(function (a, b) { return a + b; }, 0); }, 0); }
+  // A view is a list of rows of 0 and 1, top row first
+  function columns(hs) {
+    var out = [];
+    for (var z = Math.max.apply(null, hs); z > 0; z--) out.push(hs.map(function (h) { return h >= z ? 1 : 0; }));
+    return out;
+  }
+  function views(g) {
+    return {
+      top: g.map(function (q) { return q.map(function (h) { return h ? 1 : 0; }); }),
+      front: columns(g[0].map(function (_, x) { return Math.max.apply(null, g.map(function (q) { return q[x]; })); })),
+      side: columns(g.map(function (q) { return Math.max.apply(null, q); }).reverse())
+    };
+  }
+  function viewFig(v) {
+    var s = '', W = v[0].length, H = v.length;
+    v.forEach(function (q, y) { q.forEach(function (on, x) { if (on) s += '<rect x="' + (x * 14 + 30 - W * 7) + '" y="' + (y * 14 + 30 - H * 7) + '" width="14" height="14"/>'; }); });
+    return '<svg class="mini" viewBox="0 0 60 60" role="img" aria-label="Squares in each row from the top, 1 for a square and 0 for a gap: ' + v.map(function (q) { return q.join(' '); }).join(', ') + '">' + s + '</svg>';
+  }
+  function otherViews(v, first, r) { // three different wrong pictures
+    var out = [], seen = {}, x, y, more = [];
+    seen[viewFig(v)] = 1;
+    function add(q) { var f = viewFig(q); if (!seen[f] && out.length < 3) { seen[f] = 1; out.push(f); } }
+    first.concat([v.map(function (q) { return q.slice().reverse(); })]).forEach(add);
+    // Fill or clear one square, keeping something in every row and column
+    for (y = 0; y < v.length; y++) for (x = 0; x < v[0].length; x++) {
+      var c = v.map(function (q) { return q.slice(); });
+      c[y][x] = 1 - c[y][x];
+      if (c.every(function (q) { return q.indexOf(1) >= 0; }) && c[0].every(function (_, i) { return c.some(function (q) { return q[i]; }); })) more.push(c);
+    }
+    more.push(v.concat([v[v.length - 1]]), v.map(function (q) { return q.concat([q[q.length - 1]]); }), v.concat([v[v.length - 1], v[v.length - 1]]));
+    mix(more, r).forEach(add);
+    return out;
+  }
+
+  // ---------- Dot patterns ----------
+  function tri(n) { return n * (n + 1) / 2; }
+  function beads(n, square, x0, base) {
+    var s = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < (square ? n : n - y); x++) s += '<circle class="bead" cx="' + n1(x0 + 6 + x * 12 + (square ? 0 : y * 6)) + '" cy="' + (base - 6 - y * 12) + '" r="4.5"/>';
+    return s;
+  }
+  function beadFig(from, to, square) {
+    var s = '', x = 4, base = to * 12 + 4;
+    for (var n = from; n <= to; n++) { s += beads(n, square, x, base); x += n * 12 + 16; }
+    return svg(x - 12, base + 2, s, (square ? 'Square' : 'Triangle') + ' dot patterns with ' + from + ' to ' + to + ' dots along the bottom');
+  }
+
   // ---------- Symmetry, worked out from the corner points ----------
   function matches(p, move) {
     return p.every(function (a) {
@@ -529,13 +653,19 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
   var TURN = [['quarter turn', 1], ['half turn', 2], ['three-quarter turn', 3], ['full turn', 4]];
   var DIRS = ['North', 'East', 'South', 'West'];
 
-  var AVOID = { 'Square': ['Rectangle', 'Rhombus', 'Kite'], 'Rhombus': ['Kite'] };
-  var NAMES = ['Triangle', 'Square', 'Rectangle', 'Pentagon', 'Hexagon', 'Octagon', 'Circle', 'Rhombus', 'Kite'];
+  // Names that are also true for the shape, so they are never offered as wrong answers
+  var AVOID = { 'Square': ['Rectangle', 'Rhombus', 'Kite', 'Parallelogram', 'Trapezium'], 'Rectangle': ['Parallelogram', 'Trapezium'], 'Rhombus': ['Kite', 'Parallelogram', 'Trapezium'], 'Parallelogram': ['Trapezium'] };
+  var NAMES = ['Triangle', 'Square', 'Rectangle', 'Pentagon', 'Hexagon', 'Octagon', 'Circle', 'Rhombus', 'Kite', 'Parallelogram', 'Trapezium'];
   var NAMEWHY = {
     'Triangle': 'It has 3 straight sides.', 'Square': 'It has 4 equal sides and 4 right angles.', 'Rectangle': 'It has 4 right angles, and its opposite sides are equal.',
     'Pentagon': 'It has 5 straight sides.', 'Hexagon': 'It has 6 straight sides.', 'Octagon': 'It has 8 straight sides.', 'Circle': 'It is round, with no straight sides or corners.',
-    'Rhombus': 'It has 4 equal sides, but its corners are not right angles.', 'Kite': 'It has 2 pairs of equal sides, and the equal sides are next to each other.'
+    'Rhombus': 'It has 4 equal sides, but its corners are not right angles.', 'Kite': 'It has 2 pairs of equal sides, and the equal sides are next to each other.',
+    'Parallelogram': 'Its opposite sides are equal and parallel, but its corners are not right angles.', 'Trapezium': 'It has only 1 pair of parallel sides.'
   };
+  var QUADS = [['4 equal sides and 4 right angles', 'Square'], ['4 right angles, but only my opposite sides are equal', 'Rectangle'], ['4 equal sides, but no right angles', 'Rhombus'],
+    ['2 pairs of parallel sides, but no right angles, and my sides are not all equal', 'Parallelogram'], ['only 1 pair of parallel sides', 'Trapezium'], ['2 pairs of equal sides next to each other, but no parallel sides', 'Kite']];
+  // [solid, what you see from the top, what you see from the side]
+  var LOOKS = [['cone', 'Circle', 'Triangle'], ['cylinder', 'Circle', 'Rectangle'], ['cube', 'Square', 'Square'], ['ball', 'Circle', 'Circle'], ['square pyramid', 'Square', 'Triangle']];
   var SIDES = [['triangle', 3], ['quadrilateral', 4], ['pentagon', 5], ['hexagon', 6], ['octagon', 8]];
   var TRI = ['Equilateral', 'Isosceles', 'Scalene'];
   var TILES = ['Square', 'Rectangle', 'Equilateral triangle', 'Regular hexagon'], NOTILES = ['Circle', 'Regular pentagon', 'Regular octagon'];
@@ -627,9 +757,14 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
         var n = s[rule[len % rule.length]], seq = rule.map(function (x) { return s[x].toLowerCase(); }).join(', ');
         return Q1('Patterns', 'Which shape comes next?', svg(len * 30 + 26, 32, h + text(len * 30 + 12, 23, '?'), 'Row of shapes: ' + rule.concat(rule, rule, rule).slice(0, len).map(function (x) { return s[x].toLowerCase(); }).join(', ')).replace('"fig"', '"fig wide"'),
           n, s.filter(function (x) { return x !== n; }).slice(0, 3), 'The part that repeats is: ' + seq + '. So the next shape is ' + an(n.toLowerCase()) + '.', 'Find the part that repeats.', r);
+      },
+      function (r) {
+        var q = pick(QUADS, r);
+        return Q1('Types of quadrilateral', 'I have 4 sides. I have ' + q[0] + '. Which shape am I?', '', q[1], mix(QUADS.filter(function (x) { return x !== q; }), r).slice(0, 3).map(function (x) { return x[1]; }),
+          'A ' + q[1].toLowerCase() + ': ' + NAMEWHY[q[1]].charAt(0).toLowerCase() + NAMEWHY[q[1]].slice(1), 'Parallel sides never meet, however long you draw them. Sketch each shape and check.', r);
       }],
-      plan: [2, 1, 2, 2, 2, 1] },
-    { id: 'D', name: 'Solid shapes', units: 'faces, edges, nets', make: [
+      plan: [2, 1, 1, 2, 1, 1, 2] },
+    { id: 'D', name: 'Solid shapes', units: 'faces, nets, views', make: [
       function (r) {
         var t = pick(THINGS, r), all = ['Sphere', 'Cube', 'Cuboid', 'Cylinder', 'Cone'];
         return Q1('Shapes around us', 'Which solid shape is ' + an(t[0]) + ' most like?', '', t[1],
@@ -655,9 +790,28 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
       function (r) {
         var t = pick(RIDDLE, r), all = ['Sphere', 'Cylinder', 'Cone', 'Cube', 'Square pyramid', 'Triangular prism'];
         return Q1('Who am I?', t[0] + ' Who am I?', '', t[1], mix(all.filter(function (x) { return x !== t[1]; }), r).slice(0, 3), 'This describes a ' + t[1].toLowerCase() + '.', 'Picture each solid and check the clues one by one.', r);
+      },
+      function (r) {
+        if (r() < 0.35) {
+          var k = pick(LOOKS, r), t = r() < 0.5, a = k[t ? 1 : 2];
+          return Q1('Views of solids', 'What shape do you see when you look at a ' + k[0] + ' straight from the ' + (t ? 'top' : 'side') + '?', '', a,
+            ['Circle', 'Triangle', 'Square', 'Pentagon'].concat(a === 'Rectangle' ? [] : ['Hexagon']).filter(function (x) { return x !== a; }).slice(0, 3),
+            'From the top a ' + k[0] + ' looks like a ' + k[1].toLowerCase() + ', and from the side it looks like a ' + k[2].toLowerCase() + '.', 'Imagine its shadow with a torch shining from that side.', r);
+        }
+        var g = pile(between(2, 3, r), 2, between(2, 3, r), r), v = views(g), n = pick(['top', 'front', 'side'], r), rest = ['top', 'front', 'side'].filter(function (x) { return x !== n; }).map(function (x) { return v[x]; });
+        return Q1('Views of solids', 'Which picture shows this pile of cubes from the ' + n + '?', pileFig(g, true), viewFig(v[n]), otherViews(v[n], rest, r),
+          n === 'top' ? 'From the top you see one square for each pile, however tall it is. The front is at the bottom of the picture.' : 'From the ' + n + ' you see how tall each column is. The tallest pile in each column hides the ones in line with it.',
+          n === 'top' ? 'Look straight down. How many piles are there in each row?' : 'Look straight at the ' + n + '. How tall is each column, from left to right?', r);
+      },
+      function (r) {
+        var l = between(2, 5, r), w = between(1, 3, r), h = between(1, 4, r), f = cuboidFig(l, w, h, true);
+        if (r() < 0.4) return numQ('Isometric dot paper', 'The dots are 1 cm apart. How tall is this cuboid?', f, h, [l, w, h + 1], ' cm', 'Count the spaces along an upright edge: ' + h + ' cm.', 'Count the spaces between dots, not the dots.', r);
+        var size = function (a) { return a.slice().sort().reverse().join(' × ') + ' cm'; }, ans = size([l, w, h]), out = [];
+        [[l + 1, w, h], [l, w + 1, h], [l, w, h + 1], [l + 1, w + 1, h], [l + 1, w + 1, h + 1]].forEach(function (a) { var x = size(a); if (x !== ans && out.indexOf(x) < 0) out.push(x); });
+        return Q1('Isometric dot paper', 'The dots are 1 cm apart. What size is this ' + (l === w && w === h ? 'cube' : 'cuboid') + '?', f, ans, mix(out, r).slice(0, 3), 'Count the spaces along the three edges that meet at a corner: ' + ans + '.', 'Count the spaces between dots, not the dots.', r);
       }],
-      plan: [2, 2, 2, 2, 2] },
-    { id: 'Y', name: 'Symmetry', units: 'folds and turns', make: [
+      plan: [1, 1, 1, 1, 1, 3, 2] },
+    { id: 'Y', name: 'Patterns and symmetry', units: 'numbers, folds and turns', make: [
       function (r) {
         var n = pick(COUNTED, r), k = foldLines(SHAPE[n]).length;
         return numQ('Lines of symmetry', 'How many lines of symmetry does this shape have?', flatFig(n, 'Picture of a shape: ' + n.toLowerCase()), k, mix([0, 1, 2, 3, 4, 5, 6], r), '',
@@ -685,9 +839,30 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
         var n = pick(SPIN, r), t = pick([['quarter turn', 90], ['half turn', 180]], r), y = turnsOnto(SHAPE[n], t[1]);
         return yesNo('Turn test', 'Does this shape look exactly the same after a ' + t[0] + '?', flatFig(n, 'Picture of a shape: ' + n.toLowerCase()), y,
           'After a ' + t[0] + ' (' + t[1] + '°) it ' + (y ? 'fits exactly on itself.' : 'does not fit on itself.'), 'A quarter turn is 90° and a half turn is 180°. Try it with a piece of paper.');
+      },
+      function (r) {
+        var t = between(0, 2, r), a = between(1, 20, r), d = between(3, 12, r), q = [a], i, gap;
+        for (i = 0; i < 5; i++) { gap = t === 0 ? d : t === 1 ? i + 1 : 2 * i + 2; q.push(q[i] + gap); }
+        var ans = q.pop();
+        return numQ('Number patterns', 'What comes next? ' + q.join(', ') + ', ?', '', ans, [ans + 1, ans - 1, 2 * q[4] - q[3], ans + 2, ans - 2], '',
+          (t === 0 ? 'Add ' + d + ' each time' : 'The number you add grows each time: ' + (t === 1 ? '+1, +2, +3, +4, +5' : '+2, +4, +6, +8, +10')) + '. So ' + q[4] + ' + ' + gap + ' = ' + ans + '.', 'Find how much is added each time. Does it stay the same or grow?', r);
+      },
+      function (r) {
+        var t = between(0, 4, r), n = between(3, 9, r), sq = r() < 0.5, k;
+        if (t === 0) { n = between(3, 5, r); k = sq ? n * n : tri(n); return numQ('Dot patterns', 'How many dots will the next picture have?', beadFig(1, n - 1, sq), k, [sq ? k - n + 1 : k - 1, k + 1, k + n], '', (sq ? 'The next square has ' + n + ' rows of ' + n + ': ' + n + ' × ' + n : 'The next triangle has one more row of ' + n + ': ' + tri(n - 1) + ' + ' + n) + ' = ' + k + ' dots.', 'What is added to each picture to make the next one?', r); }
+        if (t === 1) return numQ('Square numbers', 'What is square number ' + n + '? The pattern starts 1, 4, 9, 16.', '', n * n, [2 * n, n * n + 1, n * n - n, (n + 1) * (n + 1)], '', 'Multiply the number by itself: ' + n + ' × ' + n + ' = ' + n * n + '.', 'Square number 4 is 4 × 4 = 16.', r);
+        if (t === 2) return numQ('Triangular numbers', 'What comes next? ' + [n - 3, n - 2, n - 1].map(function (x) { return tri(x + 1); }).join(', ') + ', ? These are triangular numbers.', '', tri(n + 1), [tri(n + 1) - 1, tri(n + 1) + 1, tri(n) + n], '', 'The last jump was ' + n + ', so the next jump is ' + (n + 1) + ': ' + tri(n) + ' + ' + (n + 1) + ' = ' + tri(n + 1) + '.', 'Each jump is 1 bigger than the one before.', r);
+        if (t === 3) {
+          k = sq ? n * n : tri(n); // 36 is both, so near misses are checked against both lists
+          var no = [k + 1, k + 2, k - 1, k - 2, k + 3, k + 5].filter(function (x) { for (var i = 1; i < 14; i++) if (x === i * i || x === tri(i)) return false; return x > 1; });
+          return Q1(sq ? 'Square numbers' : 'Triangular numbers', 'Which of these is a ' + (sq ? 'square' : 'triangular') + ' number?', '', '' + k, no.slice(0, 3).map(String), sq ? n + ' × ' + n + ' = ' + k + ', so it is a square number.' : 'Add from 1 to ' + n + ' and you get ' + k + ', so it is a triangular number.', sq ? 'Which number is something times itself?' : 'Triangular numbers are 1, 1 + 2, 1 + 2 + 3 and so on.', r);
+        }
+        n = between(3, 6, r); k = [];
+        for (var i = 0; i < n; i++) k.push(2 * i + 1);
+        return numQ('Adding odd numbers', k.join(' + ') + ' = ?', '', n * n, [n * n + 1, n * n - 1, tri(n), n * n + 2], '', 'Adding the first ' + n + ' odd numbers gives square number ' + n + ': ' + n + ' × ' + n + ' = ' + n * n + '.', 'Look for a pattern: 1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9.', r);
       }],
-      plan: [2, 2, 2, 2, 2] },
-    { id: 'R', name: 'Perimeter and area', units: 'around and inside', make: [
+      plan: [1, 1, 1, 1, 1, 2, 3] },
+    { id: 'R', name: 'Perimeter, area and volume', units: 'around and inside', make: [
       function (r) {
         var l = between(5, 15, r), w = between(2, l - 1, r), p = 2 * (l + w);
         return numQ('Perimeter', 'What is the perimeter of this rectangle?', rectFig(l, w, 'cm'), p, [l + w, l * w, 2 * l + w], ' cm',
@@ -719,8 +894,21 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
         l /= 10; w /= 10;
         return numQ('Word problem', who + ' wants to cover a floor ' + l + ' m long and ' + w + ' m wide with a carpet. How much carpet is needed?', '', l * w, [2 * (l + w), l + w, l * w + w], ' sq m',
           'Covering a floor is the area: ' + l + ' × ' + w + ' = ' + l * w + ' sq m.', 'Covering a surface means area.', r);
+      },
+      function (r) {
+        var full = r() < 0.5, g = full ? solidBlock(between(2, 4, r), between(2, 3, r), between(2, 3, r)) : pile(between(2, 3, r), 2, between(2, 3, r), r), v = count(g), l = g[0].length, w = g.length;
+        return numQ('Counting cubes', 'Each small cube is 1 cu cm. What is the volume of this ' + (full ? 'cuboid' : 'pile') + '?', pileFig(g), v, full ? [v - l, l * w + g[0][0], v + w, v - w] : [v + 1, v - 1, v + 2], ' cu cm',
+          full ? 'Each layer has ' + l + ' × ' + w + ' = ' + l * w + ' cubes. There are ' + g[0][0] + ' layers: ' + l * w + ' × ' + g[0][0] + ' = ' + v + ' cu cm.' : 'Add up the piles, row by row from the back: ' + g.map(function (q) { return q.join(' + '); }).join(' + ') + ' = ' + v + ' cu cm.',
+          full ? 'Count the cubes in one layer first.' : 'Remember the cubes underneath, which hold up the ones on top.', r);
+      },
+      function (r) {
+        var t = between(0, 3, r), l = between(4, 10, r), w = between(2, 6, r), h = between(2, 6, r), v = l * w * h, c = between(2, 6, r), sum = l + ' × ' + w + ' × ' + h + ' = ' + l * w + ' × ' + h + ' = ' + v;
+        if (t === 0) return numQ('Volume', 'A cuboid is ' + l + ' cm long, ' + w + ' cm wide and ' + h + ' cm high. What is its volume?', '', v, [l + w + h, l * w + h, l * w, v + l], ' cu cm', 'Volume = length × width × height = ' + sum + ' cu cm.', 'Find the area of the bottom, then multiply by the height.', r);
+        if (t === 1) return numQ('Volume', 'Each edge of a cube is ' + c + ' cm. What is its volume?', '', c * c * c, [c * c, 3 * c, 6 * c * c, c * c * c + c], ' cu cm', 'Volume = edge × edge × edge = ' + c + ' × ' + c + ' × ' + c + ' = ' + c * c * c + ' cu cm.', 'Length, width and height are all the same.', r);
+        if (t === 2) return numQ('Volume', 'A water tank is ' + l + ' m long, ' + w + ' m wide and ' + h + ' m deep. How much space is inside?', '', v, [l * w + h, l + w + h, v - l, v + w], ' cu m', 'The space inside is the volume: ' + sum + ' cu m.', 'Space inside a solid means volume.', r);
+        return numQ('Find the missing height', 'A box has a volume of ' + v + ' cu cm. It is ' + l + ' cm long and ' + w + ' cm wide. How high is it?', '', h, [h + 1, h - 1, h + 2], ' cm', 'The bottom is ' + l + ' × ' + w + ' = ' + l * w + ' sq cm. Height = ' + v + ' ÷ ' + l * w + ' = ' + h + ' cm.', 'Multiply length by width first. Then divide.', r);
       }],
-      plan: [2, 2, 2, 2, 2] }
+      plan: [1, 1, 1, 1, 2, 2, 2] }
   ];
   var KBY = {};
   KINDS.forEach(function (k) { KBY[k.id] = k; });
@@ -746,12 +934,12 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
 
   // ---------- State ----------
   var view = 'learn';
-  var X = { deg: 60, l: 6, w: 4 };
+  var X = { deg: 60, l: 6, w: 4, bl: 4, bw: 2, bh: 3, dn: 4 };
   var P = { kind: 'ALL', right: 0, total: 0, streak: 0, best: 0, q: null, pick: -1, hint: false };
   var S = null, Q = [], BEST = -1, PQ = null;
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, tab: view, x: X, prac: P, quiz: { seed: S.seed, ans: S.ans, done: S.done }, best: BEST })); } catch (e) { /* private mode or blocked: carry on */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, tab: view, x: X, prac: P, quiz: { set: 2, seed: S.seed, ans: S.ans, done: S.done }, best: BEST })); } catch (e) { /* private mode or blocked: carry on */ }
   }
   function load() {
     try { var d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' && d.v === 1 ? d : {}; } catch (e) { return {}; }
@@ -775,7 +963,9 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
   function lst(a) { return '<ul class="feel"><li>' + a.join('</li><li>') + '</li></ul>'; }
   function flatCard(n, note, title) { return [flatFig(n, n), title || n, note]; }
   function foldCard(n) { var f = foldLines(SHAPE[n]); return [foldFig(n, f, n + ' with its lines of symmetry'), n === 'Triangle' ? 'Equilateral triangle' : n, plural(f.length, 'line')]; }
+  var PILE = [[3, 2, 1], [1, 1, 0]];
   function lessons() {
+    var look = views(PILE);
     return {
       A: ['<h3>Types of angle</h3>' + gal([[angleFig(45, 0, 'Acute angle'), 'Acute', 'less than 90°'], [angleFig(90, 0, 'Right angle'), 'Right', 'exactly 90°'],
           [angleFig(130, 0, 'Obtuse angle'), 'Obtuse', 'between 90° and 180°'], [angleFig(180, 0, 'Straight angle'), 'Straight', 'exactly 180°']]) +
@@ -783,26 +973,37 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
         '<h3>Worked examples</h3>' + ex('What angle do clock hands make at 4 o’clock?', 'From one number to the next is 30°. The hands are 4 numbers apart.', '4 × 30° = 120°, an obtuse angle') +
           ex('Face North. Make a quarter turn clockwise.', 'Clockwise goes North, East, South, West.', 'You face East') +
           '<h3>See it around you</h3>' + lst(['<b>Right angle</b>: the corner of a book', '<b>Acute angle</b>: a slice of pizza', '<b>Obtuse angle</b>: a laptop opened wide', '<b>Straight angle</b>: a book opened flat'])],
-      F: ['<h3>Know the shapes</h3>' + gal([flatCard('Triangle', '3 sides'), flatCard('Square', '4 equal sides, 4 right angles'), flatCard('Rectangle', 'opposite sides equal, 4 right angles'), flatCard('Rhombus', '4 equal sides'),
-          flatCard('Kite', '2 pairs of equal sides, next to each other'), flatCard('Pentagon', '5 sides'), flatCard('Hexagon', '6 sides'), flatCard('Octagon', '8 sides'), flatCard('Circle', 'round, no corners')]) +
-          facts(['Any shape with 4 straight sides is a quadrilateral', 'Diameter = 2 × radius']),
+      F: ['<h3>Know the shapes</h3>' + gal([flatCard('Triangle', '3 sides'), flatCard('Square', '4 equal sides, 4 right angles'), flatCard('Rectangle', 'opposite sides equal, 4 right angles'), flatCard('Pentagon', '5 sides'), flatCard('Hexagon', '6 sides'), flatCard('Octagon', '8 sides'), flatCard('Circle', 'round, no corners')]) +
+          facts(['A polygon is a closed shape with straight sides', 'Diameter = 2 × radius']),
         '<h3>Types of triangle</h3>' + gal([flatCard('Triangle', 'all 3 sides equal', 'Equilateral'), flatCard('Isosceles triangle', '2 sides equal', 'Isosceles'), flatCard('Scalene triangle', 'no sides equal', 'Scalene')]) +
           '<h3>Worked examples</h3>' + ex('The radius of a circle is 6 cm. What is the diameter?', 'The diameter is twice the radius.', '2 × 6 = 12 cm') +
-          '<h3>Tiling</h3>' + lst(['<b>Fit with no gaps</b>: squares, rectangles, equilateral triangles, regular hexagons', '<b>Leave gaps</b>: circles, regular pentagons, regular octagons'])],
+          '<h3>Tiling</h3>' + lst(['<b>Fit with no gaps</b>: squares, rectangles, equilateral triangles, regular hexagons', '<b>Leave gaps</b>: circles, regular pentagons, regular octagons']) +
+          '<h3 class="gap">Types of quadrilateral</h3><p class="lead">A quadrilateral has 4 straight sides. Parallel sides never meet.</p>' +
+          gal([flatCard('Parallelogram', '2 pairs of parallel sides'), flatCard('Trapezium', 'only 1 pair of parallel sides'), flatCard('Rhombus', '4 equal sides'), flatCard('Kite', '2 pairs of equal sides, next to each other')]) +
+          facts(['Squares and rectangles are quadrilaterals too'])],
       D: ['<h3>Know the solids</h3>' + gal(FLATSOLIDS.map(function (n) { var s = SOLID[n]; return [solidFig(n, n), n, s.f + ' faces, ' + s.e + ' edges, ' + s.v + ' corners']; }).concat([
-          [solidFig('Cylinder', 'Cylinder'), 'Cylinder', '2 flat circles, 1 curved face'], [solidFig('Cone', 'Cone'), 'Cone', '1 flat circle, 1 curved face'], [solidFig('Sphere', 'Sphere'), 'Sphere', '1 curved face only']])),
+          [solidFig('Cylinder', 'Cylinder'), 'Cylinder', '2 flat circles, 1 curved face'], [solidFig('Cone', 'Cone'), 'Cone', '1 flat circle, 1 curved face'], [solidFig('Sphere', 'Sphere'), 'Sphere', '1 curved face only']])) +
+          '<h3 class="gap">Views of a solid</h3><p class="lead">The same pile of cubes looks different from the top, the front and the side.</p>' + pileFig(PILE, true) +
+          gal([[viewFig(look.top), 'Top', 'looking down'], [viewFig(look.front), 'Front', 'facing the front'], [viewFig(look.side), 'Side', 'facing the side']]),
         '<h3>What the words mean</h3>' + lst(['<b>Face</b>: a flat surface', '<b>Edge</b>: the line where two faces meet', '<b>Corner</b>: the point where edges meet', '<b>Net</b>: a flat shape that folds up into a solid']) +
           '<h3 class="gap">Nets of a cube</h3>' + gal([[netFig(NETS[0]), 'Folds', 'into a cube'], [netFig(NETS[2]), 'Folds', 'into a cube'], [netFig(NETS[5]), 'Does not fold', 'two squares overlap']]) +
-          '<h3>See it around you</h3>' + lst(['<b>Cube</b>: a dice', '<b>Cuboid</b>: a brick or a matchbox', '<b>Cylinder</b>: a tin can', '<b>Cone</b>: a birthday cap', '<b>Sphere</b>: a cricket ball'])],
+          '<h3>See it around you</h3>' + lst(['<b>Cube</b>: a dice', '<b>Cuboid</b>: a brick or a matchbox', '<b>Cylinder</b>: a tin can', '<b>Cone</b>: a birthday cap', '<b>Sphere</b>: a cricket ball']) +
+          '<h3 class="gap">Isometric dot paper</h3><p class="lead">Join the dots to draw a solid. Upright edges go straight up, and the other edges slant. This cuboid is 4 × 2 × 3.</p>' + cuboidFig(4, 2, 3, true)],
       Y: ['<h3>Lines of symmetry</h3><p class="lead">Fold along a line of symmetry and the two halves match exactly.</p>' +
-          gal(['Square', 'Rectangle', 'Triangle', 'Rhombus', 'Kite', 'Pentagon', 'Hexagon', 'Parallelogram'].map(foldCard)),
+          gal(['Square', 'Rectangle', 'Triangle', 'Rhombus', 'Kite', 'Pentagon', 'Hexagon', 'Parallelogram'].map(foldCard)) +
+          '<h3>Number patterns</h3>' + ex('2, 5, 8, 11, ?', 'Add 3 each time: 11 + 3.', '14') + ex('1, 2, 4, 7, 11, ?', 'The jumps grow: +1, +2, +3, +4. The next jump is +5.', '16'),
         '<h3>Turning symmetry</h3><p class="lead">Some shapes look the same before they finish a full turn.</p>' + lst(['<b>Square</b>: looks the same after every quarter turn', '<b>Rectangle</b>: looks the same after a half turn', '<b>Kite</b>: only after a full turn']) +
           '<h3 class="gap">Letters</h3>' + lst(['<b>Fold side to side</b>: A, M, T, U, V, W, Y', '<b>Fold top to bottom</b>: C, D, E', '<b>Fold both ways</b>: H, I, X', '<b>No line of symmetry</b>: F, J, L, N, P, R, S, Z']) +
-          '<h3 class="gap">Worked example</h3>' + ex('Does a rectangle fold along its diagonal?', 'The corners do not meet when you fold it.', 'No, so the diagonal is not a line of symmetry')],
-      R: ['<h3>Around and inside</h3>' + rectFig(6, 4, 'cm') + facts(['Perimeter = the distance around the edge', 'Perimeter of a rectangle = 2 × (length + width)', 'Perimeter of a square = 4 × side', 'Area = the space inside', 'Area of a rectangle = length × width', 'Area of a square = side × side']),
+          '<h3 class="gap">Worked example</h3>' + ex('Does a rectangle fold along its diagonal?', 'The corners do not meet when you fold it.', 'No, so the diagonal is not a line of symmetry') +
+          '<h3>Triangular numbers</h3>' + beadFig(1, 4, false) + '<p class="lead"><b>1, 3, 6, 10, 15, 21</b>: add 2, then 3, then 4 and so on.</p>' +
+          '<h3>Square numbers</h3>' + beadFig(1, 4, true) + '<p class="lead"><b>1, 4, 9, 16, 25, 36</b>: multiply a number by itself. Adding odd numbers makes them too: 1 + 3 + 5 = 9.</p>'],
+      R: ['<h3>Around and inside</h3>' + rectFig(6, 4, 'cm') + facts(['Perimeter = the distance around the edge', 'Perimeter of a rectangle = 2 × (length + width)', 'Perimeter of a square = 4 × side', 'Area = the space inside', 'Area of a rectangle = length × width', 'Area of a square = side × side']) +
+          '<h3 class="gap">Volume</h3><p class="lead">Volume is the space a solid takes up. Count it in cubes.</p>' + pileFig(solidBlock(4, 2, 3)) +
+          facts(['Volume of a cuboid = length × width × height', 'Volume of a cube = edge × edge × edge']),
         '<h3>Worked examples</h3>' + ex('Perimeter of a 6 cm by 4 cm rectangle', '2 × (6 + 4) = 2 × 10', '20 cm') + ex('Area of a 6 cm by 4 cm rectangle', '6 × 4', '24 sq cm') +
           ex('Area is 24 sq cm and length is 8 cm. Find the width.', '24 ÷ 8', '3 cm') +
-          '<h3>Which one do I need?</h3>' + lst(['<b>Perimeter</b>: a fence, a ribbon border, a walk around a park', '<b>Area</b>: a carpet, floor tiles, painting a wall'])]
+          ex('Area of an L shape', 'Cut it into two rectangles, such as 5 × 2 = 10 and 3 × 2 = 6. Then add.', '16 sq cm') + ex('Volume of a 4 cm by 2 cm by 3 cm box', '4 × 2 = 8 cubes in a layer, and 3 layers: 8 × 3', '24 cu cm') +
+          '<h3>Which one do I need?</h3>' + lst(['<b>Perimeter</b>: a fence, a ribbon border, a walk around a park', '<b>Area</b>: a carpet, floor tiles, painting a wall', '<b>Volume</b>: water in a tank, space in a box'])]
     };
   }
   function drawLearn() {
@@ -824,6 +1025,20 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
     $('rfig').innerHTML = cellsFig(c, 10, 6, '', 'Rectangle ' + l + ' squares long and ' + w + ' squares wide', true);
     $('rln').textContent = l + ' cm'; $('rwn').textContent = w + ' cm';
     $('rout').innerHTML = '<p><b>Perimeter</b> = 2 × (' + l + ' + ' + w + ') = <b>' + 2 * (l + w) + ' cm</b></p><p><b>Area</b> = ' + l + ' × ' + w + ' = <b>' + l * w + ' sq cm</b></p>';
+  }
+
+  function drawBox() {
+    var l = X.bl, w = X.bw, h = X.bh;
+    $('bln').textContent = l + ' cm'; $('bwn').textContent = w + ' cm'; $('bhn').textContent = h + ' cm';
+    $('bfig').innerHTML = pileFig(solidBlock(l, w, h));
+    $('bout').innerHTML = '<p><b>One layer</b> = ' + l + ' × ' + w + ' = ' + plural(l * w, 'cube') + '</p><p><b>Volume</b> = ' + l + ' × ' + w + ' × ' + h + ' = <b>' + l * w * h + ' cu cm</b></p>';
+  }
+  function drawDots() {
+    var n = X.dn, a = [], b = [], base = n * 12 + 4;
+    for (var i = 1; i <= n; i++) { a.push(i); b.push(2 * i - 1); }
+    $('dnn').textContent = n;
+    $('dfig').innerHTML = svg(n * 24 + 32, base + 2, beads(n, false, 4, base) + beads(n, true, n * 12 + 28, base), 'Triangle and square of dots, each with ' + n + ' along the bottom');
+    $('dout').innerHTML = '<p><b>Triangular number</b>: ' + (n > 1 ? a.join(' + ') + ' = ' : '') + '<b>' + tri(n) + '</b></p><p><b>Square number</b>: ' + n + ' × ' + n + ' = <b>' + n * n + '</b></p>' + (n > 1 ? '<p class="tip">Odd numbers: ' + b.join(' + ') + ' = ' + n * n + '</p>' : '');
   }
 
   // ---------- Practice ----------
@@ -851,7 +1066,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
     if (done) {
       h += P.pick === q.ans
         ? '<p class="pfb right"><b class="g">✓ Correct!</b> ' + q.why + '</p>'
-        : '<p class="pfb wrong"><b class="r">✗ Not quite.</b> The answer is <b>' + q.opts[q.ans] + '</b>. ' + q.why + '</p>';
+        : '<p class="pfb wrong"><b class="r">✗ Not quite.</b> The answer is <b>' + q.opts[q.ans] + '</b>' + (q.opts[q.ans].charAt(0) === '<' ? ' ' : '. ') + q.why + '</p>';
       h += '<div class="pacts"><button class="btn" id="pnext" type="button">Next question →</button></div>';
     } else {
       if (P.hint) h += '<p class="pfb hint"><b>Hint:</b> ' + q.hint + '</p>';
@@ -1001,6 +1216,9 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
   $('ar').addEventListener('input', function () { X.deg = +this.value; drawAngle(); save(); });
   $('rl').addEventListener('input', function () { X.l = +this.value; drawRect(); save(); });
   $('rw').addEventListener('input', function () { X.w = +this.value; drawRect(); save(); });
+  ['bl', 'bw', 'bh', 'dn'].forEach(function (id) {
+    $(id).addEventListener('input', function () { X[id] = +this.value; if (id === 'dn') drawDots(); else drawBox(); save(); });
+  });
   $('pk').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b || b.getAttribute('data-k') === P.kind) return;
@@ -1047,7 +1265,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
   function num(x, lo, hi, d) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi ? x : d; }
   function start() {
     var d = load(), x = d.x || {}, p = d.prac || {}, z = d.quiz || {}, pq = p.q || {};
-    X = { deg: num(x.deg, 0, 360, 60), l: num(x.l, 1, 10, 6), w: num(x.w, 1, 6, 4) };
+    X = { deg: num(x.deg, 0, 360, 60), l: num(x.l, 1, 10, 6), w: num(x.w, 1, 6, 4), bl: num(x.bl, 1, 6, 4), bw: num(x.bw, 1, 4, 2), bh: num(x.bh, 1, 4, 3), dn: num(x.dn, 1, 8, 4) };
     if (typeof p.kind === 'string' && KBY.hasOwnProperty(p.kind)) P.kind = p.kind;
     P.total = num(p.total, 0, 1e6, 0); P.right = num(p.right, 0, P.total, 0);
     P.streak = num(p.streak, 0, P.total, 0); P.best = num(p.best, P.streak, P.total, P.streak);
@@ -1057,13 +1275,15 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
       P.pick = num(p.pick, 0, PQ.opts.length - 1, -1); P.hint = p.hint === true;
     } else newPractice();
     BEST = num(d.best, 0, 50, -1);
+    if (z.set !== 2) z = {}; // answers saved for the older question set no longer match
     var ans = {}, seed = num(z.seed, 1, 4294967295, 0) || newSeed();
     Q = gen(seed);
     if (z.ans && typeof z.ans === 'object') Q.forEach(function (q, i) { var v = num(z.ans[i], 0, q.opts.length - 1, -1); if (v >= 0) ans[i] = v; });
     S = { seed: seed, ans: ans, done: z.done === true, warn: false };
 
     $('ar').value = X.deg; $('rl').value = X.l; $('rw').value = X.w;
-    drawLearn(); drawAngle(); drawRect(); drawPractice(); drawQuiz();
+    ['bl', 'bw', 'bh', 'dn'].forEach(function (id) { $(id).value = X[id]; });
+    drawLearn(); drawAngle(); drawRect(); drawBox(); drawDots(); drawPractice(); drawQuiz();
     var h = location.hash.slice(1);
     show(VIEWS.indexOf(h) >= 0 ? h : (VIEWS.indexOf(d.tab) >= 0 ? d.tab : 'learn'), true);
   }
