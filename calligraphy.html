@@ -14,9 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
-:root{--trace:#d5d8e2;--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cA:#2f5fd0;--cF:#c85f00;--cD:#08848f;--cY:#7a3fc4;--cR:#b8326e}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trace:#3b4254;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}}
-:root[data-theme=dark]{--trace:#3b4254;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}
+:root{--trace:#a9b0c3;--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cA:#2f5fd0;--cF:#c85f00;--cD:#08848f;--cY:#7a3fc4;--cR:#b8326e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trace:#616b85;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}}
+:root[data-theme=dark]{--trace:#616b85;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -85,14 +85,13 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
 #ownbox label,label[for=which]{display:block;font-weight:800;margin-bottom:6px}
 #own,#which{display:block;width:100%;height:54px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px;font-weight:700;-webkit-appearance:none}
 #which{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%237a8194' stroke-width='3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px 18px}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));grid-gap:6px;gap:6px;margin-top:14px}
-.picks.long{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
-.picks button{min-height:50px;padding:4px 2px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:800;font-size:18px;line-height:1.1}
-.picks.long button{font-size:15px}
+.picks{margin-top:10px;padding-bottom:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+.picks button{min-width:54px;min-height:50px;margin-right:6px;padding:4px 2px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:800;font-size:18px;line-height:1.1}
+.picks.long button{padding:4px 12px;font-size:15px}
 .picks small{display:block;margin-top:2px;font-size:11px;letter-spacing:1px;color:var(--warn)}
 .picks button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .picks button[aria-pressed=true] small{color:inherit}
-#padcard{margin-top:14px}
+#padcard{margin-top:8px}
 #padcard h2,#v-print .card h2{margin:0 0 4px;font-size:28px}
 #padbox{border:2px solid var(--line);border-radius:14px;overflow:hidden}
 #pad{display:block;width:100%;background:var(--bg);cursor:crosshair;-ms-touch-action:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -119,7 +118,7 @@ svg.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentCol
 #sheet .ln{stroke:#8a90a0;opacity:.7}
 #sheet .ln.base{stroke:#2f5fd0;opacity:1}
 .dark path{fill:#1b1d29}
-.pale path{fill:#d3d6df}
+.pale path{fill:#bcc1cd}
 @media print{
 @page{size:A4;margin:12mm}
 .hero,.nav,.noprint{display:none!important}
@@ -435,7 +434,7 @@ body{background:#fff}
   function size() {
     var box = $('padbox'), w = box.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2), it = item();
     if (!w || !it) return;
-    var b = bounds(strokesOf(it)), h = Math.round(Math.max(230, Math.min(380, w * 0.62, window.innerHeight * 0.55)));
+    var b = bounds(strokesOf(it)), h = Math.round(Math.max(230, Math.min(380, w * 0.62, window.innerHeight * 0.5)));
     pad.width = Math.round(w * dpr); pad.height = Math.round(h * dpr); pad.style.height = h + 'px';
     // Keep all four lines in view, and fit the whole word
     M.k = Math.min(h / 340, (w - 32) / (b.r - b.l)); M.w = w; M.h = h; M.dpr = dpr;
@@ -563,7 +562,7 @@ body{background:#fff}
     if (g[0] > (S.stars[k] || 0) && S.level !== 'own') S.stars[k] = g[0];
     $('note').innerHTML = '<b class="stars" aria-label="' + g[0] + ' of 3 stars">' + starText(g[0]) + '</b> ' + g[1];
     $('note').className = 'pfb ' + (g[0] > 1 ? 'right' : 'hint'); $('note').style.visibility = ''; $('note').hidden = false;
-    drawPicks(); save();
+    var at = $('picks').scrollLeft; drawPicks(); $('picks').scrollLeft = at; save();
   }
   // Hide the message but keep its space, so the pad never moves under your finger
   function quiet() { $('note').style.visibility = 'hidden'; }
@@ -584,6 +583,17 @@ body{background:#fff}
       var n = S.stars[starKey(it)] || 0;
       return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.at) + '" aria-label="' + it.name + ', ' + n + ' of 3 stars">' + it.name + '<small>' + starText(n) + '</small></button>';
     }).join('');
+  }
+  // Slide the row so the chosen button shows, and scroll so the whole pad is on the screen
+  function reveal() {
+    var b = $('picks').querySelector('[aria-pressed=true]');
+    if (b) $('picks').scrollLeft = b.offsetLeft - $('picks').offsetLeft - ($('picks').clientWidth - b.offsetWidth) / 2;
+    if ($('v-practice').hidden || !item()) return;
+    var r = pad.getBoundingClientRect(), nav = $('nav').offsetHeight;
+    if (r.top >= nav && r.bottom <= window.innerHeight) return;
+    var top = $('levels').getBoundingClientRect().top;
+    if (r.bottom - top + nav + 8 > window.innerHeight) top = $('padcard').getBoundingClientRect().top - (S.level === 'own' ? 0 : $('picks').offsetHeight + 8); // small screens: leave the levels above
+    window.scrollTo(0, window.pageYOffset + top - nav - 8);
   }
   function buttons() { $('undo').disabled = $('wipe').disabled = !mine.length; $('nextone').hidden = S.level === 'own'; }
   function openItem() {
@@ -629,7 +639,7 @@ body{background:#fff}
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     each(document.querySelectorAll('.tab'), function (t) { if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
     if (!keep) window.scrollTo(0, 0);
-    if (v === 'practice') { size(); drawPad(); }
+    if (v === 'practice') { size(); drawPad(); reveal(); }
     if (v === 'print') drawPrint();
     save();
   }
@@ -643,8 +653,8 @@ body{background:#fff}
   pad.addEventListener('mousedown', function (e) { if (e.button === 0) { e.preventDefault(); begin(e); } });
   window.addEventListener('mousemove', function (e) { if (live && finger === null) move(e); });
   window.addEventListener('mouseup', function () { if (finger === null) finish(); });
-  $('levels').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.level = b.getAttribute('data-l'); S.at = 0; drawPractice(); save(); } });
-  $('picks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.at = +b.getAttribute('data-i'); drawPicks(); openItem(); save(); } });
+  $('levels').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.level = b.getAttribute('data-l'); S.at = 0; drawPractice(); if (S.level !== 'own') reveal(); save(); } });
+  $('picks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.at = +b.getAttribute('data-i'); drawPicks(); openItem(); reveal(); save(); } });
   $('own').addEventListener('input', function () { var c = cleanWord(this.value); if (c !== this.value) this.value = c; S.own = c; openItem(); save(); });
   $('inks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.ink = +b.getAttribute('data-n'); drawInks(); stop(); drawPad(); save(); } });
   $('guide').addEventListener('change', function () { S.guide = this.checked; stop(); drawPad(); save(); });
@@ -655,7 +665,7 @@ body{background:#fff}
   $('nextone').addEventListener('click', function () {
     if (S.at < items().length - 1) S.at++;
     else { S.level = LEVELS[LEVELS.map(function (l) { return l.id; }).indexOf(S.level) + 1].id; S.at = 0; }
-    drawPractice(); save();
+    drawPractice(); reveal(); save();
   });
   $('which').addEventListener('change', function () { S.sheet = this.value; drawPrint(); save(); });
   $('doprint').addEventListener('click', function () { window.print(); });
