@@ -14,9 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Written for Safari 12 (iPad Air 1, iOS 12.5.8): no flex gap, clamp(), inset, light-dark() or modern JS */
-:root{--trace:#a9b0c3;--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cA:#2f5fd0;--cF:#c85f00;--cD:#08848f;--cY:#7a3fc4;--cR:#b8326e}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trace:#616b85;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}}
-:root[data-theme=dark]{--trace:#616b85;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}
+:root{--trace:#8c95ad;--bg:#fff;--ink:#1b1d29;--mute:#5a5f70;--sun:#ffd23f;--card:#fff;--soft:#f3f4f8;--line:#e2e4eb;--acc:#2f5fd0;--accbg:#eaf0ff;--ok:#11804a;--okbg:#e2f5ea;--bad:#cc2b2b;--badbg:#fde6e6;--warn:#a86200;--cA:#2f5fd0;--cF:#c85f00;--cD:#08848f;--cY:#7a3fc4;--cR:#b8326e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trace:#6f7a96;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}}
+:root[data-theme=dark]{--trace:#6f7a96;--bg:#11141b;--ink:#eef0f6;--mute:#a4aaba;--sun:#3a3008;--card:#1a1e28;--soft:#222733;--line:#2d3341;--acc:#86a6ff;--accbg:#1d2a4d;--ok:#56d692;--okbg:#103522;--bad:#ff8080;--badbg:#3e1616;--warn:#ffbb55;--cA:#86a6ff;--cF:#ffa64d;--cD:#4fd3df;--cY:#c09bff;--cR:#ff8fbd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -478,6 +478,9 @@ body{background:#fff}
       colour(css('--bg')); ctx.font = '700 13px Nunito,-apple-system,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i + 1, x, y + 0.5);
     });
   }
+  // Old Safari can lose a drawing made just as the pad appears, so draw it once more a moment later
+  var later = 0;
+  function again() { clearTimeout(later); later = setTimeout(function () { if (view === 'practice' && !playing && !live) { if (!mine.length) size(); drawPad(); } }, 150); }
   function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; $('showme').textContent = 'Show me'; } }
   function play() {
     if (playing) { stop(); drawPad(); return; }
@@ -603,7 +606,7 @@ body{background:#fff}
     if (it) {
       $('what').textContent = S.level === 'strokes' ? it.name : S.level === 'big' ? 'Capital ' + it.name : S.level === 'small' ? 'Letter ' + it.name : it.name;
       $('tip').textContent = it.tip || (S.level === 'pairs' ? 'Write the first letter, then let the light line run into the next one.' : 'Trace one letter at a time. Add dots and crosses last.');
-      size(); drawPad();
+      size(); drawPad(); again();
     }
     buttons();
   }
@@ -639,7 +642,7 @@ body{background:#fff}
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     each(document.querySelectorAll('.tab'), function (t) { if (t.getAttribute('data-v') === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
     if (!keep) window.scrollTo(0, 0);
-    if (v === 'practice') { size(); drawPad(); reveal(); }
+    if (v === 'practice') { size(); drawPad(); reveal(); again(); }
     if (v === 'print') drawPrint();
     save();
   }
